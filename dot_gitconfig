@@ -4,7 +4,8 @@
 	name = badumbatish
 	email = thisisjjasmine@gmail.com
 [alias]
-	lg = log --name-status --graph --color
+    lg = log --name-status --graph --color
+    sts = status 
 [init]
 	defaultBranch = main
 [core]
