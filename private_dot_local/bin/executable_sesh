@@ -17,7 +17,7 @@ else
             fi
 
 
-            for dir in ~/Developer/github ~/Developer/igalia ~/projects ~/Developer/nvim_proj ; do
+            for dir in ~/Developer/github ~/Developer/igalia ~/projects ~/Developer/nvim_proj ~/Developer/tangled ; do
                 if test -d "$dir"; then
                     # Only find directories, no recursion into subdirectories
                     find "$dir" -maxdepth 1 -mindepth 1 -type d
