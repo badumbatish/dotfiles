@@ -87,7 +87,6 @@ local function detect_cuda_paths()
 end
 
 local cuda_root = detect_cuda_paths()
-
 ---@class ClangdInitializeResult: lsp.InitializeResult
 ---@field offsetEncoding? string
 
@@ -96,8 +95,9 @@ return {
   cmd = (function()
       local c = { configs.prebuilt_llvm_bin .. "/clangd" }
       if cuda_root then
-        table.insert(c, "--query-driver=nvcc")
+        table.insert(c, "--query-driver=" .. cuda_root .. "/bin/nvcc")
       end
+      print(cuda_root .. "/bin/nvcc")
       return c
     end)(),
   filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
