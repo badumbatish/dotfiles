@@ -126,6 +126,7 @@ return {
     if cuda_root then
       client.config.settings = client.config.settings or {}
       client.config.settings.fallbackFlags = {
+        "-x", "cuda",
         "-I" .. cuda_root .. "/include",
         "-D__CUDACC__",
       }
