@@ -59,12 +59,47 @@ local function symbol_info(bufnr, client)
   end, bufnr)
 end
 
+
+local function detect_cuda_paths()
+  if vim.fn.executable("nvcc") ~= 1 then
+    return nil
+  end
+
+  -- Try to locate CUDA root via nvcc
+  local handle = io.popen("nvcc --help 2>/dev/null | grep 'CUDA Toolkit' -m1")
+  local out = handle and handle:read("*a") or ""
+  if handle then handle:close() end
+
+  -- Fallback: common CUDA roots
+  local roots = {
+    "/usr/local/cuda",
+    "/opt/cuda",
+    "/Developer/NVIDIA/CUDA", -- macOS old SDK
+  }
+
+  for _, r in ipairs(roots) do
+    if vim.fn.isdirectory(r) == 1 then
+      return r
+    end
+  end
+
+  return nil
+end
+
+local cuda_root = detect_cuda_paths()
+
 ---@class ClangdInitializeResult: lsp.InitializeResult
 ---@field offsetEncoding? string
 
 ---@type vim.lsp.Config
 return {
-  cmd = {configs.prebuilt_llvm_bin .. '/clangd'},
+  cmd = (function()
+      local c = { configs.prebuilt_llvm_bin .. "/clangd" }
+      if cuda_root then
+        table.insert(c, "--query-driver=nvcc")
+      end
+      return c
+    end)(),
   filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
   root_markers = {
     '.clangd',
@@ -87,6 +122,13 @@ return {
   on_init = function(client, init_result)
     if init_result.offsetEncoding then
       client.offset_encoding = init_result.offsetEncoding
+    end
+    if cuda_root then
+      client.config.settings = client.config.settings or {}
+      client.config.settings.fallbackFlags = {
+        "-I" .. cuda_root .. "/include",
+        "-D__CUDACC__",
+      }
     end
   end,
   on_attach = function(client, bufnr)

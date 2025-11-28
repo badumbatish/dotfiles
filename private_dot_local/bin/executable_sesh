@@ -82,7 +82,6 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
 
         # Pane 0 = remote nvim
         tmux send-keys -t "$selected_name".0 "ssh $host" C-j
-        tmux send-keys -t "$selected_name".0 "nvim ." C-j
         # Create window with panes
         tmux new-window -t "$selected_name" -n "shell" "ssh $host"
         tmux split-window -h -t "$selected_name:shell" "ssh $host"
