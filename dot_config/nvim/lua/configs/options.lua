@@ -3,6 +3,17 @@ vim.opt.mouse = "a"
 
 vim.cmd("set clipboard+=unnamedplus")
 
+vim.g.clipboard = {
+  name = 'OSC 52',
+  copy = {
+    ['+'] = require('vim.ui.clipboard.osc52').copy('+'),
+    ['*'] = require('vim.ui.clipboard.osc52').copy('*'),
+  },
+  paste = {
+    ['+'] = require('vim.ui.clipboard.osc52').paste('+'),
+    ['*'] = require('vim.ui.clipboard.osc52').paste('*'),
+  },
+}
 
 vim.opt.relativenumber = true
 vim.opt.number         = true
