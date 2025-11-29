@@ -97,7 +97,6 @@ return {
       if cuda_root then
         table.insert(c, "--query-driver=" .. cuda_root .. "/bin/nvcc")
       end
-      print(cuda_root .. "/bin/nvcc")
       return c
     end)(),
   filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
@@ -126,9 +125,7 @@ return {
     if cuda_root then
       client.config.settings = client.config.settings or {}
       client.config.settings.fallbackFlags = {
-        "-x", "cuda",
         "-I" .. cuda_root .. "/include",
-        "-D__CUDACC__",
       }
     end
   end,
