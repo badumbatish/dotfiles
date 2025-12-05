@@ -2,19 +2,8 @@ vim.opt.hlsearch = true
 vim.opt.mouse = "a"
 
 vim.cmd("set clipboard+=unnamedplus")
-
-vim.g.clipboard = {
-  name = 'OSC 52',
-  copy = {
-    ['+'] = require('vim.ui.clipboard.osc52').copy('+'),
-    ['*'] = require('vim.ui.clipboard.osc52').copy('*'),
-  },
-  paste = {
-    ['+'] = require('vim.ui.clipboard.osc52').paste('+'),
-    ['*'] = require('vim.ui.clipboard.osc52').paste('*'),
-  },
-}
-
+-- Using native macOS clipboard instead of OSC52 to avoid line limits
+-- vim.g.clipboard = require("vim.ui.clipboard.osc52")
 vim.opt.relativenumber = true
 vim.opt.number         = true
 
