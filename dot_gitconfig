@@ -2,8 +2,8 @@
 # Please adapt and uncomment the following lines:
 
 [user]
-    name = badumbatish
-    email = thisisjjasmine@gmail.com
+	name = Jasmine Tang
+	email = jjasmine@igalia.com
 [includeIf "gitdir:**/igalia/**"]
     path = ~/.gitconfig-work
 [alias]
@@ -48,3 +48,8 @@
 [feature]
     manyFiles = true    
 
+[filter "lfs"]
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
