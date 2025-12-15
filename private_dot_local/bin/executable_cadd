@@ -7,6 +7,9 @@ git rm -rf dot_config/nvim
 # Add gitconfig
 chezmoi add ~/.gitconfig
 
+# Claude.md
+chezmoi add ~/.claude/CLAUDE.md
+
 # INFO: Tmux
 chezmoi add ~/.tmux.conf ~/.config/tmux/switch-recent-session.sh
 
