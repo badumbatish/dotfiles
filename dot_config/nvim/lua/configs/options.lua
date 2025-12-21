@@ -2,8 +2,6 @@ vim.opt.hlsearch = true
 vim.opt.mouse = "a"
 
 vim.cmd("set clipboard+=unnamedplus")
--- Using native macOS clipboard instead of OSC52 to avoid line limits
---vim.g.clipboard = require("vim.ui.clipboard.osc52")
 vim.opt.relativenumber = true
 vim.opt.number         = true
 

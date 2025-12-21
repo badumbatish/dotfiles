@@ -39,6 +39,7 @@ else
                 ~/.ccache/ccache.conf \
                 ~/.tmux.conf \
                 ~/.config/tmux/switch-recent-session.sh \
+                ~/.ssh/config \
                 ~/.lldbinit \
                 ~/.gitconfig \
                 ~/.gitconfig-work \
