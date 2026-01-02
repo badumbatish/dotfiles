@@ -25,7 +25,7 @@ elseif sys == "Linux" then
   if distro == "arch" or distro == "artix" then
     M.llvm_bin = "/home/jjasmine/Developer/igalia/llvm-project/build/bin/"
     M.clangir_repo = "/home/jjasmine/Developer/igalia/clangir/"
-    M.prebuilt_llvm_bin = "/home/jjasmine/Developer/LLVM-21.1.2-Linux-X64/bin/"
+    M.prebuilt_llvm_bin = "/home/jjasmine/Developer/LLVM-21.1.2-Arch/bin/"
 
   elseif distro == "ubuntu" or distro == "debian" then
     M.llvm_bin = "/usr/bin/"

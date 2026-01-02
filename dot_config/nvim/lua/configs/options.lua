@@ -22,6 +22,16 @@ vim.diagnostic.config({
     virtual_text = true,
 })
 
+-- snippet for thicker vertical and horizontal separators with the new global statusline
+vim.opt.fillchars = {
+  horiz = '━',
+  horizup = '┻',
+  horizdown = '┳',
+  vert = '┃',
+  vertleft  = '┫',
+  vertright = '┣',
+  verthoriz = '╋',
+}
 -- Enable autoread
 vim.o.autoread = true
 
