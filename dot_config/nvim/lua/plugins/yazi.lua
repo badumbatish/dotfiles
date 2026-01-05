@@ -65,10 +65,10 @@ return
                 ["<CR>"] = { callback = smart_select },
                 ["l"] = { callback = smart_select },
                 -- Window navigation with Ctrl+hjkl
-                ["<C-h>"] = { callback = function() vim.cmd("wincmd h") end, desc = "Move to left window" },
-                ["<C-j>"] = { callback = function() vim.cmd("wincmd j") end, desc = "Move to bottom window" },
-                ["<C-k>"] = { callback = function() vim.cmd("wincmd k") end, desc = "Move to top window" },
-                ["<C-l>"] = { callback = function() vim.cmd("wincmd l") end, desc = "Move to right window" },
+                -- ["<C-h>"] = { callback = function() vim.cmd("wincmd h") end, desc = "Move to left window" },
+                -- ["<C-j>"] = { callback = function() vim.cmd("wincmd j") end, desc = "Move to bottom window" },
+                -- ["<C-k>"] = { callback = function() vim.cmd("wincmd k") end, desc = "Move to top window" },
+                -- ["<C-l>"] = { callback = function() vim.cmd("wincmd l") end, desc = "Move to right window" },
             },
             view_options = {
                 -- Show files and directories that start with "."
