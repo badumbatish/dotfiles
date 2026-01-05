@@ -2,6 +2,8 @@ vim.g.mapleader = " "
 
 vim.cmd("filetype plugin on")
 
+require("configs")
+require("lsp")
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.loop.fs_stat(lazypath) then
     vim.fn.system({
@@ -14,8 +16,6 @@ if not vim.loop.fs_stat(lazypath) then
     })
 end
 -- hey!
-require("configs")
-require("lsp")
 vim.opt.rtp:prepend(lazypath)
 
 vim.opt.runtimepath:prepend("~/.config/nvim/vimrc")
