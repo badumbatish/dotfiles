@@ -113,7 +113,7 @@ local put_text_in_dir = function (dir, filename, selected_text)
 end
 vim.keymap.set("n", "<leader>ps", function()
   -- Prompt for filename
-  local fname = vim.ui.input({ prompt = "Scratch filename (under scratch/): " }, function(fname)
+  vim.ui.input({ prompt = "Scratch filename (under scratch/): " }, function(fname)
     if not fname or fname == "" then
       print("Aborted: No filename given.")
       return
@@ -127,7 +127,7 @@ end, { desc = "Paste current selection to the scratch/ folder" })
 
 vim.keymap.set("n", "<leader>pl", function()
   -- Prompt for filename
-  local fname = vim.ui.input({ prompt = "Log filename (under log/): " }, function(fname)
+  vim.ui.input({ prompt = "Log filename (under log/): " }, function(fname)
     if not fname or fname == "" then
       print("Aborted: No filename given.")
       return
@@ -156,9 +156,9 @@ vim.keymap.set("x", "<leader>ys", function()
   end)
 end, { desc = "Yank current selection to the scratch/ folder" })
 
-vim.keymap.set("n", "<leader>yl", function()
+vim.keymap.set("x", "<leader>yl", function()
   -- Prompt for filename
-  local fname = vim.ui.input({ prompt = "Log filename (under log/): " }, function(fname)
+  vim.ui.input({ prompt = "Log filename (under log/): " }, function(fname)
     if not fname or fname == "" then
       print("Aborted: No filename given.")
       return
