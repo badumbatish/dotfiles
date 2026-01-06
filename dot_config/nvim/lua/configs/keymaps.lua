@@ -93,6 +93,24 @@ end)
 -- QUICKLY EXIT TERMINAL MODE
 vim.cmd("tnoremap <esc> <C-\\><C-N>")
 
+local put_text_in_dir = function (dir, filename, selected_text)
+  
+    vim.fn.mkdir(dir, "p")
+
+    local full_path = dir .. "/" .. filename
+
+    -- Write to file
+    local f = io.open(full_path, "w")
+
+    if f then
+      f:write(selected_text .. "\n")
+      f:close()
+      return full_path
+    else
+      print("Failed to write to file: " .. full_path)
+      return
+    end
+end
 vim.keymap.set("n", "<leader>ps", function()
   -- Prompt for filename
   local fname = vim.ui.input({ prompt = "Scratch filename (under scratch/): " }, function(fname)
@@ -101,28 +119,25 @@ vim.keymap.set("n", "<leader>ps", function()
       return
     end
 
-    -- Ensure scratch dir exists
-    local scratch_dir = "scratch"
-    vim.fn.mkdir(scratch_dir, "p")
+    local full_path = put_text_in_dir("scratch", fname, vim.fn.getreg('+'))
+    -- Open the file in a new buffer
+    vim.cmd("tabedit " .. full_path)
+  end)
+end, { desc = "Paste current selection to the scratch/ folder" })
 
-    local full_path = scratch_dir .. "/" .. fname
-
-    -- Write to file
-    local f = io.open(full_path, "w")
-
-    if f then
-      f:write(vim.fn.getreg('+'))
-      f:close()
-    else
-      print("Failed to write to file: " .. full_path)
+vim.keymap.set("n", "<leader>pl", function()
+  -- Prompt for filename
+  local fname = vim.ui.input({ prompt = "Log filename (under log/): " }, function(fname)
+    if not fname or fname == "" then
+      print("Aborted: No filename given.")
       return
     end
 
+    local full_path = put_text_in_dir("log", fname, vim.fn.getreg('+'))
     -- Open the file in a new buffer
     vim.cmd("tabedit " .. full_path)
-    utils.yank_full_file()
   end)
-end, { desc = "Paste current selection to the scratch/ folder" })
+end, { desc = "Paste current selection to the log/ folder" })
 
 vim.keymap.set("x", "<leader>ys", function()
   -- Prompt for filename
@@ -132,30 +147,28 @@ vim.keymap.set("x", "<leader>ys", function()
       return
     end
 
-    local selected = utils.extract_vis_text()
+    local full_path = put_text_in_dir("scratch", fname, utils.extract_vis_text())
 
-    -- Ensure scratch dir exists
-    local scratch_dir = "scratch"
-    vim.fn.mkdir(scratch_dir, "p")
+    -- Open the file in a new buffer
+    if full_path then
+      vim.cmd("tabedit " .. full_path)
+    end
+  end)
+end, { desc = "Yank current selection to the scratch/ folder" })
 
-    local full_path = scratch_dir .. "/" .. fname
-
-    -- Write to file
-    local f = io.open(full_path, "w")
-
-    if f then
-      f:write(selected .. "\n")
-      f:close()
-    else
-      print("Failed to write to file: " .. full_path)
+vim.keymap.set("n", "<leader>yl", function()
+  -- Prompt for filename
+  local fname = vim.ui.input({ prompt = "Log filename (under log/): " }, function(fname)
+    if not fname or fname == "" then
+      print("Aborted: No filename given.")
       return
     end
 
+    local full_path = put_text_in_dir("log", fname, utils.extract_vis_text())
     -- Open the file in a new buffer
     vim.cmd("tabedit " .. full_path)
-    utils.yank_full_file()
   end)
-end, { desc = "Yank current selection to the scratch/ folder" })
+end, { desc = "Paste current selection to the log/ folder" })
 
 vim.keymap.set("n", "qq", function()
   local pos = vim.api.nvim_win_get_cursor(0)
