@@ -1,1 +1,2 @@
-- always use ripgrep
+- always use ripgrep over grep for faster speed
+- when giving me your answer, spawn an extra agent to converse with yourself to verify your answers to avoid pitfall and nonsense as well as to check if you're missing anything important.
