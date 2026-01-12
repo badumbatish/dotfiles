@@ -27,7 +27,8 @@ return {
         local actions = require("fzf-lua").actions
         require('fzf-lua').setup({
           'telescope',
-          "hide",
+          fzf_colors = true,
+          -- "hide",
           fzf_opts = {
               ["--color"] = table.concat({
                 "marker:#87ff00",
