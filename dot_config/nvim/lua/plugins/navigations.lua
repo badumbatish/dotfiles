@@ -742,6 +742,7 @@ return {
         vim.keymap.set('n', '<leader>e', fzf_lua.oldfiles, { desc = "Find buffers" })
         vim.keymap.set('n', '<leader>fh', fzf_lua.help_tags, { desc = "Find help tags" })
         vim.keymap.set('n', '/', fzf_lua.blines, { desc = "Find in current buffer (smart fallback if not on-disk file)" })
+        vim.keymap.set('v', '/', fzf_lua.blines, { desc = "Find in current buffer (smart fallback if not on-disk file)" })
 
         vim.keymap.set('n', '<leader>fr', fzf_lua.resume, { desc = "fzf-lua resume last search history" })
         vim.keymap.set('n', '<leader>fi', fzf_lua.lsp_incoming_calls,
