@@ -750,7 +750,6 @@ return {
           { desc = "fzf-lua search incoming call " })
         vim.keymap.set('n', '<leader>fo', fzf_lua.lsp_outgoing_calls,
           { desc = "fzf-lua search incoming call " })
-        vim.keymap.set('n', '<leader>fm', fzf_lua.marks, { desc = "fzf-lua marks" })
         vim.keymap.set('n', '<leader>fd', fzf_lua.lsp_finder, { desc = "LSP search diagnostics" })
 
         vim.keymap.set("n", "<leader>gw", fzf_lua.grep_cword,
