@@ -43,11 +43,11 @@ vim.keymap.set("n", "<leader>c", function()
   vim.cmd("LspClangdSwitchSourceHeader")
 end, { desc = "Open matching source file in current buffer" })
 
-vim.keymap.set("n", "gd", vim.lsp.buf.definition, { noremap = true, silent = true, desc = "Go to implementation" })
+vim.keymap.set("n", "gd", vim.lsp.buf.definition, { noremap = true, silent = true, desc = "Go to identifier's implementation" })
 
 vim.keymap.set("n", "<leader>lr", vim.lsp.buf.rename,
-  { noremap = true, silent = true, desc = "Rename" })
+  { noremap = true, silent = true, desc = "Rename an identifier" })
 
 
 vim.keymap.set('n', '<leader>lt', vim.lsp.buf.typehierarchy,
-  { desc = "type hierachy" })
+  { desc = "View type hierarchy" })

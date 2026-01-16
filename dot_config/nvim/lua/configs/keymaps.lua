@@ -15,17 +15,20 @@ keymap("n", "<C-h>", "<C-w>h", opts)
 keymap("n", "<C-j>", "<C-w>j", opts)
 keymap("n", "<C-k>", "<C-w>k", opts)
 keymap("n", "<C-l>", "<C-w>l", opts)
-
+keymap("n", "vb", "vib", { remap = true })
+keymap("n", "vB", "vaB", { remap = true })
 keymap("v", "<", "<gv", { noremap = true, silent = true, desc = "Persistent backwards tab #1" })
 keymap("v", "<BS>", "<gv", { noremap = true, silent = true, desc = "Persistent backwards tab #2" })
 keymap("v", ">", ">gv", { noremap = true, silent = true, desc = "Persistent forwards tab #1" })
 keymap("v", "<Tab>", ">gv", { noremap = true, silent = true, desc = "Persistent forwards tab #2" })
 
+
 keymap("n", "<S-l>", ":tabnext<CR>", { noremap = true, silent = true, desc = "Go to tab on the right" })
 keymap("n", "<S-h>", ":tabprevious<CR>", { noremap = true, silent = true, desc = "Go to tab on the left" })
 
-keymap("n", "<leader>s", "<cmd>w<CR>", opts)
-keymap("n", "<leader>S", "<cmd>w<CR>", opts)
+keymap("n", "<leader>s", "<cmd>w<CR>", { noremap = true, silent = true, desc = "Save buffer" })
+keymap("n", "<leader>S", "<cmd>w<CR>", { noremap = true, silent = true, desc = "Save buffer" })
+keymap("n", "<leader>fm", ":Format", { noremap = true, silent = true, desc = "Format code" })
 keymap("n", "zz", ":qa!<CR>", opts)
 keymap("n", "<leader>n", ":Navbuddy<CR>", opts)
 
@@ -40,32 +43,40 @@ end, { desc = "Make current file executable" })
 
 -- Smart quickfix navigation: jump to item if only 1, otherwise cnext/cprev with cycling
 keymap("n", "n", function()
-  local qf_list = vim.fn.getqflist()
-  if #qf_list == 0 then
+  local qf = vim.fn.getqflist({ idx = 0, size = 0 })
+
+  if qf.size == 0 then
     return
-  elseif #qf_list == 1 then
-    vim.cmd('cc 1')
-  else
-    local ok = pcall(vim.cmd, 'cnext')
-    if not ok then
-      -- Reached the end, cycle to first
-      vim.cmd('cfirst')
-    end
+  end
+
+  -- No current entry yet → seed to first
+  if qf.idx == 0 then
+    vim.cmd("cc 1")
+    return
+  end
+
+  local ok = pcall(vim.cmd, "cnext")
+  if not ok then
+    vim.cmd("cfirst")
   end
 end, opts)
 
 keymap("n", "m", function()
-  local qf_list = vim.fn.getqflist()
-  if #qf_list == 0 then
+  local qf = vim.fn.getqflist({ idx = 0, size = 0 })
+
+  if qf.size == 0 then
     return
-  elseif #qf_list == 1 then
-    vim.cmd('cc 1')
-  else
-    local ok = pcall(vim.cmd, 'cprev')
-    if not ok then
-      -- Reached the beginning, cycle to last
-      vim.cmd('clast')
-    end
+  end
+
+  -- No current entry yet → seed to first
+  if qf.idx == 0 then
+    vim.cmd("cc 1")
+    return
+  end
+
+  local ok = pcall(vim.cmd, "cprev")
+  if not ok then
+    vim.cmd("clast")
   end
 end, opts)
 
