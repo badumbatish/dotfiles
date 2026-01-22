@@ -205,9 +205,9 @@ return {
             -- otherwise auto-detect prioritizes `fd`:`rg`:`find`
             -- default options are controlled by 'fd|rg|find|_opts'
             -- cmd            = "rg --files",
-            find_opts              = [[-type f \! -path '*/.git/*']],
-            rg_opts                = [[--color=never --hidden --files -g "!.git"]],
-            fd_opts                = [[--color=never --hidden --type f --type l --exclude .git]],
+            find_opts              = [[-type f \! -path '*/.git/*' \! -path '*/External/*']],
+            rg_opts                = [[--color=never --hidden --files -g "!.git" -g "!External/**"]],
+            fd_opts                = [[--color=never --hidden --type f --type l --exclude .git --exclude External]],
             dir_opts               = [[/s/b/a:-d]],
             -- by default, cwd appears in the header only if {opts} contain a cwd
             -- parameter to a different folder than the current working directory
@@ -398,7 +398,7 @@ return {
             -- default options are controlled by 'rg|grep_opts'
             -- cmd            = "rg --vimgrep",
             grep_opts      = "--binary-files=without-match --line-number --recursive --color=auto --perl-regexp -e",
-            rg_opts        = "--column --line-number --no-heading --color=always --smart-case --max-columns=4096 -e",
+            rg_opts        = "--column --line-number --no-heading --color=always --smart-case --max-columns=4096 -g '!External/**' -e",
             hidden         = false, -- disable hidden files by default
             follow         = false, -- do not follow symlinks by default
             no_ignore      = false, -- respect ".gitignore"  by default
