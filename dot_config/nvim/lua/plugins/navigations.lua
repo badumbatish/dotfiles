@@ -1,3 +1,29 @@
+local excludes = { ".git", "External", "externals" }
+
+local function make_find_opts(excl)
+  local parts = { "-type f" }
+  for _, p in ipairs(excl) do
+    table.insert(parts, string.format([[\! -path '*/%s/*']], p))
+  end
+  return table.concat(parts, " ")
+end
+
+local function make_rg_opts(excl)
+  local parts = { "--color=never --hidden --files" }
+  for _, p in ipairs(excl) do
+    table.insert(parts, string.format('-g "!%s/**"', p))
+  end
+  return table.concat(parts, " ")
+end
+
+local function make_fd_opts(excl)
+  local parts = { "--color=never --hidden --type f --type l" }
+  for _, p in ipairs(excl) do
+    table.insert(parts, "--exclude " .. p)
+  end
+  return table.concat(parts, " ")
+end
+
 return {
   {
     -- FZF-LUA
@@ -30,15 +56,15 @@ return {
           fzf_colors = true,
           -- "hide",
           fzf_opts = {
-              ["--color"] = table.concat({
-                "marker:#87ff00",
-              }, ","),
-              ["--prompt"] = "> ",
-              ["--marker"] = "+",
-              ["--pointer"] = "◆",
-              ["--separator"] = "─",
-              ["--scrollbar"] = "│",
-            },
+            ["--color"] = table.concat({
+              "marker:#87ff00",
+            }, ","),
+            ["--prompt"] = "> ",
+            ["--marker"] = "+",
+            ["--pointer"] = "◆",
+            ["--separator"] = "─",
+            ["--scrollbar"] = "│",
+          },
           winopts = {
             -- split = "belowright new",-- open in a split instead?
             -- "belowright new"  : split below
@@ -88,7 +114,7 @@ return {
               -- float:  in-window floating border
               -- border: in-border "block" marker
               scrolloff    = -1, -- float scrollbar offset from right
-              last_cursor = true,
+              last_cursor  = true,
               -- applies only when scrollbar = 'float'
               delay        = 20, -- delay(ms) displaying the preview
               -- prevents lag on fast scrolling
@@ -205,9 +231,9 @@ return {
             -- otherwise auto-detect prioritizes `fd`:`rg`:`find`
             -- default options are controlled by 'fd|rg|find|_opts'
             -- cmd            = "rg --files",
-            find_opts              = [[-type f \! -path '*/.git/*' \! -path '*/External/*']],
-            rg_opts                = [[--color=never --hidden --files -g "!.git" -g "!External/**"]],
-            fd_opts                = [[--color=never --hidden --type f --type l --exclude .git --exclude External]],
+            find_opts              = make_find_opts(excludes),
+            rg_opts                = make_rg_opts(excludes),
+            fd_opts                = make_fd_opts(excludes),
             dir_opts               = [[/s/b/a:-d]],
             -- by default, cwd appears in the header only if {opts} contain a cwd
             -- parameter to a different folder than the current working directory
@@ -398,7 +424,8 @@ return {
             -- default options are controlled by 'rg|grep_opts'
             -- cmd            = "rg --vimgrep",
             grep_opts      = "--binary-files=without-match --line-number --recursive --color=auto --perl-regexp -e",
-            rg_opts        = "--column --line-number --no-heading --color=always --smart-case --max-columns=4096 -g '!External/**' -e",
+            rg_opts        =
+            "--column --line-number --no-heading --color=always --smart-case --max-columns=4096 -g '!External/**' -e",
             hidden         = false, -- disable hidden files by default
             follow         = false, -- do not follow symlinks by default
             no_ignore      = false, -- respect ".gitignore"  by default
@@ -478,16 +505,16 @@ return {
           },
           -- `blines` has the same defaults as `lines` aside from prompt and `show_bufname`
           blines = {
-            prompt  = 'CurrentBuffer❯ ',
+            prompt = 'CurrentBuffer❯ ',
           },
           lines = {
             prompt          = 'Lines❯ ',
             file_icons      = false,
-            show_bufname    = false,  -- display buffer name
-            show_unloaded   = false,  -- show unloaded buffers
-            show_unlisted   = false,  -- exclude 'help' buffers
-            no_term_buffers = true,   -- exclude 'term' buffers
-            sort_lastused   = true,   -- sort by most recent
+            show_bufname    = false,                 -- display buffer name
+            show_unloaded   = false,                 -- show unloaded buffers
+            show_unlisted   = false,                 -- exclude 'help' buffers
+            no_term_buffers = true,                  -- exclude 'term' buffers
+            sort_lastused   = true,                  -- sort by most recent
             winopts         = { treesitter = true }, -- enable TS highlights
             fzf_opts        = {
               -- do not include bufnr in fuzzy matching
@@ -759,7 +786,7 @@ return {
           { desc = "LSP references via fzf-lua" })
         vim.keymap.set("x", "<leader>g", fzf_lua.grep_visual,
           { desc = "Ripgrep selection" })
-        vim.keymap.set("n", '<leader>fs',fzf_lua.treesitter, { desc =  "Symbols in current buffer" })
+        vim.keymap.set("n", '<leader>fs', fzf_lua.treesitter, { desc = "Symbols in current buffer" })
 
         vim.keymap.set("n", "<leader>la", vim.lsp.buf.code_action,
           { noremap = true, silent = true, desc = "Code action" })
