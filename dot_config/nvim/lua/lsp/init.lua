@@ -7,7 +7,8 @@ local language_servers = {
   "gleam",
   "esbonio",
   "cmake-language-server",
-  "rust_analyzer"
+  "rust_analyzer",
+  "jsonls"
 }
 vim.lsp.set_log_level(4)
 
