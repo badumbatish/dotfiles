@@ -37,9 +37,15 @@ return {
 
     -- (Default) Only show the documentation popup when manually triggered
     completion = {
-      documentation = { auto_show = false },
+      documentation = {
+        auto_show = true,
+      treesitter_highlighting = true,
+        draw = function(opts) opts.default_implementation() end,
+        window = { border = "rounded" },
+      },
 
       menu = {
+        border = "rounded",
         draw = {
           components = {
             kind_icon = {
@@ -51,9 +57,7 @@ return {
                     icon = dev_icon
                   end
                 else
-                  icon = require("lspkind").symbolic(ctx.kind, {
-                    mode = "symbol_text",
-                  })
+                  icon = require("lspkind").symbolic(ctx.kind)
                 end
 
                 return icon .. ctx.icon_gap

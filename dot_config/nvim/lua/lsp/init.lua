@@ -1,3 +1,8 @@
+-- Configure K to show hover with border (Neovim 0.11+)
+vim.keymap.set("n", "K", function()
+  vim.lsp.buf.hover({ border = "rounded" })
+end, { desc = "LSP hover with border" })
+
 local language_servers = {
   "lua_ls",
   -- "pyright", "pylsp",
@@ -8,7 +13,8 @@ local language_servers = {
   "esbonio",
   "cmake-language-server",
   "rust_analyzer",
-  "jsonls"
+  "jsonls",
+  "starpls"
 }
 vim.lsp.set_log_level(4)
 
