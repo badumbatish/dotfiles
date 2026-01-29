@@ -39,7 +39,7 @@
     hyperlinks = true
     colorMoved = default
 [merge]
-    conflictstyle = zdiff3
+	conflictstyle = diff3
 
 [pager]
     blame = delta
