@@ -49,28 +49,22 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
     if [[ $selected == ssh://* ]]; then
         host="${selected#ssh://}"
 
-        ssh_config=$(ssh -G "$host")
-        actual_host=$(awk '$1 == "hostname" {print $2}' <<< "$ssh_config")
-        actual_user=$(awk '$1 == "user" {print $2}' <<< "$ssh_config")
-        remote_cmd=$(awk '$1 == "remotecommand" {$1=""; print substr($0,2)}' <<< "$ssh_config")
-        mosh_target="${actual_user}@${actual_host}"
-
-        # Check for # nomosh comment in ssh config for this host
-        nomosh=$(awk -v host="$host" '
-            $1 == "Host" { in_block = 0; for (i=2; i<=NF; i++) if ($i == host) in_block = 1 }
-            in_block && /^[[:space:]]*#.*nomosh/ { print "yes"; exit }
-        ' ~/.ssh/config)
-
-        # Check if mosh-server is available on remote (use resolved host to bypass RemoteCommand)
-        if [[ -z "$nomosh" ]] && ssh -o BatchMode=yes -o ConnectTimeout=5 "$mosh_target" 'command -v mosh-server' &>/dev/null; then
-            if [[ -n "$remote_cmd" ]]; then
-                connect_cmd="mosh $mosh_target -- sh -c $(printf '%q' "$remote_cmd")"
-            else
-                connect_cmd="mosh $mosh_target"
-            fi
+        remote_dirs=$(
+          ssh -o BatchMode=yes \
+              -o ConnectTimeout=5 \
+              -o RemoteCommand=none \
+              "$host" \
+              'find ~/Developer ~/projects -maxdepth 2 -type d 2>/dev/null' \
+              2>/dev/null | tr -d '\r'
+        )
+        # User cancelled fzf
+        if [[ -n "$remote_dirs" ]]; then
+            remote_dir=$(printf '%s\n' "$remote_dirs" | fzf --height=100% --reverse --prompt="Starting dir for $host: ")
         else
-            connect_cmd="ssh '$host'"
+            remote_dir=""
         fi
+
+        connect_cmd="ssh -t -o RemoteCommand=none '$host' 'cd $(printf '%q' "$remote_dir") && exec \$SHELL'"
 
         # Pane 0 = remote nvim
         tmux send-keys -t "$selected_name".0 "$connect_cmd" C-j
