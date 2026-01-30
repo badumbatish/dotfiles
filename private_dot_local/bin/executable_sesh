@@ -54,7 +54,7 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
               -o ConnectTimeout=5 \
               -o RemoteCommand=none \
               "$host" \
-              'find ~/Developer ~/projects -maxdepth 2 -type d 2>/dev/null' \
+              'find ~/Developer/igalia/ ~/Developer/github -maxdepth 1 -type d 2>/dev/null' \
               2>/dev/null | tr -d '\r'
         )
         # User cancelled fzf
