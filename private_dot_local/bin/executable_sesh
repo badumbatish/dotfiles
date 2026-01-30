@@ -5,54 +5,23 @@ if [[ $# -eq 1 ]]; then
 else
     selected=$(
         (
+            [[ -f ~/.ssh/config ]] && awk '$1 == "Host" { for (i=2; i<=NF; i++) print "ssh://" $i }' ~/.ssh/config
 
-            ### Add SSH hosts into fzf menu
-            if [[ -f ~/.ssh/config ]]; then
-                awk '
-                    $1 == "Host" && NF > 1 {
-                        for (i = 2; i <= NF; i++)
-                            print "ssh://" $i
-                    }
-                ' ~/.ssh/config
-            fi
-
-
-            for dir in ~/Developer/github ~/Developer/igalia ~/projects ~/Developer/nvim_proj ~/Developer/tangled ; do
+            for dir in ~/Developer/{github,igalia,nvim_proj,tangled} ~/projects; do
                 if test -d "$dir"; then
                     # Only find directories, no recursion into subdirectories
                     find "$dir" -maxdepth 1 -mindepth 1 -type d
                 fi
             done
 
-            # Check individual files and directories exist before echoing
-            for path in \
-                ~/.local/bin/cadd \
-                ~/.local/bin/cinstall \
-                ~/.local/bin/cap \
-                ~/.local/bin/cpush \
-                ~/.local/bin/sesh \
-                ~/.local/bin/git_investigate \
-                ~/.local/share/chezmoi \
-                ~/.local/bin/yabai_reload \
-                ~/.local/bin/run_wasm_test_suite.py \
-                ~/.zshrc \
-                ~/.ccache/ccache.conf \
-                ~/.tmux.conf \
-                ~/.config/tmux/switch-recent-session.sh \
-                ~/.ssh/config \
-                ~/.lldbinit \
-                ~/.gitconfig \
-                ~/.gitconfig-work \
-                ~/.config/nvim \
-                ~/.config/kitty/kitty.conf \
-                ~/.config/hypr/hyprland.conf \
-                ~/.config/skhd/skhdrc \
-                ~/.config/yabai/yabairc; do
+            for path in ~/.local/bin/{cadd,cinstall,cap,cpush,sesh,git_investigate,yabai_reload,run_wasm_test_suite.py} \
+                        ~/.local/share/chezmoi \
+                        ~/.{zshrc,ccache/ccache.conf,tmux.conf,ssh/config,lldbinit,gitconfig,gitconfig-work} \
+                        ~/.config/{tmux/switch-recent-session.sh,nvim,kitty/kitty.conf,hypr/hyprland.conf,skhd/skhdrc,yabai/yabairc}; do
                 if test -e "$path"; then
                     echo "$path"
                 fi
             done
-
         ) | fzf 
     )
 fi
@@ -68,25 +37,51 @@ tmux_running=$(pgrep tmux)
 # Start tmux if it is not running
 if test -z "$tmux_running"; then
     tmux new-session -d
-    tmux_running=$(pgrep tmux)
 fi
 
 if ! tmux has-session -t="$selected_name" 2>/dev/null; then
     tmux new-session -d -s "$selected_name" -c "$selected"
 
     tmux rename-window "dev"
- ###############################################
+    ###############################################
     # SSH "DIRECTORY" MODE (3 pane remote layout)
     ###############################################
     if [[ $selected == ssh://* ]]; then
         host="${selected#ssh://}"
 
+        ssh_config=$(ssh -G "$host")
+        actual_host=$(awk '$1 == "hostname" {print $2}' <<< "$ssh_config")
+        actual_user=$(awk '$1 == "user" {print $2}' <<< "$ssh_config")
+        remote_cmd=$(awk '$1 == "remotecommand" {$1=""; print substr($0,2)}' <<< "$ssh_config")
+        mosh_target="${actual_user}@${actual_host}"
+
+        # Check for # nomosh comment in ssh config for this host
+        nomosh=$(awk -v host="$host" '
+            $1 == "Host" { in_block = 0; for (i=2; i<=NF; i++) if ($i == host) in_block = 1 }
+            in_block && /^[[:space:]]*#.*nomosh/ { print "yes"; exit }
+        ' ~/.ssh/config)
+
+        # Check if mosh-server is available on remote (use resolved host to bypass RemoteCommand)
+        if [[ -z "$nomosh" ]] && ssh -o BatchMode=yes -o ConnectTimeout=5 "$mosh_target" 'command -v mosh-server' &>/dev/null; then
+            if [[ -n "$remote_cmd" ]]; then
+                connect_cmd="mosh $mosh_target -- sh -c $(printf '%q' "$remote_cmd")"
+            else
+                connect_cmd="mosh $mosh_target"
+            fi
+        else
+            connect_cmd="ssh '$host'"
+        fi
+
         # Pane 0 = remote nvim
-        tmux send-keys -t "$selected_name".0 "ssh $host" C-j
+        tmux send-keys -t "$selected_name".0 "$connect_cmd" C-j
+
         # Create window with panes
-        tmux new-window -t "$selected_name" -n "shell" "ssh $host"
-        tmux split-window -h -t "$selected_name:shell" "ssh $host"
-        tmux split-window -v -t "$selected_name:shell.1" "ssh $host"
+        tmux new-window -t "$selected_name" -n "shell"
+        tmux send-keys -t "$selected_name:shell" "$connect_cmd" C-j
+        tmux split-window -h -t "$selected_name:shell"
+        tmux send-keys -t "$selected_name:shell.1" "$connect_cmd" C-j
+        tmux split-window -v -t "$selected_name:shell.1"
+        tmux send-keys -t "$selected_name:shell.2" "$connect_cmd" C-j
 
         # Right-top: git status
         tmux send-keys -t "$selected_name:shell.1" "git status" C-j
@@ -111,19 +106,14 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
         tmux split-window -h -c "$selected" -t "$selected_name:shell" -l 33%
         tmux split-window -v -c "$selected" -t "$selected_name:shell.1"
 
-
         tmux send-keys -t "$selected_name:shell.1" "git status" C-j
         tmux send-keys -t "$selected_name:shell.2" "ls" C-j
         tmux send-keys -t "$selected_name:dev" "nvim ." C-j
 
         tmux select-pane -t "$selected_name:shell.0"
     fi
-
-
     tmux select-window -t "$selected_name:dev"
 fi
-
-
 
 ### -------------------------------------
 ###  ATTACH / SWITCH
