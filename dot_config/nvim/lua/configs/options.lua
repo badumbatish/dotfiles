@@ -11,7 +11,7 @@ vim.opt.softtabstop    = 4
 vim.opt.shiftwidth     = 2
 -- vim.opt.expandtab      = true
 vim.opt.incsearch      = true
-
+vim.opt.termguicolors  = true
 vim.opt.spell          = false
 vim.opt.jumpoptions = "stack,view"
 vim.opt.syntax         = "on"
