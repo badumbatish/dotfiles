@@ -59,7 +59,7 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
         )
         # User cancelled fzf
         if [[ -n "$remote_dirs" ]]; then
-            remote_dir=$(printf '%s\n' "$remote_dirs" | fzf --height=100% --reverse --prompt="Starting dir for $host: ")
+            remote_dir=$(printf '%s\n' "$remote_dirs" | fzf --prompt="Starting dir for $host: ")
         else
             remote_dir=""
         fi
