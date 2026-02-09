@@ -787,7 +787,7 @@ return {
           local col = vim.api.nvim_win_get_cursor(0)[2]
           local char = vim.api.nvim_get_current_line():sub(col + 1, col + 1)
           if char:match("^%s$") or char == "" then return end
-          local ok = pcall(fzf_lua.lsp_finder, { silent = true, fzf_opts = { ["--wrap"] = true, ["--wrap-sign"] = "      " } })
+          local ok = pcall(fzf_lua.lsp_finder, { fzf_opts = { ["--wrap"] = true, ["--wrap-sign"] = "      " } })
           if not ok then
             fzf_lua.grep_cword()
           end
