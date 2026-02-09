@@ -703,7 +703,7 @@ return {
                 { "typedefs",        prefix = require("fzf-lua").utils.ansi_codes.red("tdef") },
                 { "implementations", prefix = require("fzf-lua").utils.ansi_codes.green("impl") },
                 { "incoming_calls",  prefix = require("fzf-lua").utils.ansi_codes.cyan("in  ") },
-                { "outgoing_calls",  prefix = require("fzf-lua").utils.ansi_codes.yellow("out ") },
+                -- { "outgoing_calls",  prefix = require("fzf-lua").utils.ansi_codes.yellow("out ") },
               },
             }
           },
@@ -763,30 +763,38 @@ return {
         })
         local fzf_lua = require("fzf-lua")
 
-        vim.keymap.set('n', '<leader>ff', fzf_lua.files, { desc = "Find files" })
-        vim.keymap.set("n", "<leader>fg",
-          fzf_lua.live_grep_native, { desc = "Find words" })
-        vim.keymap.set('n', '<leader>fb', fzf_lua.oldfiles, { desc = "Find buffers" })
+        vim.keymap.set('n', '<leader>f', fzf_lua.files, { desc = "Find files" })
+        vim.keymap.set("n", "<leader>g",
+          fzf_lua.live_grep, { desc = "Find words" })
         vim.keymap.set('n', '<leader>e', fzf_lua.oldfiles, { desc = "Find buffers" })
-        vim.keymap.set('n', '<leader>fh', fzf_lua.help_tags, { desc = "Find help tags" })
-        vim.keymap.set('n', '/', fzf_lua.blines, { desc = "Find in current buffer (smart fallback if not on-disk file)" })
-        vim.keymap.set('v', '/', fzf_lua.blines, { desc = "Find in current buffer (smart fallback if not on-disk file)" })
+        vim.keymap.set({ 'n', 'v' }, '/', function()
+          fzf_lua.grep_curbuf({
+            actions = {
+              ["default"] = function(selected, opts)
+                require("fzf-lua.actions").file_edit(selected, opts)
+                local query = opts.__call_opts and opts.__call_opts.query or ""
+                if query ~= "" then
+                  local case = query:match("[A-Z]") and "\\C" or "\\c"
+                  vim.fn.search(case .. "\\V" .. vim.fn.escape(query, "\\"), "c")
+                end
+              end,
+            },
+          })
+        end, { desc = "Find in current buffer" })
 
-        vim.keymap.set('n', '<leader>fr', fzf_lua.resume, { desc = "fzf-lua resume last search history" })
-        vim.keymap.set('n', '<leader>fi', fzf_lua.lsp_incoming_calls,
-          { desc = "fzf-lua search incoming call " })
-        vim.keymap.set('n', '<leader>fo', fzf_lua.lsp_outgoing_calls,
-          { desc = "fzf-lua search incoming call " })
-        vim.keymap.set('n', '<leader>fd', fzf_lua.lsp_finder, { desc = "LSP search diagnostics" })
+        vim.keymap.set('n', '<leader>a', fzf_lua.resume, { desc = "fzf-lua resume last search history" })
+        vim.keymap.set('n', '<leader>i', function()
+          local col = vim.api.nvim_win_get_cursor(0)[2]
+          local char = vim.api.nvim_get_current_line():sub(col + 1, col + 1)
+          if char:match("^%s$") or char == "" then return end
+          local ok = pcall(fzf_lua.lsp_finder, { silent = true, fzf_opts = { ["--wrap"] = true, ["--wrap-sign"] = "      " } })
+          if not ok then
+            fzf_lua.grep_cword()
+          end
+        end, { desc = "LSP finder, fallback to ripgrep word under cursor" })
 
-        vim.keymap.set("n", "<leader>gw", fzf_lua.grep_cword,
-          { desc = "Ripgrep under cursor" })
-
-        vim.keymap.set("n", "<leader>gr", fzf_lua.lsp_references,
-          { desc = "LSP references via fzf-lua" })
         vim.keymap.set("x", "<leader>g", fzf_lua.grep_visual,
           { desc = "Ripgrep selection" })
-        vim.keymap.set("n", '<leader>fs', fzf_lua.treesitter, { desc = "Symbols in current buffer" })
 
         vim.keymap.set("n", "<leader>la", vim.lsp.buf.code_action,
           { noremap = true, silent = true, desc = "Code action" })
