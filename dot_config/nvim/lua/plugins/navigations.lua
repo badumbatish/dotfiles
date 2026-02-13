@@ -768,7 +768,7 @@ return {
           fzf_lua.live_grep, { desc = "Find words" })
         vim.keymap.set('n', '<leader>e', fzf_lua.oldfiles, { desc = "Find buffers" })
         vim.keymap.set({ 'n', 'v' }, '/', function()
-          fzf_lua.grep_curbuf({
+          local ok = fzf_lua.grep_curbuf({
             actions = {
               ["default"] = function(selected, opts)
                 require("fzf-lua.actions").file_edit(selected, opts)
@@ -780,6 +780,9 @@ return {
               end,
             },
           })
+          if  not ok then
+            fzf_lua.blines()
+          end
         end, { desc = "Find in current buffer" })
 
         vim.keymap.set('n', '<leader>a', fzf_lua.resume, { desc = "fzf-lua resume last search history" })
