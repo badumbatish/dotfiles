@@ -4,5 +4,4 @@
     "command": "bash ~/.claude/statusline-command.sh"
   },
   "enabledPlugins": {},
-  "effortLevel": "medium"
 }
