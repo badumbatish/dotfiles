@@ -80,7 +80,7 @@ return {
             -- border argument passthrough to nvim_open_win()
             border     = "rounded",
             -- Backdrop opacity, 0 is fully opaque, 100 is fully transparent (i.e. disabled)
-            backdrop   = 60,
+            backdrop   = 80,
             -- title         = "Title",
             -- title_pos     = "center",        -- 'left', 'center' or 'right'
             -- title_flags   = false,           -- uncomment to disable title flags
@@ -116,7 +116,7 @@ return {
               scrolloff    = -1, -- float scrollbar offset from right
               last_cursor  = true,
               -- applies only when scrollbar = 'float'
-              delay        = 20, -- delay(ms) displaying the preview
+              delay        = 40, -- delay(ms) displaying the preview
               -- prevents lag on fast scrolling
               winopts      = {   -- builtin previewer window options
                 number         = true,
