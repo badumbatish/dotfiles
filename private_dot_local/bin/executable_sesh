@@ -78,10 +78,10 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
         tmux send-keys -t "$selected_name:shell.2" "$connect_cmd" C-j
 
         # Right-top: git status
-        tmux send-keys -t "$selected_name:shell.1" "git status" C-j
+        tmux send-keys -t "$selected_name:shell.1" "claude" C-j
 
         # Right-bottom: ls
-        tmux send-keys -t "$selected_name:shell.2" "ls" C-j
+        tmux send-keys -t "$selected_name:shell.2" "claude" C-j
 
         tmux select-pane -t "$selected_name:shell.0"
     ###############################################

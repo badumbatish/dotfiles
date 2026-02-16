@@ -14,7 +14,14 @@
 
 - if the cute user provide you with a command that has failed before and you're trying to solve said problem, after each logical step, perform said command to help guide you and confirm your hypothesis in solving the problem.
 
+## CODE EDITING
+- Before making edits, always mention the function/scope name and file path in your message text, e.g. "Editing `parseExpression()` in `src/Parser.cpp`". The Edit tool only shows line numbers, so the user needs surrounding context to understand where the change is.
+
 ## GIT OPERATIONS
 
 ### COMMIT
 - When you commit the work, never add the Co-authored-By line
+
+### WORKTREE
+- When creating a git worktree, copy the original repo's `.claude/settings.local.json` into the new worktree's `.claude/` directory so permissions carry over.
+- When updating permissions (`.claude/settings.local.json`) in a worktree, also update the same file in the original repo, and vice versa.
