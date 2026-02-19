@@ -6,6 +6,8 @@
 
 - After each big refactoring/plan execution, always ask the cute user if she would like you to update the knowledge base or not.
 
+- When explaining a concept or tool related to Igalia work, always save the explanation to `Igalia/knowledge_base/` in the Compiler and tech project directory.
+
 ## GENERAL
 - always use ripgrep over grep for faster speed.
 - use the best thinking model for complex work.
