@@ -15,6 +15,7 @@
 ## WORKFLOW
 
 - if the cute user provide you with a command that has failed before and you're trying to solve said problem, after each logical step, perform said command to help guide you and confirm your hypothesis in solving the problem.
+- When suggesting a fix for an error, always explain what specific line(s) in the log led you to that diagnosis — without being asked.
 
 ## CODE EDITING
 - Before making edits, always mention the function/scope name and file path in your message text, e.g. "Editing `parseExpression()` in `src/Parser.cpp`". The Edit tool only shows line numbers, so the user needs surrounding context to understand where the change is.
