@@ -7,7 +7,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "npx -y ccstatusline@latest",
+    "command": "bash /Users/jjasmine/.claude/statusline-command.sh",
     "padding": 0
   },
   "enabledPlugins": {
