@@ -10,8 +10,8 @@ YELLOW=$'\033[33m'
 BLUE=$'\033[34m'
 MAGENTA=$'\033[35m'
 
-# Read stdin without forking cat
-input=$(</dev/stdin)
+# Read JSON data that Claude Code sends to stdin
+input=$(cat)
 if [ -z "$input" ]; then
     printf '%s\n%s' "${RST}Model: unknown  Ctx: 0  Session: 0s" "${RST}cwd: $(pwd)"
     exit 0
