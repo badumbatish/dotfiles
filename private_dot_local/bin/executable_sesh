@@ -64,23 +64,7 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
             remote_dir=""
         fi
 
-        # Probe for mosh support: local binary + remote mosh-server + UDP reachable
-        use_mosh=false
-        if command -v mosh &>/dev/null; then
-            if ssh -o BatchMode=yes -o ConnectTimeout=5 "$host" 'command -v mosh-server' &>/dev/null; then
-                # Test UDP port reachability (mosh uses UDP 60000-61000)
-                if nc -zu -w2 "$host" 60001 2>/dev/null; then
-                    use_mosh=true
-                fi
-            fi
-        fi
-
-        if $use_mosh; then
-            connect_cmd="mosh '$host' -- bash -c 'cd $(printf '%q' "$remote_dir") && exec \$SHELL'"
-            tmux set-option -t "$selected_name" @transport mosh
-        else
-            connect_cmd="ssh -t -o RemoteCommand=none '$host' 'cd $(printf '%q' "$remote_dir") && exec \$SHELL'"
-        fi
+        connect_cmd="ssh -t -o RemoteCommand=none '$host' 'cd $(printf '%q' "$remote_dir") && exec \$SHELL'"
 
         # Pane 0 = remote nvim
         tmux send-keys -t "$selected_name".0 "$connect_cmd" C-j
