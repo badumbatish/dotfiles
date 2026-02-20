@@ -12,6 +12,7 @@ vim.opt.shiftwidth     = 2
 -- vim.opt.expandtab      = true
 vim.opt.incsearch      = true
 vim.opt.termguicolors  = true
+vim.opt.background     = "light"
 vim.opt.spell          = false
 vim.opt.jumpoptions = "stack,view"
 vim.opt.syntax         = "on"
