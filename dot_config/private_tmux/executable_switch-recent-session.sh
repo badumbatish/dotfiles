@@ -4,9 +4,9 @@
 current_session=$(tmux display-message -p '#S')
 
 # Get the most recently attached session that's not the current one
-target_session=$(tmux list-sessions -F '#{session_last_attached} #{session_name}' | \
+target_session=$(tmux list-sessions -F '#{session_last_attached}|#{session_name}' | \
     sort -rn | \
-    awk -v current="$current_session" '$2 != current {print $2; exit}')
+    awk -F'|' -v current="$current_session" '$2 != current {print $2; exit}')
 
 # If we found a target session, switch to it
 if [ -n "$target_session" ]; then
