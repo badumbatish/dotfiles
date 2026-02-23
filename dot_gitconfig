@@ -54,4 +54,4 @@
 	required = true
 	clean = git-lfs clean -- %f
 [http]
-	cookiefile = ~/.gitcookies
+	cookiefile = /home/jjasmine/.gitcookies
