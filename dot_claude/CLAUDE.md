@@ -1,4 +1,4 @@
-# CLAUDE.md
+# CLAUDE.md (Global)
 
 ## KNOWLEDGE BASE
 - If the project has a local `knowledge_base/`, read relevant parts to understand the codebase.
