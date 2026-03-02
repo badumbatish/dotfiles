@@ -3,8 +3,6 @@
     "allow": [
       "WebFetch(domain:*)",
       "WebSearch",
-      "mcp__rag__search",
-      "mcp__rag__reindex"
     ]
   },
   "statusLine": {
