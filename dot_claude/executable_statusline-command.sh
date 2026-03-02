@@ -1,6 +1,6 @@
 #!/bin/bash
 # Claude Code status line — 2-line layout with color:
-#   Model: <name>  TotalCtx: <tokens>  Cost: $<usd>  ⎇ <branch>  Session: <dur>
+#   Model: <name>  Ctx: <tokens>  ⎇ <branch>  Session: <dur>
 #   cwd: <directory>
 
 # --- ANSI colors ---
@@ -13,7 +13,7 @@ MAGENTA=$'\033[35m'
 # Read JSON data that Claude Code sends to stdin
 input=$(cat)
 if [ -z "$input" ]; then
-    printf '%s\n%s' "${RST}Model: unknown  TotalCtx: 0  Cost: \$0.00  Session: 0s" "${RST}cwd: $(pwd)"
+    printf '%s\n%s' "${RST}Model: unknown  Ctx: 0  Session: 0s" "${RST}cwd: $(pwd)"
     exit 0
 fi
 
@@ -22,7 +22,6 @@ model=""
 cwd=""
 ctx_fmt="0"
 duration_ms=0
-cost_usd="0.00"
 
 # Parse JSON with jq (fast ~5ms), read via NUL-delimited stream — no eval needed
 # Fall back to python3 if jq is missing
@@ -32,18 +31,11 @@ if command -v jq >/dev/null 2>&1; then
         IFS= read -r -d '' cwd
         IFS= read -r -d '' ctx_fmt
         IFS= read -r -d '' duration_ms
-        IFS= read -r -d '' cost_usd
     } < <(echo "$input" | jq -j '
         def fmt_tokens:
             if . >= 1000000 then (. / 1000000 * 10 | round / 10 | tostring) + "M"
             elif . >= 1000 then (. / 1000 * 10 | round / 10 | tostring) + "k"
             else tostring
-            end;
-
-        def fmt_cost:
-            if . >= 1.0 then ("$" + (. * 100 | round / 100 | tostring | if test("\\.") then . else . + ".00" end))
-            elif . >= 0.01 then ("$" + (. * 1000 | round / 1000 | tostring | if test("\\.") then . else . + ".000" end))
-            else ("$" + (. * 10000 | round / 10000 | tostring | if test("\\.") then . else . + ".0000" end))
             end;
 
         ((.model // {}).display_name // ""),
@@ -53,8 +45,6 @@ if command -v jq >/dev/null 2>&1; then
         (((.context_window // {}).total_input_tokens // 0) + ((.context_window // {}).total_output_tokens // 0) | fmt_tokens),
         "\u0000",
         ((.cost // {}).total_duration_ms // 0 | tostring),
-        "\u0000",
-        ((.cost // {}).total_cost_usd // 0 | fmt_cost),
         "\u0000"
     ' 2>/dev/null) || true
 else
@@ -70,9 +60,7 @@ cwd = (d.get("workspace") or {}).get("current_dir", "")
 
 cw = d.get("context_window") or {}
 ctx = cw.get("total_input_tokens", 0) + cw.get("total_output_tokens", 0)
-cost_obj = d.get("cost") or {}
-duration_ms = cost_obj.get("total_duration_ms", 0)
-total_cost = cost_obj.get("total_cost_usd", 0.0)
+duration_ms = (d.get("cost") or {}).get("total_duration_ms", 0)
 
 if ctx >= 1000000:
     ctx_s = f"{ctx/1000000:.1f}M"
@@ -81,18 +69,10 @@ elif ctx >= 1000:
 else:
     ctx_s = str(int(ctx))
 
-if total_cost >= 1.0:
-    cost_s = f"${total_cost:.2f}"
-elif total_cost >= 0.01:
-    cost_s = f"${total_cost:.3f}"
-else:
-    cost_s = f"${total_cost:.4f}"
-
 print(f"model={shlex.quote(model)}")
 print(f"cwd={shlex.quote(cwd)}")
 print(f"ctx_fmt={shlex.quote(ctx_s)}")
 print(f"duration_ms={int(duration_ms)}")
-print(f"cost_usd={shlex.quote(cost_s)}")
 ' 2>/dev/null)" || true
 fi
 
@@ -141,14 +121,12 @@ fi
 
 # --- Build lines ---
 : "${ctx_fmt:=0}"
-: "${cost_usd:=\$0.00}"
 dur_fmt=$(fmt_duration "${duration_ms:-0}")
 short_cwd=$(truncate_path "${cwd:-$(pwd)}" 50)
 
 # Leading RST overrides Claude Code's dim styling on the status area
 line1="${RST}Model: ${CYAN}${model:-unknown}${RST}"
-line1="${line1}  TotalCtx: ${YELLOW}${ctx_fmt}${RST}"
-line1="${line1}  Cost: ${YELLOW}${cost_usd}${RST}"
+line1="${line1}  Ctx: ${YELLOW}${ctx_fmt}${RST}"
 [ -n "$branch" ] && line1="${line1}  ${MAGENTA}⎇ ${branch}${RST}"
 line1="${line1}  Session: ${CYAN}${dur_fmt}${RST}"
 
