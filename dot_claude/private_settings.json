@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "WebFetch(domain:*)",
-      "WebSearch"
+      "WebSearch",
+      "mcp__rag__search",
+      "mcp__rag__reindex"
     ]
   },
   "statusLine": {
