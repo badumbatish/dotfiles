@@ -14,6 +14,7 @@ local language_servers = {
   "cmake-language-server",
   "rust_analyzer",
   "jsonls",
+  "hls",
   "starpls"
 }
 vim.lsp.set_log_level(4)
