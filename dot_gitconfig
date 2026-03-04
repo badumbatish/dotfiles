@@ -22,7 +22,7 @@
     ra = rebase --abort
     aoe = "!git commit --amend --no-edit"
     brsel = "!git branch | fzf | pbcopy"
-	supdate = submodule update --remote --rebase --progress --jobs 4
+	supdate = submodule update --remote --rebase
 	sdiff = \\!git diff && git submodule foreach git diff
 [init]
 	defaultBranch = main
