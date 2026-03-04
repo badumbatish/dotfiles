@@ -5,7 +5,7 @@ end, { desc = "LSP hover with border" })
 
 local language_servers = {
   "lua_ls",
-  -- "pyright", "pylsp",
+  "pylsp",
   "clangd", "tblgen_lsp_server", "mlir_lsp_server",
   "cir_lsp_server",
   "fortls",
