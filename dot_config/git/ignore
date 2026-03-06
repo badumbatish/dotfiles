@@ -1,5 +1,4 @@
 build_debug/
-build
 build_native
 
 **/.claude/settings.local.json
