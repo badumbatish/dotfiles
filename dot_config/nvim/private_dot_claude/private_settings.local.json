@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(nvim --version:*)",
-      "Bash(nvim:*)"
+      "Bash(nvim:*)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:github.com)"
     ],
     "deny": [],
     "ask": []
