@@ -65,7 +65,7 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
         fi
 
         if [[ "$USER" == "jjasmine" ]]; then
-            connect_cmd="mosh '$host' -- bash -c 'cd $(printf '%q' "$remote_dir") && exec \$SHELL'"
+            connect_cmd="mosh --predict=always --ssh='ssh -o ControlMaster=auto -o ControlPath=~/.ssh/sockets/%r@%h-%p' '$host' -- bash -c 'cd $(printf '%q' "$remote_dir") && exec \$SHELL'"
         else
             connect_cmd="ssh -t -o RemoteCommand=none '$host' 'cd $(printf '%q' "$remote_dir") && exec \$SHELL'"
         fi

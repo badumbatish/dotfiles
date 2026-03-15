@@ -29,6 +29,9 @@ chezmoi add ~/.local/bin/gh_report
 
 
 chezmoi add ~/.config/hypr/hyprland.conf
+# INFO: SSH sockets (empty dir)
+chezmoi add ~/.ssh/sockets
+
 # INFO: ccache
 chezmoi add ~/.ccache/ccache.conf ~/.lldbinit
 
