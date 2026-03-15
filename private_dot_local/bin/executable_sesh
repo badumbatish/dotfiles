@@ -3,13 +3,13 @@
 if [[ $# -eq 1 ]]; then
     selected=$1
 else
+    # Collect all paths, mark active tmux sessions, sort active to top
     selected=$(
         (
             [[ -f ~/.ssh/config ]] && awk '$1 == "Host" { for (i=2; i<=NF; i++) print "ssh://" $i }' ~/.ssh/config
 
             for dir in ~/Developer/{github,igalia,nvim_proj,tangled,codeberg} ~/projects ~/Documents/"Compiler and tech"/"Georgia Tech"/""; do
                 if test -d "$dir"; then
-                    # Only find directories, no recursion into subdirectories
                     find "$dir" -maxdepth 1 -mindepth 1 -type d
                 fi
             done
@@ -22,7 +22,18 @@ else
                     echo "$path"
                 fi
             done
-        ) | fzf 
+        ) | {
+            active=() inactive=()
+            while IFS= read -r path; do
+                name=$(basename "$path" | tr . _)
+                if tmux has-session -t="$name" 2>/dev/null; then
+                    active+=("● $path")
+                else
+                    inactive+=("  $path")
+                fi
+            done
+            printf '%s\n' "${active[@]}" "${inactive[@]}" 
+        } | fzf --nth=2.. | sed 's/^[● ] //'
     )
 fi
 
