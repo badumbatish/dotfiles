@@ -64,7 +64,11 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
             remote_dir=""
         fi
 
-        connect_cmd="ssh -t -o RemoteCommand=none '$host' 'cd $(printf '%q' "$remote_dir") && exec \$SHELL'"
+        if [[ "$USER" == "jjasmine" ]]; then
+            connect_cmd="mosh '$host' -- bash -c 'cd $(printf '%q' "$remote_dir") && exec \$SHELL'"
+        else
+            connect_cmd="ssh -t -o RemoteCommand=none '$host' 'cd $(printf '%q' "$remote_dir") && exec \$SHELL'"
+        fi
 
         # Pane 0 = remote nvim
         tmux send-keys -t "$selected_name".0 "$connect_cmd" C-j
