@@ -28,13 +28,13 @@ else
             while IFS= read -r path; do
                 name=$(basename "$path" | tr . _)
                 if tmux has-session -t="$name" 2>/dev/null; then
-                    active+=("● $path")
+                    active+=($'\033[32m●\033[0m'" $path")
                 else
                     inactive+=("  $path")
                 fi
             done
             printf '%s\n' "${active[@]}" "${inactive[@]}" 
-        } | fzf --nth=2.. | sed 's/^[● ] //'
+        } | fzf --ansi --nth=2.. | sed 's/^[● ] //'
     )
 fi
 
