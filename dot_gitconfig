@@ -58,3 +58,5 @@
 	clean = git-lfs clean -- %f
 [http]
 	cookiefile = ~/.gitcookies
+[mailmap]
+	file = /Users/jjasmine/.mailmap
