@@ -34,7 +34,7 @@ else
                 fi
             done
             printf '%s\n' "${active[@]}" "${inactive[@]}" 
-        } | fzf --ansi --nth=2.. | sed 's/^[● ] //'
+        } | fzf --ansi | sed 's/^[● ] //'
     )
 fi
 

@@ -16,7 +16,7 @@ yabai -m config                                 \
     external_bar                 off:40:0       \
     menubar_opacity              1.0            \
     mouse_follows_focus          on            \
-    focus_follows_mouse          on            \
+    focus_follows_mouse          autofocus     \
     display_arrangement_order    default        \
     window_origin_display        default        \
     window_placement             second_child   \
@@ -56,8 +56,6 @@ yabai -m rule --add label="Dictionary" app="^Dictionary$" manage=off
 yabai -m rule --add label="mpv" app="^mpv$" manage=off
 yabai -m rule --add label="Software Update" title="Software Update" manage=off
 yabai -m rule --add label="About This Mac" app="System Information" title="About This Mac" manage=off
-yabai -m rule --add label="Chrome" app="^Google Chrome$" space=1
-yabai -m rule --add label="Kitty" app="^kitty$" space=2
 
 echo "yabai configuration loaded.."
 

@@ -1,3 +1,7 @@
-sudo yabai --load-sa
-yabai --restart-service
+sudo nvram boot-args=-arm64e_preview_abi
+yabai --stop-service
+yabai --start-service
 skhd --restart-service
+killall Dock
+sleep 2
+sudo yabai --load-sa
