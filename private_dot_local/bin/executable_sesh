@@ -76,11 +76,7 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
             remote_dir=""
         fi
 
-        if [[ "$USER" == "jjasmine" ]]; then
-            connect_cmd="mosh --predict=always --ssh='ssh -o ControlMaster=auto -o ControlPath=~/.ssh/sockets/%r@%h-%p' '$host' -- bash -c 'cd $(printf '%q' "$remote_dir") && exec \$SHELL'"
-        else
-            connect_cmd="ssh -t -o RemoteCommand=none '$host' 'cd $(printf '%q' "$remote_dir") && exec \$SHELL'"
-        fi
+        connect_cmd="ssh -t '$host' 'cd $(printf '%q' "$remote_dir") && exec \$SHELL'"
 
         # Pane 0 = remote nvim
         tmux send-keys -t "$selected_name".0 "$connect_cmd" C-j
@@ -93,10 +89,10 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
         tmux split-window -v -t "$selected_name:shell.1"
         tmux send-keys -t "$selected_name:shell.2" "$connect_cmd" C-j
 
-        # Right-top: git status
+        # Right-top: claude
         tmux send-keys -t "$selected_name:shell.1" "claude" C-j
 
-        # Right-bottom: ls
+        # Right-bottom: claude
         tmux send-keys -t "$selected_name:shell.2" "claude" C-j
 
         tmux select-pane -t "$selected_name:shell.0"
