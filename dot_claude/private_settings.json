@@ -7,7 +7,14 @@
       "Edit(/tmp/**)",
       "Read(/tmp/**)",
       "Bash(curl:*)",
-      "Bash(wget:*)"
+      "Bash(wget:*)",
+      "Bash(cargo:*)",
+      "Bash(lldb:*)",
+      "Bash(clang:*)",
+      "Bash(clang++:*)",
+      "Bash(rustc:*)",
+      "Bash(ninja:*)",
+      "Bash(cmake:*)"
     ]
   },
   "statusLine": {
