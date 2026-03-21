@@ -2,7 +2,12 @@
   "permissions": {
     "allow": [
       "WebFetch(domain:*)",
-      "WebSearch"
+      "WebSearch",
+      "Write(/tmp/**)",
+      "Edit(/tmp/**)",
+      "Read(/tmp/**)",
+      "Bash(curl:*)",
+      "Bash(wget:*)"
     ]
   },
   "statusLine": {
