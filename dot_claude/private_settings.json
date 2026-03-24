@@ -2,6 +2,9 @@
   "permissions": {
     "allow": [
       "WebFetch(domain:*)",
+      "WebFetch(*)",
+      "Fetch(domain:*)",
+      "Fetch(*)",
       "WebSearch",
       "Write(/tmp/**)",
       "Edit(/tmp/**)",
@@ -14,7 +17,14 @@
       "Bash(clang++:*)",
       "Bash(rustc:*)",
       "Bash(ninja:*)",
-      "Bash(cmake:*)"
+      "Bash(cmake:*)",
+      "Bash(build/bin/:*)",
+      "Bash(build_debug/bin/:*)",
+      "Bash(gh:*)",
+      "Bash(git:*)",
+      "Bash(cat:*)",
+      "Bash(find:*)",
+      "Bash(grep:*)"
     ]
   },
   "statusLine": {
