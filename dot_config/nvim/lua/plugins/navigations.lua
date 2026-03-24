@@ -766,7 +766,9 @@ return {
         vim.keymap.set('n', '<leader>f', fzf_lua.files, { desc = "Find files" })
         vim.keymap.set("n", "<leader>g",
           fzf_lua.live_grep, { desc = "Find words" })
-        vim.keymap.set('n', '<leader>e', fzf_lua.oldfiles, { desc = "Find buffers" })
+        vim.keymap.set('n', '<leader>e', function()
+          fzf_lua.oldfiles({ cwd_only = true, include_current_session = true })
+        end, { desc = "Find buffers" })
         vim.keymap.set({ 'n', 'v' }, '/', function()
           local ok = fzf_lua.grep_curbuf({
             actions = {

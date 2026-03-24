@@ -1,5 +1,7 @@
 #!/bin/bash
 
+dev_dirs="igalia,github,codeberg"
+
 if [[ $# -eq 1 ]]; then
     selected=$1
 else
@@ -8,7 +10,7 @@ else
         (
             [[ -f ~/.ssh/config ]] && awk '$1 == "Host" { for (i=2; i<=NF; i++) print "ssh://" $i }' ~/.ssh/config
 
-            for dir in ~/Developer/{github,igalia,nvim_proj,tangled,codeberg} ~/projects ~/Documents/"Compiler and tech"/"Georgia Tech"/""; do
+            for dir in $(eval echo "~/Developer/{$dev_dirs,nvim_proj,tangled}") ~/projects ~/Documents/"Compiler and tech"/"Georgia Tech"/""; do
                 if test -d "$dir"; then
                     # Only find directories, no recursion into subdirectories
                     find "$dir" -maxdepth 1 -mindepth 1 -type d
@@ -66,7 +68,7 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
               -o ConnectTimeout=5 \
               -o RemoteCommand=none \
               "$host" \
-              'find ~/Developer/igalia/ ~/Developer/github -maxdepth 1 -type d 2>/dev/null' \
+              "find ~/Developer/{$dev_dirs} -maxdepth 1 -type d 2>/dev/null" \
               2>/dev/null | tr -d '\r'
         )
         # User cancelled fzf
