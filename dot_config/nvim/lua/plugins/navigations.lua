@@ -33,8 +33,10 @@ return {
 
       dependencies = { "nvim-tree/nvim-web-devicons",
         "nvim-treesitter/nvim-treesitter-context",
+        "elanmed/fzf-lua-frecency.nvim",
       },
       config = function()
+
         local context_config = {
           enable = true,            -- Enable this plugin (Can be enabled/disabled later via commands)
           multiwindow = false,      -- Enable multiwindow support.
@@ -141,7 +143,7 @@ return {
           oldfiles = {
             prompt                  = 'History❯ ',
             cwd_only                = true,
-            stat_file               = true, -- verify files exist on disk
+            stat_file               = false, -- verify files exist on disk
             -- can also be a lua function, for example:
             -- stat_file = require("fzf-lua").utils.file_is_readable,
             -- stat_file = function() return true end,
@@ -763,12 +765,11 @@ return {
         })
         local fzf_lua = require("fzf-lua")
 
-        vim.keymap.set('n', '<leader>f', fzf_lua.files, { desc = "Find files" })
+        vim.keymap.set('n', '<leader>f', function()
+          require("fzf-lua-frecency").frecency({ cwd_only = true, display_score = false, _headers = { "cwd" } })
+        end, { desc = "Smart find files (frecency)" })
         vim.keymap.set("n", "<leader>g",
           fzf_lua.live_grep, { desc = "Find words" })
-        vim.keymap.set('n', '<leader>e', function()
-          fzf_lua.oldfiles({ cwd_only = true, include_current_session = true })
-        end, { desc = "Find buffers" })
         vim.keymap.set({ 'n', 'v' }, '/', function()
           local ok = fzf_lua.grep_curbuf({
             actions = {

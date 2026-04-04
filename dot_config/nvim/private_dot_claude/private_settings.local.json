@@ -4,7 +4,10 @@
       "Bash(nvim --version:*)",
       "Bash(nvim:*)",
       "WebFetch(domain:raw.githubusercontent.com)",
-      "WebFetch(domain:github.com)"
+      "WebFetch(domain:github.com)",
+      "Bash(stty -a)",
+      "Bash(fzf:*)",
+      "Bash(python3 -c ':*)"
     ],
     "deny": [],
     "ask": []
