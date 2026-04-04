@@ -16,6 +16,7 @@ vim.opt.background     = "light"
 vim.opt.spell          = false
 vim.opt.jumpoptions = "stack,view"
 vim.opt.syntax         = "on"
+vim.opt.fixendofline   = false
 
 vim.api.nvim_set_hl(0, 'QuickFixLine', { link = 'CursorLine' })
 vim.diagnostic.config({

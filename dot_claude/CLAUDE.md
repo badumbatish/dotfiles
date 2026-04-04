@@ -7,7 +7,7 @@
 
 ## PLANNING
 - When planning, for maximum thinking power, you ought to read the knowledge_base if existing to help you with extra context for planning.
-- After you've produced a plan for the first time, spawn a swarm of agents to find hole in your plans and to verify your plan is solid, then present it to me with the improved version.
+- When writing plans that reference external tools/APIs/flags, verify claims against the actual source (e.g. read the CMakeLists.txt, grep for the flag) before writing them into the plan. Don't guess.
 
 ## WORKFLOW
 - When retrying a previously failed command, re-run it after each logical fix step to confirm progress.
