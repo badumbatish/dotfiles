@@ -21,12 +21,16 @@ local greek = {
   { "Psi",     "Ψ" }, { "Omega",   "Ω" },
 }
 
-vim.api.nvim_create_autocmd("BufEnter", {
+vim.api.nvim_create_autocmd("BufNew", {
   pattern = "*",
-  callback = function()
-    for _, pair in ipairs(greek) do
-      vim.fn.matchadd("Conceal", [[\\\]] .. pair[1], 10, -1, { conceal = pair[2] })
-    end
+  callback = function(args)
+    if vim.b[args.buf].greek_conceal_added then return end
+    vim.b[args.buf].greek_conceal_added = true
+    vim.api.nvim_buf_call(args.buf, function()
+      for _, pair in ipairs(greek) do
+        vim.fn.matchadd("Conceal", [[\\\]] .. pair[1], 10, -1, { conceal = pair[2] })
+      end
+    end)
   end,
 })
 

@@ -7,7 +7,8 @@
       "WebFetch(domain:github.com)",
       "Bash(stty -a)",
       "Bash(fzf:*)",
-      "Bash(python3 -c ':*)"
+      "Bash(python3 -c ':*)",
+      "Read(//home/jjasmine/.local/state/nvim/**)"
     ],
     "deny": [],
     "ask": []

@@ -17,7 +17,7 @@ local language_servers = {
   "hls",
   "starpls"
 }
-vim.lsp.set_log_level(4)
+vim.lsp.set_log_level(vim.log.levels.ERROR)
 
 for _, name in ipairs(language_servers) do
   local ok, config = pcall(require, "lsp." .. name)

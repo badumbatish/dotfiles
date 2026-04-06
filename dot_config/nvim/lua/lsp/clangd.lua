@@ -130,6 +130,13 @@ return {
     end
   end,
   on_attach = function(client, bufnr)
+    -- Kill older clangd clients for the same root to prevent orphaned processes
+    for _, other in ipairs(vim.lsp.get_clients({ name = "clangd" })) do
+      if other.id ~= client.id and other.root_dir == client.root_dir then
+        other:stop()
+      end
+    end
+
     vim.api.nvim_buf_create_user_command(bufnr, 'LspClangdSwitchSourceHeader', function()
       switch_source_header(bufnr, client)
     end, { desc = 'Switch between source/header' })

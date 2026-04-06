@@ -80,17 +80,21 @@ return
     vim.api.nvim_create_autocmd("User", {
       pattern = "OilEnter",
       callback = vim.schedule_wrap(function(args)
-        if vim.api.nvim_get_current_buf() == args.data.buf and oil.get_cursor_entry() then
-          oil.open_preview({
-            split = "botright"
-          })
-          vim.schedule(function()
-            local total = vim.o.columns
-            local target = math.floor(total * 0.75)
-            vim.cmd("vertical resize " .. target)
-            vim.cmd("wincmd p") -- go back to previous window
-          end)
+        if vim.api.nvim_get_current_buf() ~= args.data.buf or not oil.get_cursor_entry() then
+          return
         end
+        -- Skip if preview window is already open in this tab
+        for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+          if vim.wo[win].previewwindow then
+            return
+          end
+        end
+        oil.open_preview({ split = "botright" })
+        vim.schedule(function()
+          local target = math.floor(vim.o.columns * 0.75)
+          vim.cmd("vertical resize " .. target)
+          vim.cmd("wincmd p")
+        end)
       end),
     })
 

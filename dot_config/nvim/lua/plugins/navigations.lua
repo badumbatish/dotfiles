@@ -586,6 +586,9 @@ return {
             },
           },
           keymaps = {
+            fzf = {
+              ["ctrl-q"] = "select-all+accept",
+            },
             prompt          = "Keymaps> ",
             winopts         = { preview = { layout = "vertical" } },
             fzf_opts        = { ["--tiebreak"] = "index", },
@@ -771,10 +774,15 @@ return {
         vim.keymap.set("n", "<leader>g",
           fzf_lua.live_grep, { desc = "Find words" })
         vim.keymap.set({ 'n', 'v' }, '/', function()
+          local actions = require("fzf-lua.actions")
           local ok = fzf_lua.grep_curbuf({
             actions = {
               ["default"] = function(selected, opts)
-                require("fzf-lua.actions").file_edit(selected, opts)
+                if #selected > 1 then
+                  actions.file_sel_to_qf(selected, opts)
+                  return
+                end
+                actions.file_edit(selected, opts)
                 local query = opts.__call_opts and opts.__call_opts.query or ""
                 if query ~= "" then
                   local case = query:match("[A-Z]") and "\\C" or "\\c"

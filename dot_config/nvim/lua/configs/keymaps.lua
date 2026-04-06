@@ -26,8 +26,8 @@ keymap("v", "<Tab>", ">gv", { noremap = true, silent = true, desc = "Persistent 
 keymap("n", "<C-u>", "8k", { noremap = true, silent = true, desc = "Scroll up 8 lines" })
 keymap("n", "<C-d>", "8j", { noremap = true, silent = true, desc = "Scroll down 8 lines" })
 
-keymap("n", "<S-l>", ":tabnext<CR>", { noremap = true, silent = true, desc = "Go to tab on the right" })
-keymap("n", "<S-h>", ":tabprevious<CR>", { noremap = true, silent = true, desc = "Go to tab on the left" })
+keymap("n", "<S-l>", "<cmd>tabnext<CR>", { noremap = true, silent = true, desc = "Go to tab on the right" })
+keymap("n", "<S-h>", "<cmd>tabprevious<CR>", { noremap = true, silent = true, desc = "Go to tab on the left" })
 
 keymap("n", "<leader>s", "<cmd>w<CR>", { noremap = true, silent = true, desc = "Save buffer" })
 keymap("n", "<leader>S", "<cmd>w<CR>", { noremap = true, silent = true, desc = "Save buffer" })

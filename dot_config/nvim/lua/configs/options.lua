@@ -57,7 +57,7 @@ end
 --
 --
 --vim
-vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold", "CursorHoldI" }, {
+vim.api.nvim_create_autocmd({ "FocusGained" }, {
     pattern = "*",
     callback = function()
         if vim.fn.mode() ~= "c" then
