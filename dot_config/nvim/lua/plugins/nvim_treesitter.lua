@@ -1,80 +1,85 @@
 return {
   {
     "nvim-treesitter/nvim-treesitter",
-    dependencies = { "nvim-treesitter/nvim-treesitter-textobjects" },
-    build = ":TSUpdate",
-    branch = 'master',
+    branch = "main",
     lazy = false,
+    build = ":TSUpdate",
     config = function()
-      require("nvim-treesitter.install").update({ with_sync = true })
+      require("nvim-treesitter").setup()
 
+      -- Enable highlighting + indent per-buffer, auto-installing the parser
+      -- on demand (replaces the old `auto_install = true`).
+      vim.api.nvim_create_autocmd("FileType", {
+        callback = function(args)
+          local bufnr = args.buf
+          local ft = args.match
+          if ft == "oil" then return end
 
-      require 'nvim-treesitter.configs'.setup {
-        -- A list of parser names, or "all" (the five listed parsers should always be installed)
-        ensure_installed = {},
-        sync_install = false,
-        auto_install = true,
-        highlight = { enable = true },
-        ignore_install = {},
-        modules = {},
+          local lang = vim.treesitter.language.get_lang(ft)
+          if not lang then return end
 
-        textobjects = {
-          select = {
-            enable = true,
+          local installed = require("nvim-treesitter.config").get_installed("parsers")
+          local have = vim.tbl_contains(installed, lang)
 
-            -- Automatically jump forward to textobj, similar to targets.vim
-            lookahead = true,
+          local function start()
+            pcall(vim.treesitter.start, bufnr, lang)
+            vim.bo[bufnr].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          end
 
-            keymaps = {
-              -- You can use the capture groups defined in textobjects.scm
-              ["af"] = "@function.outer",
-              ["if"] = "@function.inner",
-              ["ac"] = "@class.outer",
-              -- You can optionally set descriptions to the mappings (used in the desc parameter of
-              -- nvim_buf_set_keymap) which plugins like which-key display
-              ["ic"] = { query = "@class.inner", desc = "Select inner part of a class region" },
-              -- You can also use captures from other query groups like `locals.scm`
-              ["as"] = { query = "@local.scope", query_group = "locals", desc = "Select language scope" },
-            },
-            -- You can choose the select mode (default is charwise 'v')
-            --
-            -- Can also be a function which gets passed a table with the keys
-            -- * query_string: eg '@function.inner'
-            -- * method: eg 'v' or 'o'
-            -- and should return the mode ('v', 'V', or '<c-v>') or a table
-            -- mapping query_strings to modes.
-            selection_modes = {
-              ['@parameter.outer'] = 'v',               -- charwise
-              ['@function.outer'] = 'V',                -- linewise
-              ['@class.outer'] = '<c-v>',               -- blockwise
-            },
-            -- If you set this to `true` (default is `false`) then any textobject is
-            -- extended to include preceding or succeeding whitespace. Succeeding
-            -- whitespace has priority in order to act similarly to eg the built-in
-            -- `ap`.
-            --
-            -- Can also be a function which gets passed a table with the keys
-            -- * query_string: eg '@function.inner
-            -- * selection_mode: eg 'v'
-            -- and should return true or false
-            include_surrounding_whitespace = true,
-          },
-        },
-      }
+          if have then
+            start()
+          else
+            require("nvim-treesitter").install({ lang }):await(function()
+              vim.schedule(function()
+                if vim.api.nvim_buf_is_valid(bufnr) then start() end
+              end)
+            end)
+          end
+        end,
+      })
     end,
+  },
 
+  {
+    "nvim-treesitter/nvim-treesitter-textobjects",
+    branch = "main",
+    dependencies = { "nvim-treesitter/nvim-treesitter" },
+    config = function()
+      require("nvim-treesitter-textobjects").setup({
+        select = {
+          lookahead = true,
+          selection_modes = {
+            ["@parameter.outer"] = "v",  -- charwise
+            ["@function.outer"] = "V",   -- linewise
+            ["@class.outer"] = "<c-v>",  -- blockwise
+          },
+          include_surrounding_whitespace = true,
+        },
+      })
+
+      local select_to = function(query, group)
+        return function()
+          require("nvim-treesitter-textobjects.select").select_textobject(query, group or "textobjects")
+        end
+      end
+      vim.keymap.set({ "x", "o" }, "af", select_to("@function.outer"))
+      vim.keymap.set({ "x", "o" }, "if", select_to("@function.inner"))
+      vim.keymap.set({ "x", "o" }, "ac", select_to("@class.outer"))
+      vim.keymap.set({ "x", "o" }, "ic", select_to("@class.inner"),
+        { desc = "Select inner part of a class region" })
+      vim.keymap.set({ "x", "o" }, "as", select_to("@local.scope", "locals"),
+        { desc = "Select language scope" })
+    end,
   },
 
   {
     "nvim-treesitter/nvim-treesitter-context",
-  config = function ()
-      require 'treesitter-context'.setup()
+    config = function()
+      require("treesitter-context").setup()
       vim.keymap.set("n", "[c", function()
         require("treesitter-context").go_to_context(vim.v.count1)
       end, { silent = true, desc = "Jump to 1 layer of context" })
-
       require("treesitter-context").enable()
-    end
+    end,
   },
 }
-
