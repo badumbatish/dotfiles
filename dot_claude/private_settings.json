@@ -1,4 +1,8 @@
 {
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "permissions": {
     "allow": [
       "WebFetch(domain:*)",
@@ -38,8 +42,5 @@
     "lua-lsp@claude-plugins-official": true
   },
   "effortLevel": "high",
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  }
+  "autoMemoryEnabled": false
 }
