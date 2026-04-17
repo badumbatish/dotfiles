@@ -14,7 +14,8 @@
     neovim
     python314
     uv
-    bazel
+    bazel_9
+    bazelisk
     redis
     nil
     nixpkgs-fmt
