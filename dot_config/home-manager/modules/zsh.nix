@@ -22,6 +22,7 @@
     shellAliases = {
       ll = "eza -l";
       gs = "git status";
+      cat = "bat";
     };
 
     sessionVariables = {

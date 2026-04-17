@@ -25,6 +25,11 @@
     gh
     hyperfine
     vscode-json-languageserver
+    tealdeer
+    ncdu
+    pdftk
+    unixtools.xxd
+    ffmpeg
     git
     gnumake
     cmake

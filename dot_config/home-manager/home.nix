@@ -16,6 +16,7 @@
     ./modules/git.nix
     ./modules/ripgrep.nix
     ./modules/java.nix
+    ./modules/newsboat.nix
   ];
 
   programs.home-manager.enable = true;
