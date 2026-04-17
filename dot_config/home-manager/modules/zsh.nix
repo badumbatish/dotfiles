@@ -18,6 +18,20 @@
 
     initContent = ''
       zstyle ':fzf-tab:*' fzf-flags --header='ctrl-space: multi-select | enter: accept'
+
+      if [[ -o interactive ]]; then
+        _auto_venv() {
+          if [[ -z "$VIRTUAL_ENV" && -f "$PWD/.venv/bin/activate" ]]; then
+            source "$PWD/.venv/bin/activate"
+          fi
+        }
+        # autoload: lazy-load the add-zsh-hook helper from $fpath (-U = no alias expansion)
+        autoload -U add-zsh-hook
+        # register _auto_venv to fire on every chpwd (cd/pushd/popd)
+        add-zsh-hook chpwd _auto_venv
+        # run once for the initial $PWD at shell start
+        _auto_venv
+      fi
     '';
 
     shellAliases = {

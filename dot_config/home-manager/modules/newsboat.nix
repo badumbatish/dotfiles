@@ -4,7 +4,7 @@
     enable = true;
 
     urls = [
-      { url = ''query:All Reddit:tags # "reddit"''; }
+      { url = ''"query:All Reddit:tags # \"reddit\""''; }
       { url = "https://www.reddit.com/r/Fire/.rss"; tags = [ "reddit" "fire" ]; }
       { url = "https://www.reddit.com/r/FIREyFemmes/.rss"; tags = [ "reddit" "fire" ]; }
     ];

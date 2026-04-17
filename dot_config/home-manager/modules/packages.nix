@@ -34,6 +34,9 @@
     pdftk
     unixtools.xxd
     ffmpeg
+    protobuf
+    grpc
+    mold
     git
     gnumake
     cmake
