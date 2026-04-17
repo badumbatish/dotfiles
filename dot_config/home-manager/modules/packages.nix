@@ -5,7 +5,6 @@
     fd
     fzf
     sd          # better sed
-    atuin
     bat
     eza
     delta
@@ -15,6 +14,8 @@
     neovim
     python314
     uv
+    bazel
+    redis
     nil
     nixpkgs-fmt
     clang-tools  # clangd + clang-format + clang-tidy
