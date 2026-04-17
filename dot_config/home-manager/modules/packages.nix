@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   home.packages = with pkgs; [
     ripgrep
@@ -24,6 +24,7 @@
     gnumake
     cmake
     cmake-language-server
+    (lib.lowPrio starpls)
     autoconf
     automake
     ccache
