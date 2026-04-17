@@ -1,7 +1,6 @@
 { config, pkgs, ... }:
 {
   home.username = "jjasmine";
-  home.homeDirectory = "/Users/jjasmine";
   home.stateVersion = "24.05";
 
   home.sessionPath = [

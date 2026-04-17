@@ -10,7 +10,6 @@
     shellAliases = {
       ll = "eza -l";
       gs = "git status";
-      hms = "home-manager switch";
     };
 
     history = {

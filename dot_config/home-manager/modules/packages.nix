@@ -13,7 +13,7 @@
     htop
     chezmoi
     neovim
-    python3
+    python314
     uv
     nil
     nixpkgs-fmt
