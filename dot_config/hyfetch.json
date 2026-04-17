@@ -1,0 +1,15 @@
+{
+    "preset": "transgender",
+    "mode": "rgb",
+    "auto_detect_light_dark": false,
+    "light_dark": "light",
+    "lightness": 0.4,
+    "color_align": {
+        "mode": "horizontal"
+    },
+    "backend": "macchina",
+    "args": null,
+    "distro": null,
+    "pride_month_disable": false,
+    "custom_ascii_path": null
+}

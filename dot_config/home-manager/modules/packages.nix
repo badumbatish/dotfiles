@@ -26,6 +26,10 @@
     hyperfine
     vscode-json-languageserver
     tealdeer
+    nom
+    fastfetch
+    hyfetch
+    macchina
     ncdu
     pdftk
     unixtools.xxd

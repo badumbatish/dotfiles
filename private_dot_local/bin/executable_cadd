@@ -29,6 +29,7 @@ chezmoi add ~/.local/bin/gh_report
 
 
 chezmoi add ~/.config/hypr/hyprland.conf
+chezmoi add ~/.config/hyfetch.json
 # INFO: SSH sockets (empty dir)
 chezmoi add ~/.ssh/sockets
 
