@@ -14,6 +14,7 @@
     ./modules/tmux.nix
     ./modules/atuin.nix
     ./modules/git.nix
+    ./modules/ripgrep.nix
   ];
 
   programs.home-manager.enable = true;

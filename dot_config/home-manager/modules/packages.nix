@@ -20,6 +20,11 @@
     nil
     nixpkgs-fmt
     clang-tools  # clangd + clang-format + clang-tidy
+    lldb
+    android-tools
+    gh
+    hyperfine
+    vscode-json-languageserver
     git
     gnumake
     cmake
