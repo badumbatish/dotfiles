@@ -13,6 +13,7 @@
     ./modules/starship.nix
     ./modules/tmux.nix
     ./modules/atuin.nix
+    ./modules/git.nix
   ];
 
   programs.home-manager.enable = true;

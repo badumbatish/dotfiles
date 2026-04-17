@@ -1,0 +1,63 @@
+{ ... }:
+{
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
+    options = {
+      navigate = true;
+      side-by-side = true;
+      line-numbers = true;
+      hyperlinks = true;
+      colorMoved = "default";
+      light = true;
+    };
+  };
+
+  programs.git = {
+    enable = true;
+    lfs.enable = true;
+    signing.format = null;
+
+    settings = {
+      user = {
+        name = "Jasmine Tang";
+        email = "thisisjjasmine@gmail.com";
+      };
+
+      alias = {
+        lg = "log --name-status --graph --color --pretty=format:'%Cred%h%Creset - %Cred%H%Creset  - %Cgreen%as%Creset - %C(yellow)%d%Creset %+C(bold blue)%an%Creset - %Cgreen%s%Creset '";
+        br = "branch";
+        sts = "status";
+        co = "checkout";
+        cb = "checkout -b";
+        cm = "commit -m";
+        p = ''!f() { git checkout "$(git branch | fzf | sed 's/^..//')"; }; f'';
+        ds = "diff --staged";
+        dh = "diff HEAD~1 HEAD";
+        rc = "rebase --continue";
+        ra = "rebase --abort";
+        aoe = "!git commit --amend --no-edit";
+        brsel = "!git branch | fzf | pbcopy";
+        supdate = "submodule update --remote --rebase";
+        sdiff = "!git diff && git submodule foreach git diff";
+      };
+
+      init.defaultBranch = "main";
+      core = {
+        hooksPath = "~/.git-hooks";
+        editor = "nvim";
+      };
+      merge.conflictstyle = "diff3";
+      pager.blame = "delta";
+      feature.manyFiles = true;
+      http.cookiefile = "~/.gitcookies";
+    };
+
+    includes = [
+      {
+        condition = "gitdir:**/igalia/**";
+        contents.user.email = "jjasmine@igalia.com";
+      }
+    ];
+  };
+}
