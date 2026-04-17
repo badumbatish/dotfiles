@@ -28,5 +28,11 @@
     sccache
     doxygen
     sqlite
+    zlib
+    rustc
+    cargo
+    clippy
+    rustfmt
+    rust-analyzer
   ];
 }
