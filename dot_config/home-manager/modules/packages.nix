@@ -23,6 +23,7 @@
     git
     gnumake
     cmake
+    cmake-language-server
     autoconf
     automake
     ccache
