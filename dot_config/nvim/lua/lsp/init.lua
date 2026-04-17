@@ -15,7 +15,8 @@ local language_servers = {
   "rust_analyzer",
   "jsonls",
   "hls",
-  "starpls"
+  "starpls",
+  "nil_ls",
 }
 vim.lsp.log.set_level(vim.log.levels.ERROR)
 

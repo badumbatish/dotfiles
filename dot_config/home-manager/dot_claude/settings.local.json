@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/jjasmine/.config/nvim/lua/lsp/**)",
+      "Read(//Users/jjasmine/.config/nvim/lua/plugins/**)"
+    ]
+  }
+}
