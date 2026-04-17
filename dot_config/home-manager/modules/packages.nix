@@ -19,5 +19,14 @@
     nil
     nixpkgs-fmt
     clang-tools  # clangd + clang-format + clang-tidy
+    git
+    gnumake
+    cmake
+    autoconf
+    automake
+    ccache
+    sccache
+    doxygen
+    sqlite
   ];
 }
