@@ -12,6 +12,7 @@
     ./modules/packages.nix
     ./modules/zsh.nix
     ./modules/starship.nix
+    ./modules/tmux.nix
   ];
 
   programs.home-manager.enable = true;

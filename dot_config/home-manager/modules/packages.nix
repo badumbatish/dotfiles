@@ -12,7 +12,6 @@
     jq
     htop
     chezmoi
-    tmux
     neovim
     python3
     uv

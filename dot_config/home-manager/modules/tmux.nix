@@ -1,0 +1,36 @@
+{ pkgs, ... }:
+{
+  programs.tmux = {
+    enable = true;
+
+    historyLimit = 50000;
+    mouse = true;
+    escapeTime = 10;
+    keyMode = "vi";
+
+    plugins = with pkgs.tmuxPlugins; [
+      vim-tmux-navigator
+    ];
+
+    extraConfig = ''
+      set -g set-clipboard on
+      set -g allow-passthrough on
+      set -g renumber-windows on
+      set-option -g default-shell $SHELL
+
+      # Mouse wheel into copy-mode
+      bind -n WheelUpPane if-shell -F -t = "#{mouse_any_flag}" "send-keys -M" "if -Ft= '#{pane_in_mode}' 'send-keys -M' 'select-pane -t=; copy-mode -e; send-keys -M'"
+      bind -n WheelDownPane select-pane -t= \; send-keys -M
+
+      # Session management
+      bind-key k kill-session
+      unbind m
+      bind-key 'm' display-popup -E "sesh"
+      bind-key 's' run-shell "~/.config/tmux/switch-recent-session.sh"
+
+      # Status bar
+      set -g status-left-length 40
+      set -g status-left '#[bold] [#S] #[default]  '
+    '';
+  };
+}
