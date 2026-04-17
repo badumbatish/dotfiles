@@ -42,5 +42,6 @@
     "lua-lsp@claude-plugins-official": true
   },
   "effortLevel": "high",
-  "autoMemoryEnabled": false
+  "autoMemoryEnabled": false,
+  "skipDangerousModePermissionPrompt": true
 }

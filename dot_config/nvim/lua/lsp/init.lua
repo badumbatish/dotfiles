@@ -35,6 +35,16 @@ end
 
 
 --- AUTO COMMANDS
+vim.api.nvim_create_autocmd("VimLeavePre", {
+  callback = function()
+    for _, c in ipairs(vim.lsp.get_clients()) do
+      local pid = c.rpc and c.rpc.pid
+      pcall(vim.lsp.stop_client, c.id, true)
+      if pid then pcall(vim.uv.kill, pid, "sigkill") end
+    end
+  end,
+})
+
 vim.api.nvim_create_autocmd("BufWritePre", {
   callback = function(args)
     -- vim.lsp.buf.format({

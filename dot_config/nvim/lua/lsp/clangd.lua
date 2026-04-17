@@ -93,7 +93,7 @@ local cuda_root = detect_cuda_paths()
 ---@type vim.lsp.Config
 return {
   cmd = (function()
-      local c = { configs.prebuilt_llvm_bin .. "/clangd" }
+      local c = { configs.prebuilt_llvm_bin .. "/clangd", "-j=3" }
       if cuda_root then
         table.insert(c, "--query-driver=" .. cuda_root .. "/bin/nvcc")
       end
