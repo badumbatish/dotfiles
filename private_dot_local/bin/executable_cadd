@@ -37,6 +37,7 @@ chezmoi add ~/.ccache/ccache.conf ~/.lldbinit
 
 # INFO: nix
 chezmoi add ~/.config/home-manager/
+chezmoi add ~/.config/nix/
 chezmoi add ~/.local/bin/hms
 
 # INFO: COMMIT ALL ADDs, except for scratch/
