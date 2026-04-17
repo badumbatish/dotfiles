@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(nvim --version:*)",
+      "Bash(nvim:*)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:github.com)",
+      "Bash(stty -a)",
+      "Bash(fzf:*)",
+      "Bash(python3 -c ':*)",
+      "Read(//home/jjasmine/.local/state/nvim/**)",
+      "Read(//usr/share/nvim/runtime/queries/lua/**)",
+      "Read(//home/jjasmine/.local/share/nvim/lazy/nvim-treesitter/queries/**)",
+      "Bash(pacman -Qo /usr/share/nvim/runtime/queries/lua/highlights.scm)",
+      "Bash(pacman -Q tree-sitter-lua)",
+      "Bash(pacman -Ss tree-sitter-cli)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

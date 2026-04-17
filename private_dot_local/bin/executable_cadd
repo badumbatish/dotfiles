@@ -36,7 +36,7 @@ chezmoi add ~/.ssh/sockets
 chezmoi add ~/.ccache/ccache.conf ~/.lldbinit
 
 # INFO: nix
-chezmoi add ~/.config/nix/
+chezmoi add ~/.config/home-manager/
 
 # INFO: COMMIT ALL ADDs, except for scratch/
 
