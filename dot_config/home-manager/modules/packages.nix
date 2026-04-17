@@ -4,6 +4,7 @@
     ripgrep
     fd
     fzf
+    sd          # better sed
     atuin
     bat
     eza
