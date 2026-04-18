@@ -65,6 +65,7 @@
     rust-analyzer
     nerd-fonts.cousine
     flock
+    just
   ];
 
   fonts.fontconfig.enable = true;

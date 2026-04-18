@@ -9,11 +9,6 @@
     syntaxHighlighting.enable = true;
 
     plugins = [
-      {
-        name = "fzf-tab";
-        src = pkgs.zsh-fzf-tab;
-        file = "share/fzf-tab/fzf-tab.plugin.zsh";
-      }
     ];
 
     initContent = ''
@@ -49,6 +44,15 @@
           done
         }
         _flake_autoload
+
+        # Atuin's init exports ATUIN_TMUX_POPUP=false; flip it after init via one-shot precmd.
+        if [[ -n $TMUX ]]; then
+          _atuin_popup_enable() {
+            export ATUIN_TMUX_POPUP=true
+            add-zsh-hook -d precmd _atuin_popup_enable
+          }
+          add-zsh-hook precmd _atuin_popup_enable
+        fi
       fi
     '';
 
