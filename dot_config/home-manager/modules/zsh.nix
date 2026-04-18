@@ -32,17 +32,25 @@
         # run once for the initial $PWD at shell start
         _auto_venv
 
-        _flake_reminder() {
-          local flake stem
+        _flake_autoload() {
+          local flake stem cache
           for flake in ~/.config/nix/*/flake.nix(N); do
             stem="''${flake:h:t}"
             # match if any path component of $PWD equals $stem
             if [[ ":''${PWD//\//:}:" == *":$stem:"* ]]; then
               print -P "%F{39}[nix]%f %F{cyan}flake available:%f nix develop ~/.config/nix/$stem  %F{yellow}(alias: $stem-shell)%f"
+              cache="$HOME/.cache/nix-dev-env-$stem"
+              if [[ ! -f $cache || ~/.config/nix/$stem/flake.lock -nt $cache ]]; then
+                print -P "%F{39}[nix]%f building $stem devshell env..."
+                mkdir -p "$HOME/.cache"
+                nix print-dev-env ~/.config/nix/$stem > $cache 2>/dev/null || { rm -f $cache; continue; }
+              fi
+              eval "$(<$cache)"
+              print -P "%F{39}[nix]%f %F{green}loaded:%f $stem devshell"
             fi
           done
         }
-        _flake_reminder
+        _flake_autoload
       fi
     '';
 

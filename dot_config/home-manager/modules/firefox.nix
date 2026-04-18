@@ -17,7 +17,14 @@ in
 
       settings = {
         "extensions.autoDisableScopes" = 0;
+        "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
       };
+
+      userChrome = ''
+        #tabbrowser-tabs .tab-label {
+          font-size: 20px !important;
+        }
+      '';
     };
   };
 }
