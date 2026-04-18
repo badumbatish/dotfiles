@@ -25,6 +25,9 @@ return {
           local function start()
             pcall(vim.treesitter.start, bufnr, lang)
             vim.bo[bufnr].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+            -- Disable Vim's syntax engine on TS-enabled buffers to avoid
+            -- running two highlighters in parallel (typing/scroll lag).
+            vim.bo[bufnr].syntax = ""
           end
 
           if have then

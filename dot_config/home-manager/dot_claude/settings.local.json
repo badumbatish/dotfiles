@@ -7,7 +7,9 @@
       "Read(//usr/lib/**)",
       "Bash(pacman -Q glibc)",
       "Bash(nix-env -qaP -A nixpkgs)",
-      "Bash(pacman *)"
+      "Bash(pacman *)",
+      "Read(//home/jjasmine/.local/share/nvim/**)",
+      "Bash(find / -path \"*/lspconfig/configs/nixd*\")"
     ]
   }
 }

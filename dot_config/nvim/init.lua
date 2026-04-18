@@ -30,3 +30,4 @@ require('lazy').setup({
 })
 
 vim.opt.cursorline = true
+vim.opt.cursorlineopt = "number"

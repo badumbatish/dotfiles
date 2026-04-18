@@ -20,6 +20,7 @@
     ./modules/tealdeer.nix
     ./modules/kitty.nix
     ./modules/firefox.nix
+    ./modules/repos.nix
   ];
 
   programs.home-manager.enable = true;

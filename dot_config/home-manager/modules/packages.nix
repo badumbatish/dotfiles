@@ -10,6 +10,7 @@
     delta
     jq
     htop
+    speedtest-cli
     chezmoi
     neovim
     python314
@@ -20,7 +21,7 @@
     bazel_9
     bazelisk
     redis
-    nil
+    nixd
     nixpkgs-fmt
     clang-tools  # clangd + clang-format + clang-tidy
     lldb

@@ -33,20 +33,16 @@
         _auto_venv
 
         _flake_autoload() {
-          local flake stem cache
+          # Guard: if we're already inside a nix develop shell, don't recurse
+          [[ -n $IN_NIX_SHELL ]] && return
+          local flake stem
           for flake in ~/.config/nix/*/flake.nix(N); do
             stem="''${flake:h:t}"
             # match if any path component of $PWD equals $stem
             if [[ ":''${PWD//\//:}:" == *":$stem:"* ]]; then
-              print -P "%F{39}[nix]%f %F{cyan}flake available:%f nix develop ~/.config/nix/$stem  %F{yellow}(alias: $stem-shell)%f"
-              cache="$HOME/.cache/nix-dev-env-$stem"
-              if [[ ! -f $cache || ~/.config/nix/$stem/flake.lock -nt $cache ]]; then
-                print -P "%F{39}[nix]%f building $stem devshell env..."
-                mkdir -p "$HOME/.cache"
-                nix print-dev-env ~/.config/nix/$stem > $cache 2>/dev/null || { rm -f $cache; continue; }
-              fi
-              eval "$(<$cache)"
-              print -P "%F{39}[nix]%f %F{green}loaded:%f $stem devshell"
+              print -P "\n%F{39}[nix]%f %F{cyan}flake available:%f nix develop ~/.config/nix/$stem  %F{yellow}(alias: $stem-shell)%f"
+              print -P "\n%F{39}[nix]%f %F{cyan}entering $stem devshell...%f"
+              exec nix develop ~/.config/nix/$stem -c zsh
             fi
           done
         }
