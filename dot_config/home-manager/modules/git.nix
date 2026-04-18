@@ -51,12 +51,17 @@
       pager.blame = "delta";
       feature.manyFiles = true;
       http.cookiefile = "~/.gitcookies";
+      gerrit.createChangeId = false;
     };
 
     includes = [
       {
         condition = "gitdir:**/igalia/**";
         contents.user.email = "jjasmine@igalia.com";
+      }
+      {
+        condition = "gitdir:**/work/**";
+        contents.gerrit.createChangeId = "always";
       }
     ];
   };

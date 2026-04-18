@@ -13,6 +13,9 @@
     chezmoi
     neovim
     python314
+    python314.pkgs.pexpect
+    python314.pkgs.pyyaml
+    python314.pkgs.lit
     uv
     bazel_9
     bazelisk
@@ -49,6 +52,13 @@
     doxygen
     sqlite
     zlib
+    libxml2.out
+    libxml2.dev
+    libxml2.bin
+    pkg-config
+    meson
+    ninja
+    cloc
     rustc
     cargo
     clippy

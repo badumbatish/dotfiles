@@ -6,7 +6,8 @@
       "Read(//nix/store/vr7ds8vwbl2fz7pr221d5y0f8n9a5wda-glibc-2.40-218/lib/**)",
       "Read(//usr/lib/**)",
       "Bash(pacman -Q glibc)",
-      "Bash(nix-env -qaP -A nixpkgs)"
+      "Bash(nix-env -qaP -A nixpkgs)",
+      "Bash(pacman *)"
     ]
   }
 }
