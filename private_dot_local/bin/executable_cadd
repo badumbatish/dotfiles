@@ -21,7 +21,7 @@ chezmoi add ~/.config/yabai/yabairc
 chezmoi add ~/.config/skhd/skhdrc
 
 # INFO: Kitty
-chezmoi add ~/.config/kitty/current-theme.conf ~/.config/kitty/dark-theme.auto.conf ~/.config/kitty/light-theme.auto.conf ~/.config/kitty/kitty.conf ~/.config/kitty/no-preference-theme.auto.conf
+chezmoi add ~/.config/kitty/current-theme.conf ~/.config/kitty/dark-theme.auto.conf ~/.config/kitty/light-theme.auto.conf ~/.config/kitty/no-preference-theme.auto.conf
 # INFO: Executable
 chezmoi add ~/.local/bin/cadd ~/.local/bin/sesh  ~/.local/bin/cinstall ~/.local/bin/cpush ~/.local/bin/gitspeedup ~/.local/bin/cap ~/.local/bin/chup ~/.local/bin/yabai_reload
 chezmoi add ~/.local/bin/run_wasm_test_suite.py
@@ -34,7 +34,7 @@ chezmoi add ~/.config/hyfetch.json
 chezmoi add ~/.ssh/sockets
 
 # INFO: ccache
-chezmoi add ~/.ccache/ccache.conf ~/.lldbinit
+chezmoi add ~/.ccache/ccache.conf 
 
 # INFO: nix
 chezmoi add ~/.config/home-manager/
