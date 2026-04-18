@@ -35,18 +35,16 @@
         _flake_autoload() {
           # Guard: if we're already inside a nix develop shell, don't recurse
           [[ -n $IN_NIX_SHELL ]] && return
-          local flake stem lockfile
+          local flake stem
           for flake in ~/.config/nix/*/flake.nix(N); do
             stem="''${flake:h:t}"
             # match if any path component of $PWD equals $stem
             if [[ ":''${PWD//\//:}:" == *":$stem:"* ]]; then
               print -P "\n%F{39}[nix]%f %F{cyan}flake available:%f nix develop ~/.config/nix/$stem  %F{yellow}(alias: $stem-shell)%f"
               print -P "%F{39}[nix]%f %F{cyan}entering $stem devshell...%f"
-              lockfile="''${XDG_CACHE_HOME:-$HOME/.cache}/flake-env.lock"
-              mkdir -p -- "''${lockfile:h}"
-              # Serialize only the eval/cache-warm phase; lock auto-releases when flock's child exits
-              flock "$lockfile" nix develop ~/.config/nix/$stem -c true >/dev/null 2>&1
-              exec nix develop ~/.config/nix/$stem -c zsh
+              # Drop the harmless "SQLite database ... is busy (ignored)" noise
+              # that nix prints when multiple panes evaluate the flake at once.
+              exec nix develop ~/.config/nix/$stem -c zsh 2> >(grep -v "SQLite database.*is busy" >&2)
             fi
           done
         }
