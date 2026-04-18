@@ -66,6 +66,7 @@
     nerd-fonts.cousine
     flock
     just
+    nodejs
   ];
 
   fonts.fontconfig.enable = true;
