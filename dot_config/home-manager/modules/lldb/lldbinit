@@ -1,7 +1,5 @@
-
 settings set frame-format "frame #${frame.index}:{ ${frame.no-debug}${frame.pc}}{ ${module.file.basename}{`${function.name-with-args}{${frame.no-debug}${function.pc-offset}}}}{ at ${line.file.fullpath}:${line.number}}{${function.is-optimized} [opt]}\n"
 
-script
-import os
-if "llvm-project" in os.getcwd():
-    lldb.debugger.HandleCommand("command script import llvm/utils/lldbDataFormatters.py")
+settings set target.max-string-summary-length 4096
+
+command script import ~/.config/lldb/init.py

@@ -5,7 +5,6 @@
     fd
     fzf
     sd          # better sed
-    bat
     eza
     delta
     jq

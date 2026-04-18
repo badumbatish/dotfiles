@@ -21,6 +21,9 @@
     ./modules/kitty.nix
     ./modules/firefox.nix
     ./modules/repos.nix
+    ./modules/scripts.nix
+    ./modules/lldb.nix
+    ./modules/bat.nix
   ];
 
   programs.home-manager.enable = true;
