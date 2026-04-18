@@ -18,7 +18,8 @@ return {
           local lang = vim.treesitter.language.get_lang(ft)
           if not lang then return end
 
-          local installed = require("nvim-treesitter.config").get_installed("parsers")
+          local cfg = require("nvim-treesitter.config")
+          local installed = cfg.get_installed("parsers")
           local have = vim.tbl_contains(installed, lang)
 
           local function start()
@@ -29,6 +30,7 @@ return {
           if have then
             start()
           else
+            if not vim.tbl_contains(cfg.get_available(), lang) then return end
             require("nvim-treesitter").install({ lang }):await(function()
               vim.schedule(function()
                 if vim.api.nvim_buf_is_valid(bufnr) then start() end

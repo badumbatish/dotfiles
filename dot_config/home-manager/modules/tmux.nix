@@ -3,6 +3,7 @@
   programs.tmux = {
     enable = true;
 
+    terminal = "tmux-256color";
     historyLimit = 50000;
     mouse = true;
     escapeTime = 10;
@@ -17,6 +18,9 @@
       set -g allow-passthrough on
       set -g renumber-windows on
       set-option -g default-shell $SHELL
+      # True-color passthrough (kitty reports TERM=xterm-kitty)
+      set -ag terminal-overrides ",xterm-kitty:RGB"
+      set -ag terminal-overrides ",xterm-256color:RGB"
 
       # Mouse wheel into copy-mode
       bind -n WheelUpPane if-shell -F -t = "#{mouse_any_flag}" "send-keys -M" "if -Ft= '#{pane_in_mode}' 'send-keys -M' 'select-pane -t=; copy-mode -e; send-keys -M'"

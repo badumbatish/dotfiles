@@ -45,43 +45,33 @@ vim.keymap.set("n", "<leader>x", function()
 end, { desc = "Make current file executable" })
 
 -- Smart quickfix navigation: jump to item if only 1, otherwise cnext/cprev with cycling
-keymap("n", "n", function()
-  local qf = vim.fn.getqflist({ idx = 0, size = 0 })
-
-  if qf.size == 0 then
-    return
+-- Step through loclist (preferred if present) or quickfix.
+-- direction: "next" or "prev"
+local function step_list(direction)
+  local lists = {
+    { get = function() return vim.fn.getloclist(0, { idx = 0, size = 0 }) end,
+      seed = "ll 1", next = "lnext", prev = "lprev", first = "lfirst", last = "llast" },
+    { get = function() return vim.fn.getqflist({ idx = 0, size = 0 }) end,
+      seed = "cc 1", next = "cnext", prev = "cprev", first = "cfirst", last = "clast" },
+  }
+  for _, l in ipairs(lists) do
+    local info = l.get()
+    if info.size > 0 then
+      if info.idx == 0 then
+        vim.cmd(l.seed)
+      else
+        local cmd = direction == "next" and l.next or l.prev
+        local wrap = direction == "next" and l.first or l.last
+        local ok = pcall(vim.cmd, cmd)
+        if not ok then vim.cmd(wrap) end
+      end
+      return
+    end
   end
+end
 
-  -- No current entry yet → seed to first
-  if qf.idx == 0 then
-    vim.cmd("cc 1")
-    return
-  end
-
-  local ok = pcall(vim.cmd, "cnext")
-  if not ok then
-    vim.cmd("cfirst")
-  end
-end, opts)
-
-keymap("n", "m", function()
-  local qf = vim.fn.getqflist({ idx = 0, size = 0 })
-
-  if qf.size == 0 then
-    return
-  end
-
-  -- No current entry yet → seed to first
-  if qf.idx == 0 then
-    vim.cmd("cc 1")
-    return
-  end
-
-  local ok = pcall(vim.cmd, "cprev")
-  if not ok then
-    vim.cmd("clast")
-  end
-end, opts)
+keymap("n", "n", function() step_list("next") end, opts)
+keymap("n", "m", function() step_list("prev") end, opts)
 
 vim.keymap.set("x", "<leader>lr", function()
   local selected = utils.extract_vis_text()

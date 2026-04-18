@@ -28,7 +28,6 @@
     gh
     hyperfine
     vscode-json-languageserver
-    tealdeer
     nom
     fastfetch
     hyfetch
@@ -64,5 +63,8 @@
     clippy
     rustfmt
     rust-analyzer
+    nerd-fonts.cousine
   ];
+
+  fonts.fontconfig.enable = true;
 }

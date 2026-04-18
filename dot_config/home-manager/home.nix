@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 {
   home.username = "jjasmine";
   home.stateVersion = "24.05";
@@ -17,8 +17,13 @@
     ./modules/ripgrep.nix
     ./modules/java.nix
     ./modules/newsboat.nix
+    ./modules/tealdeer.nix
+    ./modules/kitty.nix
+    ./modules/firefox.nix
   ];
 
   programs.home-manager.enable = true;
+
+  targets.genericLinux.enable = pkgs.stdenv.isLinux;
 
 }

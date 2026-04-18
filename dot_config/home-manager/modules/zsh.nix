@@ -31,6 +31,18 @@
         add-zsh-hook chpwd _auto_venv
         # run once for the initial $PWD at shell start
         _auto_venv
+
+        _flake_reminder() {
+          local flake stem
+          for flake in ~/.config/nix/*/flake.nix(N); do
+            stem="''${flake:h:t}"
+            # match if any path component of $PWD equals $stem
+            if [[ ":''${PWD//\//:}:" == *":$stem:"* ]]; then
+              print -P "%F{39}[nix]%f %F{cyan}flake available:%f nix develop ~/.config/nix/$stem  %F{yellow}(alias: $stem-shell)%f"
+            fi
+          done
+        }
+        _flake_reminder
       fi
     '';
 

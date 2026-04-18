@@ -14,15 +14,25 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nur = {
+      url = "github:nix-community/NUR";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    { nixpkgs, home-manager, ... }:
+    { nixpkgs, home-manager, nur, ... }:
     let
       mkHome =
         system: homeDirectory:
+        let
+          pkgs = import nixpkgs {
+            inherit system;
+            overlays = [ nur.overlays.default ];
+          };
+        in
         home-manager.lib.homeManagerConfiguration {
-          pkgs = nixpkgs.legacyPackages.${system};
+          inherit pkgs;
           modules = [
             ./home.nix
             { home.homeDirectory = homeDirectory; }

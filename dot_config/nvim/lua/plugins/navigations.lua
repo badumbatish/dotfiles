@@ -774,6 +774,10 @@ return {
         vim.keymap.set("n", "<leader>g",
           fzf_lua.live_grep, { desc = "Find words" })
         vim.keymap.set({ 'n', 'v' }, '/', function()
+          if vim.bo.buftype == "quickfix" or vim.bo.filetype == "qf" then
+            vim.api.nvim_feedkeys("/", "n", false)
+            return
+          end
           local actions = require("fzf-lua.actions")
           local ok = fzf_lua.grep_curbuf({
             actions = {
