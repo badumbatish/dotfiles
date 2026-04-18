@@ -9,7 +9,10 @@
       "Bash(nix-env -qaP -A nixpkgs)",
       "Bash(pacman *)",
       "Read(//home/jjasmine/.local/share/nvim/**)",
-      "Bash(find / -path \"*/lspconfig/configs/nixd*\")"
+      "Bash(find / -path \"*/lspconfig/configs/nixd*\")",
+      "Read(//home/jjasmine/.config/**)",
+      "Read(//home/jjasmine/.config/tmux/**)",
+      "Read(//home/jjasmine/.local/bin/**)"
     ]
   }
 }
