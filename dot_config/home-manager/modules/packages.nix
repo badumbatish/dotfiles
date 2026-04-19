@@ -67,7 +67,7 @@
     flock
     just
     nodejs
-    libfido2
+    openssh
   ];
 
   fonts.fontconfig.enable = true;

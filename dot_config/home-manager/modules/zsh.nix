@@ -15,6 +15,7 @@
       zstyle ':fzf-tab:*' fzf-flags --header='ctrl-space: multi-select | enter: accept'
 
       if [[ -o interactive ]]; then
+
         _auto_venv() {
           if [[ -z "$VIRTUAL_ENV" && -f "$PWD/.venv/bin/activate" ]]; then
             source "$PWD/.venv/bin/activate"
