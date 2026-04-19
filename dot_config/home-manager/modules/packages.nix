@@ -68,6 +68,9 @@
     just
     nodejs
     openssh
+    perl
+    openssl
+    openssl.dev
   ];
 
   fonts.fontconfig.enable = true;

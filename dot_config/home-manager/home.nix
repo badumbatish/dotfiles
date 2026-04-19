@@ -24,6 +24,7 @@
     ./modules/scripts.nix
     ./modules/lldb.nix
     ./modules/bat.nix
+    ./modules/bazel.nix
   ];
 
   programs.home-manager.enable = true;
