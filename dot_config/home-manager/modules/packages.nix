@@ -67,6 +67,7 @@
     flock
     just
     nodejs
+    libfido2
   ];
 
   fonts.fontconfig.enable = true;
