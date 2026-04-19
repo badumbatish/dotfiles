@@ -16,6 +16,8 @@
 
       if [[ -o interactive ]]; then
 
+        unset SSH_AUTH_SOCK
+
         _auto_venv() {
           if [[ -z "$VIRTUAL_ENV" && -f "$PWD/.venv/bin/activate" ]]; then
             source "$PWD/.venv/bin/activate"
