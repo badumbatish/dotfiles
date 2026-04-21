@@ -10,6 +10,7 @@ else
         (
             [[ -f ~/.ssh/config ]] && awk '$1 == "Host" { for (i=2; i<=NF; i++) print "ssh://" $i }' ~/.ssh/config
 
+
             for dir in $(eval echo "~/Developer/{$dev_dirs,nvim_proj,tangled}") ~/projects ~/Documents/"Compiler and tech"/"Georgia Tech"/""; do
                 if test -d "$dir"; then
                     # Only find directories, no recursion into subdirectories

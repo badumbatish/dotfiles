@@ -64,7 +64,6 @@
     '';
 
     shellAliases = {
-      ll = "eza -l";
       gs = "git status";
       cat = "bat";
       xla-shell = "nix develop ~/.config/nix/xla";

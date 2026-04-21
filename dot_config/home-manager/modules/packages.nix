@@ -5,7 +5,6 @@
     fd
     fzf
     sd          # better sed
-    eza
     delta
     jq
     htop
@@ -69,7 +68,6 @@
     perl
     openssl
     openssl.dev
-    psmisc
   ];
 
   fonts.fontconfig.enable = true;

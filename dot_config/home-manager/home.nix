@@ -25,6 +25,8 @@
     ./modules/lldb.nix
     ./modules/bat.nix
     ./modules/zoxide.nix
+    ./modules/btop.nix
+    ./modules/eza.nix
   ];
 
   programs.home-manager.enable = true;
