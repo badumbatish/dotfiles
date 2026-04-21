@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, lib, ... }:
 {
 
   programs.zsh = {
@@ -11,8 +11,12 @@
     plugins = [
     ];
 
-    initContent = ''
+    initContent = lib.mkBefore ''
       zstyle ':fzf-tab:*' fzf-flags --header='ctrl-space: multi-select | enter: accept'
+
+      if [[ -d "$HOME/go/bin" ]]; then
+        export PATH="$HOME/go/bin:$PATH"
+      fi
 
       if [[ -o interactive ]]; then
 
@@ -83,7 +87,6 @@
         "git"
         "sudo"
         "fzf"
-        "z"
       ];
       theme = "robbyrussell";
     };

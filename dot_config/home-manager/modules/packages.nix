@@ -17,8 +17,6 @@
     python314.pkgs.pyyaml
     python314.pkgs.lit
     uv
-    bazel_9
-    bazelisk
     redis
     nixd
     nixpkgs-fmt
@@ -71,6 +69,7 @@
     perl
     openssl
     openssl.dev
+    psmisc
   ];
 
   fonts.fontconfig.enable = true;

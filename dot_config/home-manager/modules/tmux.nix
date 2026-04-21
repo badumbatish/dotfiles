@@ -17,6 +17,7 @@
       set -g set-clipboard on
       set -g allow-passthrough on
       set -g renumber-windows on
+      set -g pane-border-lines "double"
       set-option -g default-shell $SHELL
       # True-color passthrough (kitty reports TERM=xterm-kitty)
       set -ag terminal-overrides ",xterm-kitty:RGB"
