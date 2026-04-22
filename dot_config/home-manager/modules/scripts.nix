@@ -10,4 +10,9 @@ in
   home.packages = [
     git-bisect-run
   ];
+
+  home.file.".local/bin/tg" = {
+    source = ./scripts/tg.sh;
+    executable = true;
+  };
 }

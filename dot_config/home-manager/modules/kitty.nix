@@ -11,7 +11,7 @@
       size = 20;
     };
 
-    themeFile = "ayu_light";
+    themeFile = "tokyo_night_night";
 
     settings = {
       shell = "zsh";

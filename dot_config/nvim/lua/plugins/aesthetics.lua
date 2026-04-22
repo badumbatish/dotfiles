@@ -82,7 +82,7 @@ return {
     config = function()
       require('lualine').setup {
         options = {
-          theme = 'ayu',
+          theme = 'tokyonight',
 
         },
 
@@ -176,17 +176,17 @@ return {
   --     end
   -- },
   {
-    "Shatur/neovim-ayu",
+    "folke/tokyonight.nvim",
     priority = 1000,
     config = function()
-      require('ayu').setup({
-        mirage = false,  -- Set to `true` to use `mirage` variant instead of `dark` for dark background.
-        terminal = true, -- Set to `false` to let terminal manage its own colors.
-        overrides = {
-          TabLineSel = { fg = "#2E82FF", bg = "None" },
-        },
+      require('tokyonight').setup({
+        style = "night",
+        terminal_colors = true,
+        on_highlights = function(hl, c)
+          hl.TabLineSel = { fg = c.blue, bg = "None" }
+        end,
       })
-      require('ayu').colorscheme()
+      vim.cmd.colorscheme("tokyonight-night")
     end
   },
 

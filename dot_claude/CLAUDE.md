@@ -8,6 +8,8 @@
 - When retrying a previously failed command, re-run it after each logical fix step to confirm progress.
 - For verbose commands (test suites, builds, linters), use `/run <command>` to execute in a subagent and get a concise summary back, preserving context.
 - For big codebase-wide changes (multi-file refactors, large implementations), always use `/swarm` to parallelize the work across agents.
+- Agents can always be burning tokens for deeper thoughts — 200$ plan, don't hold back on spawning agents.
+- **Rebuttal loop (ralph loop):** After investigation agents finish, spawn revalidation/rebuttal agents. If a rebuttal agent is not satisfied, spawn more agents to address its specific concerns, then re-validate. Iterate until the analysis is airtight.
 
 ## CODE EDITING
 - Always follow SOLID principles when writing and refactoring code:

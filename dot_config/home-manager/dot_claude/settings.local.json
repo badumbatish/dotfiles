@@ -12,7 +12,10 @@
       "Bash(find / -path \"*/lspconfig/configs/nixd*\")",
       "Read(//home/jjasmine/.config/**)",
       "Read(//home/jjasmine/.config/tmux/**)",
-      "Read(//home/jjasmine/.local/bin/**)"
+      "Read(//home/jjasmine/.local/bin/**)",
+      "Bash(kitty +kitten themes --dump-theme \"Tokyo Night\")",
+      "Bash(kitty +kitten themes)",
+      "Bash(bat --list-themes)"
     ]
   }
 }
