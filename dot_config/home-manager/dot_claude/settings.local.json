@@ -15,7 +15,8 @@
       "Read(//home/jjasmine/.local/bin/**)",
       "Bash(kitty +kitten themes --dump-theme \"Tokyo Night\")",
       "Bash(kitty +kitten themes)",
-      "Bash(bat --list-themes)"
+      "Bash(bat --list-themes)",
+      "Bash(zsh *)"
     ]
   }
 }

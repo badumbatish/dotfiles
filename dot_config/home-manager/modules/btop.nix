@@ -4,7 +4,7 @@
     enable = true;
 
     settings = {
-      color_theme = "tokyo-night";
+      color_theme = "ayu";
       vim_keys = true;
       rounded_corners = true;
       theme_background = false;

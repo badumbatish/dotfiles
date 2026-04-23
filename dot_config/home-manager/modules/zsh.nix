@@ -14,6 +14,61 @@
     initContent = lib.mkBefore ''
       zstyle ':fzf-tab:*' fzf-flags --header='ctrl-space: multi-select | enter: accept'
 
+      if [[ $OSTYPE != darwin* ]]; then
+        function _detect_wayland() {
+          [[ -n ''${WAYLAND_DISPLAY:-} ]] && return 0
+          local sock
+          for sock in /run/user/$(id -u)/wayland-*(N-=); do
+            export WAYLAND_DISPLAY="''${sock:t}"
+            return 0
+          done
+          return 1
+        }
+
+        function pbcopy() {
+          emulate -L zsh
+          local file=$1 data
+          if [[ -z $file ]]; then data=$(cat); else data=$(cat "$file"); fi
+
+          if [[ -n ''${SSH_CONNECTION:-} ]]; then
+            printf '\e]52;c;%s\a' "$(printf '%s' "$data" | base64)" > /dev/tty
+          fi
+
+          if grep -qi microsoft /proc/version 2>/dev/null; then
+            printf '%s' "$data" | clip.exe
+          elif _detect_wayland && (( $+commands[wl-copy] )); then
+            printf '%s' "$data" | wl-copy
+          elif (( $+commands[xclip] )); then
+            printf '%s' "$data" | xclip -in -selection clipboard
+          elif (( $+commands[xsel] )); then
+            printf '%s' "$data" | xsel --clipboard --input
+          elif [[ $OSTYPE == cygwin* ]]; then
+            printf '%s' "$data" > /dev/clipboard
+          elif [[ -z ''${SSH_CONNECTION:-} ]]; then
+            print "pbcopy: platform $OSTYPE not supported or no clipboard tool found" >&2
+            return 1
+          fi
+        }
+
+        function pbpaste() {
+          emulate -L zsh
+          if grep -qi microsoft /proc/version 2>/dev/null; then
+            powershell.exe -NoProfile Get-Clipboard | sed 's/\r$//' | sed -z '$ s/\n$//'
+          elif _detect_wayland && (( $+commands[wl-paste] )); then
+            wl-paste
+          elif (( $+commands[xclip] )); then
+            xclip -out -selection clipboard
+          elif (( $+commands[xsel] )); then
+            xsel --clipboard --output
+          elif [[ $OSTYPE == cygwin* ]]; then
+            cat /dev/clipboard
+          else
+            print "pbpaste: platform $OSTYPE not supported or no clipboard tool found" >&2
+            return 1
+          fi
+        }
+      fi
+
       if [[ -d "$HOME/go/bin" ]]; then
         export PATH="$HOME/go/bin:$PATH"
       fi

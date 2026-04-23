@@ -5,6 +5,7 @@ let
     runtimeInputs = [ pkgs.git ];
     text = builtins.readFile ./scripts/git-bisect-run.sh;
   };
+
 in
 {
   home.packages = [

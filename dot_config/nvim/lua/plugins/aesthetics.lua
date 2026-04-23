@@ -78,11 +78,15 @@ return {
   {
     -- SHOWS STATUS LINE AT THE BOTTOM
     "nvim-lualine/lualine.nvim",
+    dependencies = { "Shatur/neovim-ayu" },
 
     config = function()
+      require("ayu").setup({ mirage = false })
+      vim.cmd.colorscheme("ayu-light")
+
       require('lualine').setup {
         options = {
-          theme = 'tokyonight',
+          theme = 'ayu_light',
 
         },
 
@@ -155,39 +159,10 @@ return {
     config = function()
     end
   },
-  -- {
-  --     "catppuccin/nvim",
-  --     name = "catppuccin",
-  --     priority = 1000,
-  --     config = function()
-  --         require("catppuccin").setup({
-  --             -- transparent_background = true, -- disables setting the background color.
-  --             custom_highlights = function(colors)
-  --                 return {
-  --                     TabLineSel = { bg = colors.sky },
-  --                     CmpBorder = { fg = colors.surface2 },
-  --                 }
-  --             end
-  --
-  --         })
-  --         --- latte for light
-  --         --- mocha for dark
-  --         vim.cmd.colorscheme "catppuccin-latte"
-  --     end
-  -- },
   {
-    "folke/tokyonight.nvim",
+    "Shatur/neovim-ayu",
+    lazy = false,
     priority = 1000,
-    config = function()
-      require('tokyonight').setup({
-        style = "night",
-        terminal_colors = true,
-        on_highlights = function(hl, c)
-          hl.TabLineSel = { fg = c.blue, bg = "None" }
-        end,
-      })
-      vim.cmd.colorscheme("tokyonight-night")
-    end
   },
 
   {
