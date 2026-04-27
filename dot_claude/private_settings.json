@@ -31,6 +31,7 @@
       "Bash(grep:*)"
     ]
   },
+  "model": "claude-opus-4-6[1M]",
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline-command.sh",
@@ -44,6 +45,5 @@
   "effortLevel": "high",
   "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
-  "skipAutoPermissionPrompt": true,
-  "model": "claude-opus-4-6[1M]"
+  "theme": "light-daltonized"
 }
