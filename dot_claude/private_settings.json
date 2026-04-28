@@ -41,6 +41,5 @@
   "effortLevel": "high",
   "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
-  "theme": "light-daltonized",
-  "agentPushNotifEnabled": true
+  "theme": "light-daltonized"
 }
