@@ -68,6 +68,7 @@
     perl
     openssl
     openssl.dev
+    openmpi
   ];
 
   fonts.fontconfig.enable = true;
