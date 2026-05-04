@@ -92,6 +92,16 @@
         _flake_autoload() {
           # Guard: if we're already inside a nix develop shell, don't recurse
           [[ -n $IN_NIX_SHELL ]] && return
+
+          # If current directory has its own flake, activate it first
+          if [[ -f "$PWD/flake.nix" ]]; then
+            # Drop the harmless "SQLite database ... is busy (ignored)" noise
+            # that nix prints when multiple panes evaluate the flake at once.
+            nix develop . -c zsh 2> >(grep -v "SQLite database.*is busy" >&2)
+            return
+          fi
+
+          # Otherwise, check ~/.config/nix/ for a matching flake
           local flake stem
           for flake in ~/.config/nix/*/flake.nix(N); do
             stem="''${flake:h:t}"
@@ -101,7 +111,7 @@
               print -P "%F{39}[nix]%f %F{cyan}entering $stem devshell...%f"
               # Drop the harmless "SQLite database ... is busy (ignored)" noise
               # that nix prints when multiple panes evaluate the flake at once.
-              exec nix develop ~/.config/nix/$stem -c zsh 2> >(grep -v "SQLite database.*is busy" >&2)
+              nix develop ~/.config/nix/$stem -c zsh 2> >(grep -v "SQLite database.*is busy" >&2)
             fi
           done
         }
@@ -121,6 +131,8 @@
     shellAliases = {
       gs = "git status";
       cat = "bat";
+      j = "just";
+      nv = "nvim";
       xla-shell = "nix develop ~/.config/nix/xla";
     };
 
