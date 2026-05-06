@@ -69,6 +69,7 @@
     openssl
     openssl.dev
     openmpi
+    flameshot
   ];
 
   fonts.fontconfig.enable = true;

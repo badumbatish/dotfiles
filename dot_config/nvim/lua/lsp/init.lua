@@ -16,6 +16,7 @@ local language_servers = {
   "jsonls",
   "hls",
   "starpls",
+  "jdtls",
   "nixd",
 }
 vim.lsp.log.set_level(vim.log.levels.ERROR)
