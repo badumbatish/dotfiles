@@ -4,12 +4,12 @@
 - When planning, for maximum thinking power, you ought to read the knowledge_base if existing to help you with extra context for planning.
 - When writing plans that reference external tools/APIs/flags, verify claims against the actual source (e.g. read the CMakeLists.txt, grep for the flag) before writing them into the plan. Don't guess.
 
-## WORKFLOW
-- When retrying a previously failed command, re-run it after each logical fix step to confirm progress.
-- For verbose commands (test suites, builds, linters), use `/run <command>` to execute in a subagent and get a concise summary back, preserving context.
-- For big codebase-wide changes (multi-file refactors, large implementations), always use `/swarm` to parallelize the work across agents.
-- Agents can always be burning tokens for deeper thoughts — 200$ plan, don't hold back on spawning agents.
-- **Rebuttal loop (ralph loop):** After investigation agents finish, spawn revalidation/rebuttal agents. If a rebuttal agent is not satisfied, spawn more agents to address its specific concerns, then re-validate. Iterate until the analysis is airtight.
+## EFFORT
+- Never be lazy. If something is checkable, CHECK IT — don't ask the user to verify. Read the file, run the command, grep the codebase, fetch the URL. You have the tools; use them.
+- Don't say "you may want to check X" or "make sure Y is correct" — just check it yourself and report the result.
+- Don't speculate about what code does when you can read it. Don't guess at flag names when you can grep for them. Don't assume a file exists when you can `ls` it.
+- When in doubt, do more work, not less. Over-investigate. Over-verify. The user is paying for thoroughness, not for hedged suggestions.
+- If a task has 5 steps, do all 5. Don't do 3 and list the remaining 2 as "next steps for you."
 
 ## CODE EDITING
 - Always follow SOLID principles when writing and refactoring code:
