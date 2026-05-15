@@ -27,6 +27,7 @@
     ./modules/zoxide.nix
     ./modules/btop.nix
     ./modules/eza.nix
+    ./modules/perf.nix
   ];
 
   services.flameshot.enable = true;
