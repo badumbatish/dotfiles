@@ -28,6 +28,7 @@
     ./modules/btop.nix
     ./modules/eza.nix
     ./modules/perf.nix
+    ./modules/bolt.nix
   ];
 
   services.flameshot.enable = true;
