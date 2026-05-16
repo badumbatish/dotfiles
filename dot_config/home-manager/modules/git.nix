@@ -13,6 +13,30 @@
     };
   };
 
+  programs.jujutsu = {
+    enable = true;
+    settings = {
+      user = {
+        name = "Jasmine Tang";
+        email = "thisisjjasmine@gmail.com";
+      };
+      ui = {
+        default-command = "log";
+        pager = "delta";
+        diff.format = "git";
+      };
+      "--scope" = [
+        {
+          "--when".repositories = [
+            "~/Developer/igalia"
+            "~/Compiler and tech/Igalia"
+          ];
+          user.email = "jjasmine@igalia.com";
+        }
+      ];
+    };
+  };
+
   programs.git = {
     enable = true;
     signing.format = null;
