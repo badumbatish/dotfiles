@@ -74,6 +74,8 @@
       fi
 
       if [[ -o interactive ]]; then
+        preexec() { print -P "%F{8}[$(date '+%Y-%m-%d %H:%M:%S')]%f"; }
+
 
         unset SSH_AUTH_SOCK
 
