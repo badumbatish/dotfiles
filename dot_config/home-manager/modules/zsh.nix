@@ -69,13 +69,15 @@
         }
       fi
 
+      if [[ $OSTYPE == darwin* && -x /opt/homebrew/bin/brew ]]; then
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+      fi
+
       if [[ -d "$HOME/go/bin" ]]; then
         export PATH="$HOME/go/bin:$PATH"
       fi
 
       if [[ -o interactive ]]; then
-        preexec() { print -P "%F{8}[$(date '+%Y-%m-%d %H:%M:%S')]%f"; }
-
 
         unset SSH_AUTH_SOCK
 

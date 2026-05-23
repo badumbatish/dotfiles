@@ -1,9 +1,18 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   home.packages = with pkgs; [
-    # Kernel profiling
-    perf
+    # Sampling profilers
+    samply
+    tracy
 
+    # Flame graphs
+    flamegraph
+    cargo-flamegraph
+
+    lsof
+  ] ++ lib.optionals pkgs.stdenv.isLinux [
+    # Kernel profiling (Linux only)
+    perf
     bpftrace
 
     # Tracing
@@ -15,14 +24,6 @@
     heaptrack
     gperftools
 
-    # Sampling profilers
-    samply
-    tracy
-
-    # Flame graphs
-    flamegraph
-    cargo-flamegraph
-
     # Visualization
     hotspot
     sysprof
@@ -30,6 +31,5 @@
     # System-level stats
     sysstat
     iotop
-    lsof
   ];
 }

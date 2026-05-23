@@ -31,7 +31,7 @@
     ./modules/bolt.nix
   ];
 
-  services.flameshot.enable = true;
+  services.flameshot.enable = pkgs.stdenv.isLinux;
 
   programs.home-manager.enable = true;
 
