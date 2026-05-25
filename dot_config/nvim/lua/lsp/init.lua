@@ -71,3 +71,18 @@ vim.keymap.set("n", "<leader>lr", vim.lsp.buf.rename,
 
 vim.keymap.set('n', '<leader>lt', vim.lsp.buf.typehierarchy,
   { desc = "View type hierarchy" })
+
+vim.api.nvim_create_user_command('LspLog', function()
+  local log = vim.lsp.log.get_filename()
+  for _, tp in ipairs(vim.api.nvim_list_tabpages()) do
+    for _, win in ipairs(vim.api.nvim_tabpage_list_wins(tp)) do
+      local buf = vim.api.nvim_win_get_buf(win)
+      if vim.api.nvim_buf_get_name(buf) == log then
+        vim.api.nvim_set_current_tabpage(tp)
+        vim.api.nvim_set_current_win(win)
+        return
+      end
+    end
+  end
+  vim.cmd('tabnew ' .. log)
+end, {})

@@ -57,6 +57,7 @@
     cloc
     rustc
     cargo
+    tree-sitter
     clippy
     rustfmt
     rust-analyzer
