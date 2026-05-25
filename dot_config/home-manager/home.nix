@@ -29,6 +29,7 @@
     ./modules/eza.nix
     ./modules/perf.nix
     ./modules/bolt.nix
+    ./modules/chezmoi.nix
   ];
 
   services.flameshot.enable = pkgs.stdenv.isLinux;
