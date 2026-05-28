@@ -30,40 +30,38 @@ return
     end
 
 
-    local function parse_output(proc)
-      local result = proc:wait()
+    local function parse_output(result)
       local ret = {}
       if result.code == 0 then
         for line in vim.gsplit(result.stdout, "\n", { plain = true, trimempty = true }) do
-          -- Remove trailing slash
           line = line:gsub("/$", "")
           ret[line] = true
         end
       end
       return ret
     end
-    -- build git status cache
+
     local function new_git_status()
       return setmetatable({}, {
         __index = function(self, key)
-          local ignore_proc = vim.system(
+          local pending = { ignored = {}, tracked = {} }
+          rawset(self, key, pending)
+
+          vim.system(
             { "git", "ls-files", "--ignored", "--exclude-standard", "--others", "--directory" },
-            {
-              cwd = key,
-              text = true,
-            }
+            { cwd = key, text = true },
+            function(result)
+              pending.ignored = parse_output(result)
+            end
           )
-          local tracked_proc = vim.system({ "git", "ls-tree", "HEAD", "--name-only" }, {
+          vim.system({ "git", "ls-tree", "HEAD", "--name-only" }, {
             cwd = key,
             text = true,
-          })
-          local ret = {
-            ignored = parse_output(ignore_proc),
-            tracked = parse_output(tracked_proc),
-          }
+          }, function(result)
+            pending.tracked = parse_output(result)
+          end)
 
-          rawset(self, key, ret)
-          return ret
+          return pending
         end,
       })
     end
