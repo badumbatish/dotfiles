@@ -81,6 +81,8 @@
         preexec() { print -P "%F{8}[$(date '+%Y-%m-%d %H:%M:%S')]%f"; }
 
         unset SSH_AUTH_SOCK
+        export SSH_ASKPASS=""
+        export SSH_ASKPASS_REQUIRE=never
 
         _auto_venv() {
           if [[ -z "$VIRTUAL_ENV" && -f "$PWD/.venv/bin/activate" ]]; then

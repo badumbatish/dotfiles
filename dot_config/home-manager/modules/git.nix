@@ -71,7 +71,6 @@
         editor = "nvim";
       };
       merge.conflictstyle = "diff3";
-      pager.blame = "delta";
       feature.manyFiles = true;
       http.cookiefile = "~/.gitcookies";
       gerrit.createChangeId = false;
