@@ -31,7 +31,6 @@
       "Bash(grep:*)"
     ]
   },
-  "model": "claude-opus-4-6[1M]",
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline-command.sh",

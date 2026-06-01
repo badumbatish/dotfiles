@@ -6,6 +6,7 @@ return {
     build = ":TSUpdate",
     config = function()
       require("nvim-treesitter").setup()
+      require("nvim-treesitter").install("all")
 
       -- Enable highlighting + indent per-buffer, auto-installing the parser
       -- on demand (replaces the old `auto_install = true`).

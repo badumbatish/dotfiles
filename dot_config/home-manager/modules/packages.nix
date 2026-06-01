@@ -67,6 +67,11 @@
     nodejs
     openssh
     perl
+    ghc
+    cabal-install
+    haskell-language-server
+    ormolu
+    hlint
     openssl
     openssl.dev
     openmpi
