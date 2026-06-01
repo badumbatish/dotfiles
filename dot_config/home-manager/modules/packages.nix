@@ -19,6 +19,7 @@
     redis
     nixd
     nixpkgs-fmt
+    gcc
     clang-tools  # clangd + clang-format + clang-tidy
     lldb
     android-tools
@@ -47,6 +48,7 @@
     sccache
     doxygen
     sqlite
+    sqlite.out
     zlib
     libxml2.out
     libxml2.dev
@@ -76,6 +78,7 @@
     openssl.dev
     openmpi
     flameshot
+    claude-code
   ];
 
   fonts.fontconfig.enable = true;

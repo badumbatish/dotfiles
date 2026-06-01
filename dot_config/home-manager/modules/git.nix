@@ -1,5 +1,13 @@
-{ ... }:
+{ config, ... }:
 {
+  home.file.".git-hooks/pre-commit" = {
+    executable = true;
+    text = ''
+      #!/usr/bin/env bash
+      exit 0
+    '';
+  };
+
   programs.delta = {
     enable = true;
     enableGitIntegration = true;
@@ -67,7 +75,7 @@
 
       init.defaultBranch = "main";
       core = {
-        hooksPath = "~/.git-hooks";
+        hooksPath = "${config.home.homeDirectory}/.git-hooks";
         editor = "nvim";
       };
       merge.conflictstyle = "diff3";

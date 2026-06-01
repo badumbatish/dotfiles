@@ -77,6 +77,10 @@
         export PATH="$HOME/go/bin:$PATH"
       fi
 
+      if [[ -d "$HOME/.local/bin" ]]; then
+        export PATH="$HOME/.local/bin:$PATH"
+      fi
+
       if [[ -o interactive ]]; then
         preexec() { print -P "%F{8}[$(date '+%Y-%m-%d %H:%M:%S')]%f"; }
 

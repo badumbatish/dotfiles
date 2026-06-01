@@ -1,5 +1,9 @@
 vim.g.mapleader = " "
 vim.g.have_nerd_font = true
+local nix_sqlite = vim.fn.expand("~/.nix-profile/lib/libsqlite3.so")
+if vim.fn.filereadable(nix_sqlite) == 1 then
+    vim.g.sqlite_clib_path = nix_sqlite
+end
 
 vim.cmd("filetype plugin on")
 

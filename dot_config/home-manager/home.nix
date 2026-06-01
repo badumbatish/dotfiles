@@ -9,6 +9,7 @@
 
   imports = [
     ./modules/packages.nix
+    ./modules/nvim.nix
     ./modules/zsh.nix
     ./modules/starship.nix
     ./modules/tmux.nix
@@ -30,6 +31,7 @@
     ./modules/perf.nix
     ./modules/bolt.nix
     ./modules/chezmoi.nix
+    ./modules/niri.nix
   ];
 
   services.flameshot.enable = pkgs.stdenv.isLinux;
@@ -37,5 +39,7 @@
   programs.home-manager.enable = true;
 
   targets.genericLinux.enable = pkgs.stdenv.isLinux;
+
+  nixpkgs.config.allowUnfree = true;
 
 }

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 # INFO: CPUSH STANDS FOR CHEZMOI CD, GIT PUSH, CD -
 
 pushd . > /dev/null
