@@ -1,13 +1,5 @@
 { config, ... }:
 {
-  home.file.".git-hooks/pre-commit" = {
-    executable = true;
-    text = ''
-      #!/usr/bin/env bash
-      exit 0
-    '';
-  };
-
   programs.delta = {
     enable = true;
     enableGitIntegration = true;
