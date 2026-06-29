@@ -81,6 +81,7 @@
     openssl.dev
     openmpi
     flameshot
+    discord
     claude-code
   ];
 

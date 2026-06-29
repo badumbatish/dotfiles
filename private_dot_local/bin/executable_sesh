@@ -116,7 +116,7 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
         tmux split-window -v -c "$selected" -t "$selected_name:shell.1"
 
         tmux send-keys -t "$selected_name:shell.1" "claude --dangerously-skip-permissions" C-j
-        tmux send-keys -t "$selected_name:shell.2" "claude --dangerously-skip-permissions" C-j
+        tmux send-keys -t "$selected_name:shell.2" "nvim pad.txt" C-j
         tmux send-keys -t "$selected_name:dev" "nvim ." C-j
 
         tmux select-pane -t "$selected_name:shell.0"

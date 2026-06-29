@@ -31,7 +31,6 @@
       "Bash(grep:*)"
     ]
   },
-  "model": "claude-fable-5[1m]",
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline-command.sh",
@@ -39,6 +38,7 @@
   },
   "enabledPlugins": {},
   "effortLevel": "high",
+  "tui": "default",
   "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
   "theme": "light-daltonized"
