@@ -69,9 +69,6 @@
     nodejs
     openssh
     perl
-    gleam
-    erlang
-    rebar3
     ghc
     cabal-install
     haskell-language-server
