@@ -58,8 +58,10 @@
         ds = "diff --staged";
         dh = "diff HEAD~1 HEAD";
         rc = "rebase --continue";
+        cc = "cherry-pick --continue";
         ra = "rebase --abort";
         aoe = "!git commit --amend --no-edit";
+        fd = ''!f() { git commit --fixup="$1" && GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash "$1~1"; }; f'';
         brsel = "!git branch | fzf | pbcopy";
         supdate = "submodule update --remote --rebase";
         sdiff = "!git diff && git submodule foreach git diff";
