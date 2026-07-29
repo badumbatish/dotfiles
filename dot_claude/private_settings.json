@@ -41,5 +41,6 @@
   "tui": "default",
   "autoMemoryEnabled": false,
   "skipDangerousModePermissionPrompt": true,
-  "theme": "light-daltonized"
+  "theme": "light-daltonized",
+  "model": "claude-fable-5[1m]"
 }

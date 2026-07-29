@@ -31,6 +31,7 @@ keymap("n", "<S-h>", "<cmd>tabprevious<CR>", { noremap = true, silent = true, de
 
 keymap("n", "<leader>s", "<cmd>w<CR>", { noremap = true, silent = true, desc = "Save buffer" })
 keymap("n", "<leader>S", "<cmd>w<CR>", { noremap = true, silent = true, desc = "Save buffer" })
+keymap("n", "<leader>e", ":e!<CR>", { noremap = true, silent = true, desc = "Reload buffer from disk (discard changes)" })
 keymap("n", "<leader>m", ":Format<CR>", { noremap = true, silent = true, desc = "Format code" })
 keymap("n", "zz", ":qa!<CR>", opts)
 keymap("n", "<leader>n", ":Navbuddy<CR>", opts)
