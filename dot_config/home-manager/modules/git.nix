@@ -54,7 +54,7 @@
         co = "checkout";
         cb = "checkout -b";
         cm = "commit -m";
-        p = ''!f() { git checkout "$(git branch | fzf | sed 's/^..//')"; }; f'';
+        p = ''!f() { if [ $# -gt 0 ]; then git checkout "$@"; else b=$(git branch | fzf | sed 's/^..//') && [ -n "$b" ] && git checkout "$b"; fi; }; f'';
         ds = "diff --staged";
         dh = "diff HEAD~1 HEAD";
         rc = "rebase --continue";

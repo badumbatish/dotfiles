@@ -19,7 +19,6 @@
     redis
     nixd
     nixpkgs-fmt
-    gcc
     clang-tools  # clangd + clang-format + clang-tidy
     lldb
     android-tools

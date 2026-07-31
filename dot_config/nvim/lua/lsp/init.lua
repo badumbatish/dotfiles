@@ -18,6 +18,7 @@ local language_servers = {
   "starpls",
   "jdtls",
   "nixd",
+  "kotlin_lsp",
 }
 vim.lsp.log.set_level(vim.log.levels.ERROR)
 
