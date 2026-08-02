@@ -107,6 +107,14 @@
         # run once for the initial $PWD at shell start
         _auto_venv
 
+        # The _flake_autoload launcher below filters the dev shell's stderr
+        # through grep, which leaves the inner shell (and everything it runs,
+        # e.g. bazel) with a piped stderr, disabling color/curses output.
+        # Once we ARE that inner shell, reattach stderr to the terminal.
+        if [[ -n $IN_NIX_SHELL && -t 1 && ! -t 2 ]] && (exec 2>/dev/tty) 2>/dev/null; then
+          exec 2>/dev/tty
+        fi
+
         _flake_autoload() {
           # Guard: if we're already inside a nix develop shell, don't recurse
           [[ -n $IN_NIX_SHELL ]] && return

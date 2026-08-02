@@ -1,6 +1,131 @@
 { pkgs, lib, ... }:
 {
   programs.fuzzel.enable = pkgs.stdenv.isLinux;
-  programs.waybar.enable = pkgs.stdenv.isLinux;
   services.mako.enable = pkgs.stdenv.isLinux;
+
+  xdg.configFile."niri/config.kdl" = lib.mkIf pkgs.stdenv.isLinux {
+    text = ''
+      input {
+          mod-key "Alt"
+          keyboard {
+              repeat-delay 300
+              repeat-rate 50
+              xkb {
+                  layout "us"
+              }
+          }
+          touchpad {
+              tap
+          }
+      }
+
+      layout {
+          gaps 10
+          default-column-width { proportion 1.0; }
+          preset-column-widths {
+              proportion 0.33333
+              proportion 0.5
+              proportion 0.66667
+              proportion 1.0
+          }
+          focus-ring {
+              width 2
+              active-gradient from="#33ccff" to="#00ff99" angle=45
+              inactive-color "#595959"
+          }
+          shadow {
+              on
+              softness 10
+              spread 3
+              color "#1a1a1aee"
+          }
+      }
+
+      window-rule {
+          geometry-corner-radius 10
+          clip-to-geometry true
+      }
+
+      spawn-at-startup "kitty"
+      spawn-at-startup "waybar"
+      spawn-at-startup "mako"
+
+      prefer-no-csd
+
+      screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+      binds {
+          Mod+Shift+Slash { show-hotkey-overlay; }
+
+          Mod+O { toggle-overview; }
+
+          Mod+Return { spawn "kitty"; }
+          Mod+T { spawn "kitty"; }
+          Mod+Q { spawn "kitty"; }
+          Mod+R { spawn "fuzzel"; }
+          Mod+C { close-window; }
+
+          Mod+Left  { focus-column-left; }
+          Mod+Right { focus-column-right; }
+          Mod+Up    { focus-window-up; }
+          Mod+Down  { focus-window-down; }
+          Mod+H { focus-column-left; }
+          Mod+J { focus-column-right; }
+          Mod+K { focus-window-up; }
+          Mod+L { focus-window-down; }
+
+          Mod+Shift+H { move-column-left; }
+          Mod+Shift+J { move-window-down; }
+          Mod+Shift+K { move-window-up; }
+          Mod+Shift+L { move-column-right; }
+          Mod+Shift+Left  { move-column-left; }
+          Mod+Shift+Right { move-column-right; }
+          Mod+Shift+Up    { move-window-up; }
+          Mod+Shift+Down  { move-window-down; }
+
+          Mod+F { fullscreen-window; }
+          Mod+Shift+F { maximize-column; }
+
+          Mod+1 { spawn "sh" "-c" "niri msg action focus-workspace 1; niri msg windows | grep -q google-chrome || google-chrome-stable &"; }
+          Mod+2 { spawn "sh" "-c" "niri msg action focus-workspace 2; niri msg windows | grep -qw kitty || kitty &"; }
+          Mod+3 { focus-workspace 3; }
+          Mod+4 { focus-workspace 4; }
+          Mod+5 { focus-workspace 5; }
+          Mod+6 { focus-workspace 6; }
+          Mod+7 { focus-workspace 7; }
+          Mod+8 { focus-workspace 8; }
+          Mod+9 { focus-workspace 9; }
+          Mod+0 { focus-workspace 10; }
+          Mod+Shift+1 { move-column-to-workspace 1; }
+          Mod+Shift+2 { move-column-to-workspace 2; }
+          Mod+Shift+3 { move-column-to-workspace 3; }
+          Mod+Shift+4 { move-column-to-workspace 4; }
+          Mod+Shift+5 { move-column-to-workspace 5; }
+          Mod+Shift+6 { move-column-to-workspace 6; }
+          Mod+Shift+7 { move-column-to-workspace 7; }
+          Mod+Shift+8 { move-column-to-workspace 8; }
+          Mod+Shift+9 { move-column-to-workspace 9; }
+          Mod+Shift+0 { move-column-to-workspace 10; }
+
+          Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+          Mod+WheelScrollUp   cooldown-ms=150 { focus-workspace-up; }
+
+          Mod+W { switch-preset-column-width; }
+          Mod+Minus { set-column-width "-10%"; }
+          Mod+Equal { set-column-width "+10%"; }
+
+          Print { screenshot; }
+          Ctrl+Print { screenshot-screen; }
+          Alt+Print { screenshot-window; }
+
+          XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+          XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+          XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+          XF86AudioMicMute     allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+
+          Mod+Shift+E { quit; }
+          Mod+Shift+P { power-off-monitors; }
+      }
+    '';
+  };
 }

@@ -92,6 +92,9 @@
   # Run generic dynamically linked binaries (e.g. bazelisk-downloaded bazel).
   programs.nix-ld.enable = true;
 
+  # Niri scrollable-tiling Wayland compositor (session appears in GDM).
+  programs.niri.enable = true;
+
   # Real /bin/bash symlink so hardcoded shebangs (#!/bin/bash) work, e.g. bazel
   # external-repo scripts like toolchains_llvm cc_wrapper.sh. envfs does NOT
   # work here: bazel runs actions with PATH=/bin:/usr/bin:/usr/local/bin, and
@@ -125,7 +128,10 @@
   # List services that you want to enable:
 
   # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    settings.PermitRootLogin = "no";
+  };
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];

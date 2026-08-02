@@ -78,9 +78,11 @@
     openssl.dev
     openvpn
     openmpi
-    flameshot
     discord
     claude-code
+  ] ++ lib.optionals stdenv.isLinux [
+    google-chrome
+    grim
   ];
 
   fonts.fontconfig.enable = true;
