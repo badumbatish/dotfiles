@@ -38,6 +38,8 @@ chezmoi add ~/.ccache/ccache.conf
 chezmoi add ~/.config/home-manager/
 chezmoi add ~/.config/nix/
 chezmoi add ~/.local/bin/hms
+# home-manager is its own git repo; don't track its .git internals in chezmoi
+git rm -rf -q --ignore-unmatch dot_config/home-manager/dot_git
 
 # INFO: COMMIT ALL ADDs, except for scratch/
 
