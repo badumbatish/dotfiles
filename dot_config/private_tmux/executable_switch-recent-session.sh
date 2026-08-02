@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 # Get current session name
 current_session=$(tmux display-message -p '#S')

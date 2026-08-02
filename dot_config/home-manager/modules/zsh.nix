@@ -14,6 +14,13 @@
     initContent = lib.mkBefore ''
       zstyle ':fzf-tab:*' fzf-flags --header='ctrl-space: multi-select | enter: accept'
 
+      # ctrl+left / ctrl+right word navigation (kitty/tmux send xterm-style CSI 1;5)
+      bindkey "^[[1;5C" forward-word
+      bindkey "^[[1;5D" backward-word
+
+      # 10ms wait for multi-char key sequences (default 400ms delays bare ESC)
+      KEYTIMEOUT=1
+
       if [[ $OSTYPE != darwin* ]]; then
         function _detect_wayland() {
           [[ -n ''${WAYLAND_DISPLAY:-} ]] && return 0

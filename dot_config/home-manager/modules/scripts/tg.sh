@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # tg — interactive ripgrep across TableGen (*.td) files, powered by fzf.
 # Usage: tg [INITIAL_QUERY] [PATH...]
 #   Type to refine; Enter opens the hit in $EDITOR at the matching line.

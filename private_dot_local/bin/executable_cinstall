@@ -1,3 +1,4 @@
+#!/bin/sh
 set +e
 # INFO: Install general packages
 sudo pacman -S starship fzf curl nodejs npm python3 git kitty bat nvim tmux fastfetch fd ripgrep git-delta

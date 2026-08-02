@@ -8,7 +8,7 @@
 
     font = {
       name = "Cousine Nerd Font Mono";
-      size = 20;
+      size = 12;
     };
 
     themeFile = "ayu_light";

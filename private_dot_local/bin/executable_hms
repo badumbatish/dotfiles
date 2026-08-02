@@ -9,6 +9,12 @@ esac
 
 cd "$HOME/.config/home-manager"
 
+# /etc/NIXOS marks a NixOS system; generic Linux skips the system rebuild.
+if [ -e /etc/NIXOS ]; then
+  sudo env NIX_CONFIG="experimental-features = nix-command flakes" \
+    nixos-rebuild switch --flake ".#nixos"
+fi
+
 if command -v home-manager >/dev/null 2>&1; then
   exec home-manager switch --flake ".#${target}" "$@"
 else

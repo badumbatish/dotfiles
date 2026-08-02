@@ -1,0 +1,24 @@
+#!/bin/sh
+set -euo pipefail
+
+case "$(uname -s)" in
+  Darwin) target="jjasmine-darwin" ;;
+  Linux)  target="jjasmine-linux"  ;;
+  *) echo "unsupported OS: $(uname -s)" >&2; exit 1 ;;
+esac
+
+cd "$HOME/.config/home-manager"
+
+# /etc/NIXOS marks a NixOS system; generic Linux skips the system rebuild.
+if [ -e /etc/NIXOS ]; then
+  sudo env NIX_CONFIG="experimental-features = nix-command flakes" \
+    nixos-rebuild switch --flake ".#nixos"
+fi
+
+if command -v home-manager >/dev/null 2>&1; then
+  exec home-manager switch --flake ".#${target}" "$@"
+else
+  exec nix \
+    --extra-experimental-features 'nix-command flakes' \
+    run home-manager/master -- switch --flake ".#${target}" "$@"
+fi

@@ -20,6 +20,7 @@
     nixd
     nixpkgs-fmt
     clang-tools  # clangd + clang-format + clang-tidy
+    clang
     lldb
     android-tools
     gh
@@ -75,6 +76,7 @@
     hlint
     openssl
     openssl.dev
+    openvpn
     openmpi
     flameshot
     discord

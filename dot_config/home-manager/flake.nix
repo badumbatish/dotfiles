@@ -44,5 +44,10 @@
         "jjasmine-darwin" = mkHome "aarch64-darwin" "/Users/jjasmine";
         "jjasmine-linux" = mkHome "x86_64-linux" "/home/jjasmine";
       };
+
+      nixosConfigurations."nixos" = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        modules = [ ./nixos/configuration.nix ];
+      };
     };
 }
