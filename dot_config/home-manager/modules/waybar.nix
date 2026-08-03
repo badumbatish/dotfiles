@@ -1,5 +1,37 @@
 { pkgs, ... }:
+let
+  audio-sink-picker = pkgs.writeShellApplication {
+    name = "audio-sink-picker";
+    runtimeInputs = [ pkgs.pulseaudio pkgs.jq pkgs.fuzzel ];
+    text = ''
+      mapfile -t sinks < <(pactl --format=json list sinks | jq -r '.[] | [.name, .description] | @tsv')
+      default=$(pactl get-default-sink)
+
+      menu=""
+      for line in "''${sinks[@]}"; do
+        name=''${line%%$'\t'*}
+        desc=''${line#*$'\t'}
+        marker=" "
+        [ "$name" = "$default" ] && marker="*"
+        menu+="$marker $desc"$'\n'
+      done
+
+      choice=$(printf '%s' "$menu" | fuzzel --dmenu --prompt="Output: ") || exit 0
+      choice=''${choice:2}
+
+      for line in "''${sinks[@]}"; do
+        desc=''${line#*$'\t'}
+        if [ "$desc" = "$choice" ]; then
+          pactl set-default-sink "''${line%%$'\t'*}"
+          break
+        fi
+      done
+    '';
+  };
+in
 {
+  home.packages = [ audio-sink-picker ];
+
   programs.waybar = {
     enable = pkgs.stdenv.isLinux;
 
@@ -31,6 +63,8 @@
         format = "VOL {volume}%";
         format-muted = "MUTED";
         on-click = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+        on-click-right = "audio-sink-picker";
+        tooltip-format = "{desc}";
         scroll-step = 5;
       };
 

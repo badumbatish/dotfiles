@@ -78,9 +78,12 @@
   # services.xserver.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
+  programs.zsh.enable = true;
+
   users.users.jjasmine = {
     isNormalUser = true;
     description = "Jasmine Tang";
+    shell = pkgs.zsh;
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
     #  thunderbird
@@ -104,6 +107,21 @@
     "L+ /bin/bash - - - - /run/current-system/sw/bin/bash"
   ];
 
+  # NVIDIA proprietary driver for the RTX 5070 Ti (nouveau can't game).
+  # Blackwell (RTX 50xx) requires the open kernel modules.
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia = {
+    open = true;
+    modesetting.enable = true;
+  };
+
+  # Steam with 32-bit graphics/audio support pulled in automatically.
+  programs.steam = {
+    enable = true;
+    remotePlay.openFirewall = true;
+  };
+  hardware.graphics.enable32Bit = true;
+
   # Install firefox.
   programs.firefox.enable = true;
 
@@ -115,6 +133,8 @@
   environment.systemPackages = with pkgs; [
   #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
   #  wget
+    # niri auto-spawns this for X11 apps (Steam, etc.) and sets DISPLAY.
+    xwayland-satellite
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

@@ -46,6 +46,19 @@
           clip-to-geometry true
       }
 
+      workspace "web"
+      workspace "term"
+
+      window-rule {
+          match app-id="google-chrome" at-startup=true
+          open-on-workspace "web"
+      }
+      window-rule {
+          match app-id="kitty" at-startup=true
+          open-on-workspace "term"
+      }
+
+      spawn-at-startup "google-chrome-stable"
       spawn-at-startup "kitty"
       spawn-at-startup "waybar"
       spawn-at-startup "mako"
