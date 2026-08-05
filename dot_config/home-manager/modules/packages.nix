@@ -80,6 +80,10 @@
     openmpi
     discord
     claude-code
+    bazelisk
+    (writeShellScriptBin "og_bazel" ''exec ${lib.getExe bazelisk} "$@"'')
+    zip
+    unzip
   ] ++ lib.optionals stdenv.isLinux [
     google-chrome
     grim

@@ -4,6 +4,20 @@
 
 { config, pkgs, ... }:
 
+let
+  # /bin/bash for hardcoded shebangs and bazel actions. NixOS bash is compiled
+  # with a default PATH of /no-such-path, so when an action provides an env
+  # without PATH (e.g. bazel ctx.actions.run_shell with explicit env), command
+  # lookup finds nothing. This wrapper substitutes an FHS PATH in that case,
+  # matching what bash's built-in default does on conventional distros.
+  fhsBash = pkgs.writeScriptBin "bash" ''
+    #!${pkgs.bashInteractive}/bin/bash
+    if [ -z "''${PATH:-}" ] || [ "$PATH" = "/no-such-path" ]; then
+      export PATH=/usr/bin:/bin:/usr/local/bin
+    fi
+    exec ${pkgs.bashInteractive}/bin/bash "$@"
+  '';
+in
 {
   imports =
     [ # Include the results of the hardware scan.
@@ -13,6 +27,16 @@
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+
+  # Hang diagnostics: panic on lockups so the trace lands in EFI pstore
+  # (/sys/fs/pstore after reboot), and enable full SysRq so Alt+SysRq+w
+  # can dump blocked tasks during a freeze.
+  boot.kernel.sysctl = {
+    "kernel.sysrq" = 1;
+    "kernel.softlockup_panic" = 1;
+    "kernel.hardlockup_panic" = 1;
+    "kernel.panic" = 30;
+  };
 
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -98,14 +122,21 @@
   # Niri scrollable-tiling Wayland compositor (session appears in GDM).
   programs.niri.enable = true;
 
-  # Real /bin/bash symlink so hardcoded shebangs (#!/bin/bash) work, e.g. bazel
-  # external-repo scripts like toolchains_llvm cc_wrapper.sh. envfs does NOT
-  # work here: bazel runs actions with PATH=/bin:/usr/bin:/usr/local/bin, and
-  # envfs resolves from the calling process's PATH, which contains no real
-  # entries in that case.
+  # Real /bin/bash (wrapper, see fhsBash above) so hardcoded shebangs
+  # (#!/bin/bash) work, e.g. bazel external-repo scripts like toolchains_llvm
+  # cc_wrapper.sh. envfs does NOT work here: bazel runs actions with
+  # PATH=/bin:/usr/bin:/usr/local/bin, and envfs resolves from the calling
+  # process's PATH, which contains no real entries in that case.
+  # Also populate /usr/bin with coreutils and common tools for bazel actions
+  # that set an explicit env (ctx.actions.run_shell with env=...): those get
+  # the hardcoded PATH above and ignore --action_env, so the tools must
+  # physically exist in /usr/bin (e.g. cat in bazel's merge_licenses rule).
   systemd.tmpfiles.rules = [
-    "L+ /bin/bash - - - - /run/current-system/sw/bin/bash"
-  ];
+    "L+ /bin/bash - - - - ${fhsBash}/bin/bash"
+  ] ++ map (tool: "L+ /usr/bin/${tool} - - - - /run/current-system/sw/bin/${tool}") (
+    [ "bash" "sh" "sed" "grep" "awk" "find" "xargs" "diff" "cmp" "tar" "gzip" ]
+    ++ builtins.attrNames (builtins.readDir "${pkgs.coreutils}/bin")
+  );
 
   # NVIDIA proprietary driver for the RTX 5070 Ti (nouveau can't game).
   # Blackwell (RTX 50xx) requires the open kernel modules.
