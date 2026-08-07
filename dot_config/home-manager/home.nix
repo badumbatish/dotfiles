@@ -9,34 +9,14 @@
 
   home.sessionVariables.NIXOS_OZONE_WL = "1";
 
-  imports = [
-    ./modules/packages.nix
-    ./modules/nvim.nix
-    ./modules/zsh.nix
-    ./modules/starship.nix
-    ./modules/tmux.nix
-    ./modules/atuin.nix
-    ./modules/git.nix
-    ./modules/ripgrep.nix
-    ./modules/java.nix
-    ./modules/newsboat.nix
-    ./modules/tealdeer.nix
-    ./modules/kitty.nix
-    ./modules/firefox.nix
-    ./modules/repos.nix
-    ./modules/scripts.nix
-    ./modules/lldb.nix
-    ./modules/bat.nix
-    ./modules/zoxide.nix
-    ./modules/btop.nix
-    ./modules/eza.nix
-    ./modules/perf.nix
-    ./modules/bolt.nix
-    ./modules/chezmoi.nix
-    ./modules/gnome.nix
-    ./modules/niri.nix
-    ./modules/waybar.nix
-  ];
+  # Every top-level *.nix in ./modules is a module; subdirectories
+  # (git-hooks, scripts, ...) are assets referenced by the modules.
+  imports =
+    let
+      entries = builtins.readDir ./modules;
+      isModule = name: entries.${name} == "regular" && lib.hasSuffix ".nix" name;
+    in
+    map (name: ./modules + "/${name}") (builtins.filter isModule (builtins.attrNames entries));
 
   services.flameshot = {
     enable = pkgs.stdenv.isLinux;
