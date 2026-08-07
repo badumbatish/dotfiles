@@ -73,6 +73,18 @@ in
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
+  # This machine must stay reachable over SSH: never sleep.
+  # GDM's greeter otherwise suspends after ~20 min at the login screen
+  # (e.g. after a power-blip reboot), and masking the targets blocks
+  # every other path (GNOME, logind, manual systemctl suspend).
+  services.displayManager.gdm.autoSuspend = false;
+  systemd.targets = {
+    sleep.enable = false;
+    suspend.enable = false;
+    hibernate.enable = false;
+    hybrid-sleep.enable = false;
+  };
+
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";

@@ -11,10 +11,13 @@
 
   # Every top-level *.nix in ./modules is a module; subdirectories
   # (git-hooks, scripts, ...) are assets referenced by the modules.
+  # Prefix a file with _ to keep it out of the import (scratch/WIP files).
   imports =
     let
       entries = builtins.readDir ./modules;
-      isModule = name: entries.${name} == "regular" && lib.hasSuffix ".nix" name;
+      isModule =
+        name:
+        entries.${name} == "regular" && lib.hasSuffix ".nix" name && !lib.hasPrefix "_" name;
     in
     map (name: ./modules + "/${name}") (builtins.filter isModule (builtins.attrNames entries));
 
