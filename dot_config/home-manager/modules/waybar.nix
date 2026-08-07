@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 let
   audio-sink-picker = pkgs.writeShellApplication {
     name = "audio-sink-picker";
@@ -30,7 +30,7 @@ let
   };
 in
 {
-  home.packages = [ audio-sink-picker ];
+  home.packages = lib.optionals pkgs.stdenv.isLinux [ audio-sink-picker ];
 
   programs.waybar = {
     enable = pkgs.stdenv.isLinux;

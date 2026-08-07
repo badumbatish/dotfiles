@@ -2,6 +2,39 @@
 
 dev_dirs="igalia,github,codeberg,savannah"
 
+# Project/session directories offered by this machine
+list_dirs() {
+
+    for dir in $(eval echo "~/Developer/{$dev_dirs,nvim_proj,tangled}") ~/projects ~/Documents/"Compiler and tech"/"Georgia Tech"/""; do
+        if test -d "$dir"; then
+            # Only find directories, no recursion into subdirectories
+            find "$dir" -maxdepth 1 -mindepth 1 -type d
+        fi
+    done
+}
+
+# Frequently edited files and config dirs
+list_files() {
+    for path in ~/.local/bin/{cadd,cinstall,cap,cpush,sesh,git_investigate,yabai_reload,run_wasm_test_suite.py,hms} \
+                ~/.local/share/chezmoi \
+                ~/.{zshrc,ccache/ccache.conf,tmux.conf,ssh/config,lldbinit,gitconfig,gitconfig-work} \
+                ~/.config/{tmux/switch-recent-session.sh,nvim,kitty/kitty.conf,hypr/hyprland.conf,skhd/skhdrc,yabai/yabairc,nix,home-manager}; do
+        if test -e "$path"; then
+            echo "$path"
+        fi
+    done
+}
+
+# Called over ssh by sesh on another machine: print every candidate starting
+# directory this machine offers (dirs only, since the remote pane just cd's)
+if [ "$1" = "--list-dirs" ]; then
+    list_dirs
+    list_files | while IFS= read -r path; do
+        test -d "$path" && echo "$path"
+    done
+    exit 0
+fi
+
 if [[ $# -eq 1 ]]; then
     selected=$1
 else
@@ -10,22 +43,8 @@ else
         (
             [[ -f ~/.ssh/config ]] && awk '$1 == "Host" { for (i=2; i<=NF; i++) print "ssh://" $i }' ~/.ssh/config
 
-
-            for dir in $(eval echo "~/Developer/{$dev_dirs,nvim_proj,tangled}") ~/projects ~/Documents/"Compiler and tech"/"Georgia Tech"/""; do
-                if test -d "$dir"; then
-                    # Only find directories, no recursion into subdirectories
-                    find "$dir" -maxdepth 1 -mindepth 1 -type d
-                fi
-            done
-
-            for path in ~/.local/bin/{cadd,cinstall,cap,cpush,sesh,git_investigate,yabai_reload,run_wasm_test_suite.py,hms} \
-                        ~/.local/share/chezmoi \
-                        ~/.{zshrc,ccache/ccache.conf,tmux.conf,ssh/config,lldbinit,gitconfig,gitconfig-work} \
-                        ~/.config/{tmux/switch-recent-session.sh,nvim,kitty/kitty.conf,hypr/hyprland.conf,skhd/skhdrc,yabai/yabairc,nix,home-manager}; do
-                if test -e "$path"; then
-                    echo "$path"
-                fi
-            done
+            list_dirs
+            list_files
         ) | {
             active=() inactive=()
             while IFS= read -r path; do
@@ -36,7 +55,7 @@ else
                     inactive+=("  $path")
                 fi
             done
-            printf '%s\n' "${active[@]}" "${inactive[@]}" 
+            printf '%s\n' "${active[@]}" "${inactive[@]}"
         } | fzf --ansi | sed 's/^[● ] //'
     )
 fi
@@ -64,12 +83,21 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
     if [[ $selected == ssh://* ]]; then
         host="${selected#ssh://}"
 
+        # Fallback find for machines without this script: no {a,b} braces,
+        # since the remote login shell may not expand them
+        find_paths="~/projects"
+        for d in $(echo "$dev_dirs,nvim_proj,tangled" | tr ',' ' '); do
+            find_paths="$find_paths ~/Developer/$d"
+        done
+
+        # Same dotfiles on the remote -> ask its sesh for the identical dir
+        # list (grep guards against an old sesh without --list-dirs)
         remote_dirs=$(
           ssh -o BatchMode=yes \
               -o ConnectTimeout=5 \
               -o RemoteCommand=none \
               "$host" \
-              "find ~/Developer/{$dev_dirs} -maxdepth 1 -type d 2>/dev/null" \
+              "grep -q -- --list-dirs ~/.local/bin/sesh 2>/dev/null && ~/.local/bin/sesh --list-dirs || find $find_paths -maxdepth 1 -type d 2>/dev/null" \
               2>/dev/null | tr -d '\r'
         )
         # User cancelled fzf
@@ -79,7 +107,11 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
             remote_dir=""
         fi
 
-        connect_cmd="ssh -t '$host' 'cd $(printf '%q' "$remote_dir") && exec \$SHELL'"
+        if [[ -n "$remote_dir" ]]; then
+            connect_cmd="ssh -t '$host' 'cd $(printf '%q' "$remote_dir") && exec \$SHELL'"
+        else
+            connect_cmd="ssh '$host'"
+        fi
 
         # Pane 0 = remote nvim
         tmux send-keys -t "$selected_name".0 "$connect_cmd" C-j
