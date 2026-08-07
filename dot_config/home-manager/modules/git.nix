@@ -37,6 +37,13 @@
     };
   };
 
+  # Hooks dir used only by work gitdirs (via includeIf below); other
+  # repos keep ~/.git-hooks and never see the Gerrit hook.
+  home.file.".git-hooks-gerrit/commit-msg" = {
+    source = ./git-hooks/gerrit-commit-msg;
+    executable = true;
+  };
+
   programs.git = {
     enable = true;
     signing.format = null;
@@ -78,6 +85,9 @@
       merge.conflictstyle = "diff3";
       feature.manyFiles = true;
       http.cookiefile = "~/.gitcookies";
+      # Igalia gitlab over HTTPS (SSH port is VPN-only): auth with a personal
+      # access token, remembered in ~/.git-credentials after first use
+      credential."https://gitlab.igalia.com".helper = "store";
       gerrit.createChangeId = false;
     };
 
@@ -88,7 +98,10 @@
       }
       {
         condition = "gitdir:**/work/**";
-        contents.gerrit.createChangeId = "always";
+        contents = {
+          core.hooksPath = "${config.home.homeDirectory}/.git-hooks-gerrit";
+          gerrit.createChangeId = "always";
+        };
       }
     ];
   };

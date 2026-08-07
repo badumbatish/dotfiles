@@ -80,7 +80,13 @@
     openmpi
     discord
     claude-code
-    bazelisk
+    # bazelisk ships sha256sum/shasum helpers that shadow GNU coreutils in the
+    # profile and break tools that parse `sha256sum` output (e.g. blink.cmp)
+    (bazelisk.overrideAttrs (old: {
+      postInstall = (old.postInstall or "") + ''
+        rm -f $out/bin/sha256sum $out/bin/shasum
+      '';
+    }))
     (writeShellScriptBin "og_bazel" ''exec ${lib.getExe bazelisk} "$@"'')
     zip
     unzip

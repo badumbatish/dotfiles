@@ -119,6 +119,9 @@
           # Guard: if we're already inside a nix develop shell, don't recurse
           [[ -n $IN_NIX_SHELL ]] && return
 
+          # Skip the home-manager config flake — it exports no devShell
+          [[ $PWD/ == $HOME/.config/home-manager/* ]] && return
+
           # If current directory has its own flake, activate it first
           if [[ -f "$PWD/flake.nix" ]]; then
             # Drop the harmless "SQLite database ... is busy (ignored)" noise
@@ -160,6 +163,7 @@
       j = "just";
       nv = "nvim";
       xla-shell = "nix develop ~/.config/nix/xla";
+      # llvm-project-shell = "nix develop ~/.config/nix/llvm-project";
     };
 
     sessionVariables = {

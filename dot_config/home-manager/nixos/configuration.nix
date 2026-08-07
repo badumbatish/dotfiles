@@ -184,6 +184,10 @@ in
     settings.PermitRootLogin = "no";
   };
 
+  services.tailscale.enable = true;
+  # Trust traffic arriving over the tailnet.
+  networking.firewall.trustedInterfaces = [ "tailscale0" ];
+
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
