@@ -1,0 +1,1 @@
+- sesh is in ~/.local/bin, its a tmux session manager.

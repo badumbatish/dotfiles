@@ -2,6 +2,10 @@
 
 dev_dirs="igalia,github,codeberg,savannah"
 
+# Scratch pad: -n disables the swapfile (no recover/delete/edit prompt when
+# another session left one behind), and the autocmd writes on every change
+pad_cmd="nvim -n '+set autowriteall' '+autocmd TextChanged,TextChangedI,FocusLost <buffer> silent! update' pad.txt"
+
 # Project/session directories offered by this machine
 list_dirs() {
 
@@ -15,7 +19,7 @@ list_dirs() {
 
 # Frequently edited files and config dirs
 list_files() {
-    for path in ~/.local/bin/{cadd,cinstall,cap,cpush,sesh,git_investigate,yabai_reload,run_wasm_test_suite.py,hms} \
+    for path in ~/.local/bin/{cadd,cap,cpush,sesh,git_investigate,yabai_reload,run_wasm_test_suite.py,hms} \
                 ~/.local/share/chezmoi \
                 ~/.{zshrc,ccache/ccache.conf,tmux.conf,ssh/config,lldbinit,gitconfig,gitconfig-work} \
                 ~/.config/{tmux/switch-recent-session.sh,nvim,kitty/kitty.conf,hypr/hyprland.conf,skhd/skhdrc,yabai/yabairc,nix,home-manager}; do
@@ -115,11 +119,12 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
 
         # Pane 0 = remote nvim
         tmux send-keys -t "$selected_name".0 "$connect_cmd" C-j
+        tmux send-keys -t "$selected_name".0 "nvim ." C-j
 
         # Create window with panes
         tmux new-window -t "$selected_name" -n "shell"
         tmux send-keys -t "$selected_name:shell" "$connect_cmd" C-j
-        tmux split-window -h -t "$selected_name:shell"
+        tmux split-window -h -t "$selected_name:shell" -l 33%
         tmux send-keys -t "$selected_name:shell.1" "$connect_cmd" C-j
         tmux split-window -v -t "$selected_name:shell.1"
         tmux send-keys -t "$selected_name:shell.2" "$connect_cmd" C-j
@@ -127,8 +132,8 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
         # Right-top: claude
         tmux send-keys -t "$selected_name:shell.1" "claude --dangerously-skip-permissions" C-j
 
-        # Right-bottom: claude
-        tmux send-keys -t "$selected_name:shell.2" "claude --dangerously-skip-permissions" C-j
+        # Right-bottom: scratch pad, same as local directory mode
+        tmux send-keys -t "$selected_name:shell.2" "$pad_cmd" C-j
 
         tmux select-pane -t "$selected_name:shell.0"
     ###############################################
@@ -148,7 +153,7 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
         tmux split-window -v -c "$selected" -t "$selected_name:shell.1"
 
         tmux send-keys -t "$selected_name:shell.1" "claude --dangerously-skip-permissions" C-j
-        tmux send-keys -t "$selected_name:shell.2" "nvim pad.txt" C-j
+        tmux send-keys -t "$selected_name:shell.2" "$pad_cmd" C-j
         tmux send-keys -t "$selected_name:dev" "nvim ." C-j
 
         tmux select-pane -t "$selected_name:shell.0"
