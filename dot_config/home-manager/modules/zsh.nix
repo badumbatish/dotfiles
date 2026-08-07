@@ -115,6 +115,13 @@
           exec 2>/dev/tty
         fi
 
+        # Auto-generate a "<name>-shell" alias for every flake in ~/.config/nix/,
+        # keeping the hint printed by _flake_autoload below always true.
+        for _flake in ~/.config/nix/*/flake.nix(N); do
+          alias "''${_flake:h:t}-shell"="nix develop ''${_flake:h}"
+        done
+        unset _flake
+
         _flake_autoload() {
           # Guard: if we're already inside a nix develop shell, don't recurse
           [[ -n $IN_NIX_SHELL ]] && return
@@ -162,8 +169,6 @@
       cat = "bat";
       j = "just";
       nv = "nvim";
-      xla-shell = "nix develop ~/.config/nix/xla";
-      # llvm-project-shell = "nix develop ~/.config/nix/llvm-project";
     };
 
     sessionVariables = {
