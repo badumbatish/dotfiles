@@ -6,7 +6,6 @@ return {
     build = ":TSUpdate",
     config = function()
       require("nvim-treesitter").setup()
-      require("nvim-treesitter").install("all")
 
       -- Enable highlighting + indent per-buffer, auto-installing the parser
       -- on demand (replaces the old `auto_install = true`).
@@ -15,6 +14,15 @@ return {
           local bufnr = args.buf
           local ft = args.match
           if ft == "oil" then return end
+
+          -- Big-file guard: parsing/highlighting huge buffers stalls the
+          -- editor for seconds; fall back to no highlighting at all.
+          local max_size = 2 * 1024 * 1024 -- 2MB
+          local stat = vim.uv.fs_stat(vim.api.nvim_buf_get_name(bufnr))
+          if stat and stat.size > max_size then
+            vim.bo[bufnr].syntax = ""
+            return
+          end
 
           local lang = vim.treesitter.language.get_lang(ft)
           if not lang then return end
@@ -80,6 +88,7 @@ return {
 
   {
     "nvim-treesitter/nvim-treesitter-context",
+    event = { "BufReadPost", "BufNewFile" },
     config = function()
       require("treesitter-context").setup()
       vim.keymap.set("n", "[c", function()

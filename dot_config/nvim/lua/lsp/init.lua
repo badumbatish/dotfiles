@@ -69,6 +69,9 @@ vim.keymap.set("n", "gd", vim.lsp.buf.definition, { noremap = true, silent = tru
 vim.keymap.set("n", "<leader>lr", vim.lsp.buf.rename,
   { noremap = true, silent = true, desc = "Rename an identifier" })
 
+vim.keymap.set("n", "<leader>la", vim.lsp.buf.code_action,
+  { noremap = true, silent = true, desc = "Code action" })
+
 
 vim.keymap.set('n', '<leader>lt', vim.lsp.buf.typehierarchy,
   { desc = "View type hierarchy" })

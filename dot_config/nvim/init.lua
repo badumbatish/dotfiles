@@ -1,3 +1,4 @@
+vim.loader.enable()
 vim.g.mapleader = " "
 vim.g.have_nerd_font = true
 local nix_sqlite = vim.fn.expand("~/.nix-profile/lib/libsqlite3.so")
@@ -23,13 +24,24 @@ end
 -- hey!
 vim.opt.rtp:prepend(lazypath)
 
-vim.opt.runtimepath:prepend("~/.config/nvim/vimrc")
 vim.cmd('source ~/.config/nvim/vimrc')
 require('lazy').setup({
     { import = 'plugins' }
 }, {
     dev = {
         path = '~/Developer/nvim_proj',
+    },
+    performance = {
+        rtp = {
+            disabled_plugins = {
+                "gzip",
+                "netrwPlugin",
+                "tarPlugin",
+                "tohtml",
+                "tutor",
+                "zipPlugin",
+            },
+        },
     },
 })
 

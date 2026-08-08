@@ -35,6 +35,65 @@ return {
         "nvim-treesitter/nvim-treesitter-context",
         "elanmed/fzf-lua-frecency.nvim",
       },
+      cmd = "FzfLua",
+      keys = {
+        {
+          "<leader>f",
+          function()
+            require("fzf-lua-frecency").frecency({ cwd_only = true, display_score = false, _headers = { "cwd" } })
+          end,
+          desc = "Smart find files (frecency)"
+        },
+        { "<leader>g", function() require("fzf-lua").live_grep() end,   desc = "Find words" },
+        { "<leader>g", function() require("fzf-lua").grep_visual() end, mode = "x",         desc = "Ripgrep selection" },
+        { "<leader>a", function() require("fzf-lua").resume() end,      desc = "fzf-lua resume last search history" },
+        {
+          "/",
+          function()
+            if vim.bo.buftype == "quickfix" or vim.bo.filetype == "qf" then
+              vim.api.nvim_feedkeys("/", "n", false)
+              return
+            end
+            local fzf_lua = require("fzf-lua")
+            local actions = require("fzf-lua.actions")
+            local ok = fzf_lua.grep_curbuf({
+              actions = {
+                ["default"] = function(selected, opts)
+                  if #selected > 1 then
+                    actions.file_sel_to_qf(selected, opts)
+                    return
+                  end
+                  actions.file_edit(selected, opts)
+                  local query = opts.__call_opts and opts.__call_opts.query or ""
+                  if query ~= "" then
+                    local case = query:match("[A-Z]") and "\\C" or "\\c"
+                    vim.fn.search(case .. "\\V" .. vim.fn.escape(query, "\\"), "c")
+                  end
+                end,
+              },
+            })
+            if not ok then
+              fzf_lua.blines()
+            end
+          end,
+          mode = { "n", "v" },
+          desc = "Find in current buffer"
+        },
+        {
+          "<leader>i",
+          function()
+            local fzf_lua = require("fzf-lua")
+            local col = vim.api.nvim_win_get_cursor(0)[2]
+            local char = vim.api.nvim_get_current_line():sub(col + 1, col + 1)
+            if char:match("^%s$") or char == "" then return end
+            local ok = pcall(fzf_lua.lsp_finder, { fzf_opts = { ["--wrap"] = true, ["--wrap-sign"] = "      " } })
+            if not ok then
+              fzf_lua.grep_cword()
+            end
+          end,
+          desc = "LSP finder, fallback to ripgrep word under cursor"
+        },
+      },
       config = function()
 
         local context_config = {
@@ -766,58 +825,6 @@ return {
           -- manpages = { previewer = "man_native" },
           -- helptags = { previewer = "help_native" },
         })
-        local fzf_lua = require("fzf-lua")
-
-        vim.keymap.set('n', '<leader>f', function()
-          require("fzf-lua-frecency").frecency({ cwd_only = true, display_score = false, _headers = { "cwd" } })
-        end, { desc = "Smart find files (frecency)" })
-        vim.keymap.set("n", "<leader>g",
-          fzf_lua.live_grep, { desc = "Find words" })
-        vim.keymap.set({ 'n', 'v' }, '/', function()
-          if vim.bo.buftype == "quickfix" or vim.bo.filetype == "qf" then
-            vim.api.nvim_feedkeys("/", "n", false)
-            return
-          end
-          local actions = require("fzf-lua.actions")
-          local ok = fzf_lua.grep_curbuf({
-            actions = {
-              ["default"] = function(selected, opts)
-                if #selected > 1 then
-                  actions.file_sel_to_qf(selected, opts)
-                  return
-                end
-                actions.file_edit(selected, opts)
-                local query = opts.__call_opts and opts.__call_opts.query or ""
-                if query ~= "" then
-                  local case = query:match("[A-Z]") and "\\C" or "\\c"
-                  vim.fn.search(case .. "\\V" .. vim.fn.escape(query, "\\"), "c")
-                end
-              end,
-            },
-          })
-          if  not ok then
-            fzf_lua.blines()
-          end
-        end, { desc = "Find in current buffer" })
-
-        vim.keymap.set('n', '<leader>a', fzf_lua.resume, { desc = "fzf-lua resume last search history" })
-        vim.keymap.set('n', '<leader>i', function()
-          local col = vim.api.nvim_win_get_cursor(0)[2]
-          local char = vim.api.nvim_get_current_line():sub(col + 1, col + 1)
-          if char:match("^%s$") or char == "" then return end
-          local ok = pcall(fzf_lua.lsp_finder, { fzf_opts = { ["--wrap"] = true, ["--wrap-sign"] = "      " } })
-          if not ok then
-            fzf_lua.grep_cword()
-          end
-        end, { desc = "LSP finder, fallback to ripgrep word under cursor" })
-
-        vim.keymap.set("x", "<leader>g", fzf_lua.grep_visual,
-          { desc = "Ripgrep selection" })
-
-        vim.keymap.set("n", "<leader>la", vim.lsp.buf.code_action,
-          { noremap = true, silent = true, desc = "Code action" })
-
-
         -- SET UP KEYMAP FOR LSP, POTENTIALLY VIA TELESCOPE
         -- vim.keymap.set("n", "<leader>ldf", ":lua vim.lsp.buf.definition()<CR>")
         -- vim.keymap.set("n", "<leader>ldc", ":lua vim.lsp.buf.declaration()<CR>") -- Go to declaration

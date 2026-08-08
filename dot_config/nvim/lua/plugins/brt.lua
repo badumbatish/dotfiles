@@ -1,6 +1,7 @@
 return {
   {
     "badumbatish/brt.nvim",
+    event = "VeryLazy",
     -- -- Uncomment these two lines to contribute and develop
     -- dir = "~/Developer/nvim_proj/brt.nvim",
     -- dev = { true },

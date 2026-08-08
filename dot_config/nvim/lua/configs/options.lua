@@ -98,10 +98,14 @@ vim.api.nvim_create_autocmd("BufReadPost", {
     end,
 })
 
--- highlight yanks
+-- highlight yanks (skip huge regions: highlighting 100k+ lines costs ~100ms per yank/delete)
 vim.api.nvim_create_autocmd('TextYankPost', {
     pattern  = '*',
-    callback = function() vim.hl.on_yank { timeout = 300 } end
+    callback = function()
+        if #vim.v.event.regcontents < 5000 then
+            vim.hl.on_yank { timeout = 300 }
+        end
+    end
 })
 
 -- Remove hl search when enter Insert

@@ -1,6 +1,7 @@
 return {
   {
     'crispgm/nvim-tabline',
+    event = "VeryLazy",
     dependencies = { 'nvim-tree/nvim-web-devicons' }, -- optional
     config = function()
       require('tabline').setup({
@@ -19,10 +20,11 @@ return {
   }, -- For `plugins/helpview.lua` users.
   {
     "OXY2DEV/helpview.nvim",
-    lazy = false
+    ft = "help"
   },
   {
     "onsails/lspkind.nvim",
+    lazy = true,
     config = function()
       require('lspkind').init({
         -- DEPRECATED (use mode instead): enables text annotations
@@ -167,6 +169,7 @@ return {
 
   {
     "folke/todo-comments.nvim",
+    event = { "BufReadPost", "BufNewFile" },
     dependencies = { "nvim-lua/plenary.nvim" },
     opts = {
       -- your configuration comes here
@@ -177,5 +180,6 @@ return {
 
   {
     "HiPhish/rainbow-delimiters.nvim",
+    event = { "BufReadPost", "BufNewFile" },
   }
 }
