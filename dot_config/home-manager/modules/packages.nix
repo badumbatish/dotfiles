@@ -68,6 +68,7 @@
     just
     nodejs
     openssh
+    mosh
     perl
     ghc
     cabal-install

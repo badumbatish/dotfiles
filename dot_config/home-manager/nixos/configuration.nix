@@ -200,6 +200,9 @@ in
   # Trust traffic arriving over the tailnet.
   networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
+  # Opens UDP 60000-61000 in the firewall for mosh sessions.
+  programs.mosh.enable = true;
+
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
