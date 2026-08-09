@@ -21,7 +21,7 @@ chezmoi add ~/.config/yabai/yabairc
 chezmoi add ~/.config/skhd/skhdrc
 
 # INFO: Executable
-chezmoi add ~/.local/bin/cadd ~/.local/bin/sesh  ~/.local/bin/cinstall ~/.local/bin/cpush ~/.local/bin/gitspeedup ~/.local/bin/cap ~/.local/bin/chup ~/.local/bin/yabai_reload
+chezmoi add ~/.local/bin/cadd ~/.local/bin/sesh ~/.local/bin/cpush ~/.local/bin/gitspeedup ~/.local/bin/cap ~/.local/bin/chup ~/.local/bin/yabai_reload
 chezmoi add ~/.local/bin/run_wasm_test_suite.py
 chezmoi add ~/.local/bin/gh_report
 
