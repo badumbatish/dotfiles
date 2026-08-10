@@ -1,41 +1,17 @@
 #!/bin/sh
 
-dev_dirs="igalia,github,codeberg,savannah"
+# Shared dir/file candidate lists (also used by nvim's <leader>ph):
+# defines dev_dirs, list_dirs, list_files and list_cd_dirs
+. "$HOME/.local/bin/sesh_dirs"
 
 # Scratch pad: -n disables the swapfile (no recover/delete/edit prompt when
 # another session left one behind), and the autocmd writes on every change
 pad_cmd="nvim -n '+set autowriteall' '+autocmd TextChanged,TextChangedI,FocusLost <buffer> silent! update' pad.txt"
 
-# Project/session directories offered by this machine
-list_dirs() {
-
-    for dir in $(eval echo "~/Developer/{$dev_dirs,nvim_proj,tangled}") ~/projects ~/Documents/"Compiler and tech"/"Georgia Tech"/""; do
-        if test -d "$dir"; then
-            # Only find directories, no recursion into subdirectories
-            find "$dir" -maxdepth 1 -mindepth 1 -type d
-        fi
-    done
-}
-
-# Frequently edited files and config dirs
-list_files() {
-    for path in ~/.local/bin/{cadd,cap,cpush,sesh,git_investigate,yabai_reload,run_wasm_test_suite.py,hms} \
-                ~/.local/share/chezmoi \
-                ~/.{zshrc,ccache/ccache.conf,tmux.conf,ssh/config,lldbinit,gitconfig,gitconfig-work} \
-                ~/.config/{tmux/switch-recent-session.sh,nvim,kitty/kitty.conf,hypr/hyprland.conf,skhd/skhdrc,yabai/yabairc,nix,home-manager}; do
-        if test -e "$path"; then
-            echo "$path"
-        fi
-    done
-}
-
 # Called over ssh by sesh on another machine: print every candidate starting
 # directory this machine offers (dirs only, since the remote pane just cd's)
 if [ "$1" = "--list-dirs" ]; then
-    list_dirs
-    list_files | while IFS= read -r path; do
-        test -d "$path" && echo "$path"
-    done
+    list_cd_dirs
     exit 0
 fi
 

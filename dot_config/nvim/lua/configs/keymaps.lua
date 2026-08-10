@@ -144,6 +144,112 @@ vim.keymap.set("n", "<leader>pl", function()
   end)
 end, { desc = "Paste current selection to the log/ folder" })
 
+-- <leader>ph: paste the system clipboard to a file on an ssh host.
+-- fzf #1 picks a Host from ~/.ssh/config (the same hosts sesh offers as
+-- ssh://), fzf #2 picks a starting dir from the remote's shared sesh_dirs
+-- list, then a filename prompt decides where the clipboard lands.
+local ssh_opts = "-o BatchMode=yes -o ConnectTimeout=5 -o RemoteCommand=none"
+
+local function ssh_config_hosts()
+  local hosts = {}
+  local config = vim.fn.expand("~/.ssh/config")
+  if vim.fn.filereadable(config) == 0 then
+    return hosts
+  end
+  for line in io.lines(config) do
+    local names = line:match("^%s*[Hh]ost%s+(.*)")
+    if names then
+      for name in names:gmatch("%S+") do
+        -- Skip wildcard patterns, they are not connectable hosts
+        if not name:find("[*?!]") then
+          table.insert(hosts, name)
+        end
+      end
+    end
+  end
+  return hosts
+end
+
+-- Quote for the shell on the far side of ssh
+local function remote_quote(s)
+  return "'" .. s:gsub("'", [['\'']]) .. "'"
+end
+
+-- Same dir list sesh shows when opening an ssh:// session: prefer the shared
+-- sesh_dirs script, fall back for machines with older or missing dotfiles
+local remote_list_cmd = "if [ -x ~/.local/bin/sesh_dirs ]; then ~/.local/bin/sesh_dirs;"
+    .. " elif [ -x ~/.local/bin/sesh ]; then ~/.local/bin/sesh --list-dirs;"
+    .. " else find ~/projects ~/Developer/*/ -maxdepth 1 -type d 2>/dev/null; fi"
+
+local function paste_clipboard_to_host(host, dir)
+  vim.ui.input({ prompt = "Filename on " .. host .. ":" .. dir .. " : " }, function(fname)
+    if not fname or fname == "" then
+      print("Aborted: No filename given.")
+      return
+    end
+
+    local text = vim.fn.getreg('+')
+    if not text:match("\n$") then
+      text = text .. "\n"
+    end
+
+    local remote_path = dir:gsub("/$", "") .. "/" .. fname
+    local mkdir_and_write = "mkdir -p " .. remote_quote(dir)
+        .. " && cat > " .. remote_quote(remote_path)
+    local cmd = { "ssh" }
+    for opt in ssh_opts:gmatch("%S+") do
+      table.insert(cmd, opt)
+    end
+    table.insert(cmd, host)
+    table.insert(cmd, mkdir_and_write)
+
+    vim.system(cmd, { stdin = text }, function(out)
+      vim.schedule(function()
+        if out.code == 0 then
+          vim.notify("Pasted clipboard to " .. host .. ":" .. remote_path)
+        else
+          vim.notify("Paste to " .. host .. " failed: " .. (out.stderr or "unknown error"),
+            vim.log.levels.ERROR)
+        end
+      end)
+    end)
+  end)
+end
+
+vim.keymap.set("n", "<leader>ph", function()
+  local hosts = ssh_config_hosts()
+  if #hosts == 0 then
+    vim.notify("No connectable hosts found in ~/.ssh/config", vim.log.levels.WARN)
+    return
+  end
+
+  local fzf = require("fzf-lua")
+  fzf.fzf_exec(hosts, {
+    prompt = "Paste to host> ",
+    actions = {
+      ["default"] = function(selected)
+        local host = selected[1]
+        if not host then return end
+        vim.schedule(function()
+          fzf.fzf_exec("ssh " .. ssh_opts .. " " .. vim.fn.shellescape(host) .. " "
+            .. vim.fn.shellescape(remote_list_cmd) .. " | tr -d '\\r'", {
+            prompt = "Dir on " .. host .. "> ",
+            actions = {
+              ["default"] = function(dir_selected)
+                local dir = dir_selected[1]
+                if not dir then return end
+                vim.schedule(function()
+                  paste_clipboard_to_host(host, dir)
+                end)
+              end,
+            },
+          })
+        end)
+      end,
+    },
+  })
+end, { desc = "Paste clipboard to a dir on an ssh host" })
+
 vim.keymap.set("x", "<leader>ys", function()
   -- Prompt for filename
   vim.ui.input({ prompt = "Scratch filename (under scratch/): " }, function(fname)

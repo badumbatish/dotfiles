@@ -1,0 +1,51 @@
+#!/bin/sh
+
+# Directory/file candidates shared between sesh and nvim's <leader>ph.
+# Sourceable (defines dev_dirs/list_dirs/list_files/list_cd_dirs) and
+# executable:
+#   sesh_dirs               cd-able dirs (what a remote pane can cd into)
+#   sesh_dirs --list-files  frequently edited files and config dirs
+
+dev_dirs="igalia,github,codeberg,savannah"
+
+# Project/session directories offered by this machine
+list_dirs() {
+
+    for dir in $(eval echo "~/Developer/{$dev_dirs,nvim_proj,tangled}") ~/projects ~/Documents/"Compiler and tech"/"Georgia Tech"/""; do
+        if test -d "$dir"; then
+            # Only find directories, no recursion into subdirectories
+            find "$dir" -maxdepth 1 -mindepth 1 -type d
+        fi
+    done
+}
+
+# Frequently edited files and config dirs
+list_files() {
+    for path in ~/.local/bin/{cadd,cap,cpush,sesh,sesh_dirs,git_investigate,yabai_reload,run_wasm_test_suite.py,hms} \
+                ~/.local/share/chezmoi \
+                ~/.{zshrc,ccache/ccache.conf,tmux.conf,ssh/config,lldbinit,gitconfig,gitconfig-work} \
+                ~/.config/{tmux/switch-recent-session.sh,nvim,kitty/kitty.conf,hypr/hyprland.conf,skhd/skhdrc,yabai/yabairc,nix,home-manager}; do
+        if test -e "$path"; then
+            echo "$path"
+        fi
+    done
+}
+
+# cd-able candidates: every dir, plus the file entries that are dirs
+list_cd_dirs() {
+    list_dirs
+    list_files | while IFS= read -r path; do
+        test -d "$path" && echo "$path"
+    done
+}
+
+# Dispatch only when executed directly -- when sourced by sesh, $0 is sesh's
+# own path and sesh's arguments must not be interpreted here
+case "$0" in
+    *sesh_dirs)
+        case "$1" in
+            --list-files) list_files ;;
+            *) list_cd_dirs ;;
+        esac
+        ;;
+esac
