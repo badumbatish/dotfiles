@@ -8,13 +8,6 @@
 # another session left one behind), and the autocmd writes on every change
 pad_cmd="nvim -n '+set autowriteall' '+autocmd TextChanged,TextChangedI,FocusLost <buffer> silent! update' pad.txt"
 
-# Called over ssh by sesh on another machine: print every candidate starting
-# directory this machine offers (dirs only, since the remote pane just cd's)
-if [ "$1" = "--list-dirs" ]; then
-    list_cd_dirs
-    exit 0
-fi
-
 if [[ $# -eq 1 ]]; then
     selected=$1
 else
@@ -70,14 +63,14 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
             find_paths="$find_paths ~/Developer/$d"
         done
 
-        # Same dotfiles on the remote -> ask its sesh for the identical dir
-        # list (grep guards against an old sesh without --list-dirs)
+        # Same dotfiles on the remote -> ask its sesh_dirs for the identical
+        # dir list (test guards against a remote without the script)
         remote_dirs=$(
           ssh -o BatchMode=yes \
               -o ConnectTimeout=5 \
               -o RemoteCommand=none \
               "$host" \
-              "grep -q -- --list-dirs ~/.local/bin/sesh 2>/dev/null && ~/.local/bin/sesh --list-dirs || find $find_paths -maxdepth 1 -type d 2>/dev/null" \
+              "test -x ~/.local/bin/sesh_dirs && ~/.local/bin/sesh_dirs || find $find_paths -maxdepth 1 -type d 2>/dev/null" \
               2>/dev/null | tr -d '\r'
         )
         # User cancelled fzf

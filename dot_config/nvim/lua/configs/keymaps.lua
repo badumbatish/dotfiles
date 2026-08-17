@@ -175,10 +175,9 @@ local function remote_quote(s)
   return "'" .. s:gsub("'", [['\'']]) .. "'"
 end
 
--- Same dir list sesh shows when opening an ssh:// session: prefer the shared
--- sesh_dirs script, fall back for machines with older or missing dotfiles
+-- Same dir list sesh shows when opening an ssh:// session: the shared
+-- sesh_dirs script, with a bare find for machines without these dotfiles
 local remote_list_cmd = "if [ -x ~/.local/bin/sesh_dirs ]; then ~/.local/bin/sesh_dirs;"
-    .. " elif [ -x ~/.local/bin/sesh ]; then ~/.local/bin/sesh --list-dirs;"
     .. " else find ~/projects ~/Developer/*/ -maxdepth 1 -type d 2>/dev/null; fi"
 
 local function paste_clipboard_to_host(host, dir)

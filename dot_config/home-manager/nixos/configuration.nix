@@ -128,6 +128,27 @@ in
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+  # ccache for the work_nix dev loop (nix build --arg ccache true).
+  # Both halves are required: programs.ccache only creates the cache dir
+  # (systemd.tmpfiles, 0770 root:nixbld) and the nix-ccache stats wrapper
+  # — it does NOT touch the sandbox, so without extra-sandbox-paths the
+  # directory is invisible inside builds and every lookup misses silently.
+  programs.ccache.enable = true;
+  nix.settings.extra-sandbox-paths = [ config.programs.ccache.cacheDir ];
+
+  # The NixOS module has no size option, so ccache would fall back to its
+  # 5G default and evict a single work build's objects. ccache reads
+  # $CCACHE_DIR/ccache.conf as its primary config, and CCACHE_DIR is the
+  # dir above, so dropping the file in there covers every build that uses
+  # this cache. 10-ccache.conf sorts after the module's own 00-nixos.conf
+  # rule, so the 0770 root:nixbld dir already exists when this runs.
+  systemd.tmpfiles.settings."10-ccache"."${config.programs.ccache.cacheDir}/ccache.conf"."f+" = {
+    mode = "0660";
+    user = config.programs.ccache.owner;
+    group = config.programs.ccache.group;
+    argument = "max_size = 20G";
+  };
+
   # Run generic dynamically linked binaries (e.g. bazelisk-downloaded bazel).
   programs.nix-ld.enable = true;
 

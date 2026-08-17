@@ -47,7 +47,12 @@
 
       nixosConfigurations."nixos" = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
-        modules = [ ./nixos/configuration.nix ];
+        modules = [
+          ./nixos/configuration.nix
+          # Safe to import unconditionally: the mounts are guarded by systemd
+          # conditions and are skipped on a host without the second NVMe.
+          ./nixos/build-cache.nix
+        ];
       };
     };
 }

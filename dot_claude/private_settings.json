@@ -31,7 +31,6 @@
       "Bash(grep:*)"
     ]
   },
-  "model": "claude-fable-5[1m]",
   "statusLine": {
     "type": "command",
     "command": "~/.claude/statusline-command.sh",
