@@ -21,11 +21,11 @@
     in
     map (name: ./modules + "/${name}") (builtins.filter isModule (builtins.attrNames entries));
 
-  services.flameshot = {
-    enable = pkgs.stdenv.isLinux;
-    package = pkgs.flameshot.override { enableWlrSupport = pkgs.stdenv.isLinux; };
-    settings.General.useGrimAdapter = true;
-  };
+  # No `useGrimAdapter`: that key came from a nixpkgs-only grim patch that is
+  # gone as of flameshot 14. Flameshot 14 rejects unrecognized keys outright
+  # ("Unrecognized setting"), so leaving it in makes every `flameshot gui`
+  # bail out at startup. `enableWlrSupport` already defaults to true on Linux.
+  services.flameshot.enable = pkgs.stdenv.isLinux;
 
   programs.home-manager.enable = true;
 
