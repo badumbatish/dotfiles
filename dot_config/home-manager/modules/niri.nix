@@ -66,7 +66,6 @@
 
       spawn-at-startup "google-chrome-stable"
       spawn-at-startup "kitty"
-      spawn-at-startup "waybar"
       spawn-at-startup "mako"
 
       prefer-no-csd

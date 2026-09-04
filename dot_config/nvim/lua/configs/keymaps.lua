@@ -28,6 +28,7 @@ keymap("n", "<C-d>", "8j", { noremap = true, silent = true, desc = "Scroll down 
 
 keymap("n", "<S-l>", "<cmd>tabnext<CR>", { noremap = true, silent = true, desc = "Go to tab on the right" })
 keymap("n", "<S-h>", "<cmd>tabprevious<CR>", { noremap = true, silent = true, desc = "Go to tab on the left" })
+keymap("n", "gs", "g<Tab>", { noremap = true, silent = true, desc = "Swap to last accessed tab" })
 
 keymap("n", "<leader>s", "<cmd>w<CR>", { noremap = true, silent = true, desc = "Save buffer" })
 keymap("n", "<leader>S", "<cmd>w<CR>", { noremap = true, silent = true, desc = "Save buffer" })

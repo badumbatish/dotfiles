@@ -166,7 +166,9 @@
 
     shellAliases = {
       gs = "git status";
-      cat = "bat";
+      # --style=plain: no line-number gutter or frame, so mouse-selecting the
+      # output copies cleanly. Use `bat` directly for the decorated view.
+      cat = "bat --style=plain";
       j = "just";
       nv = "nvim";
     };

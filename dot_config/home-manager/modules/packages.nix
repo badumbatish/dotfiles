@@ -81,11 +81,23 @@
     openmpi
     discord
     claude-code
+    # Google Antigravity's terminal agent. Ships the `agy` binary, not
+    # `antigravity` -- that name belongs to the Electron IDE packages
+    # (antigravity / antigravity-ide / *-fhs), which this is independent of.
+    # Unfree; allowed by `nixpkgs.config.allowUnfree` in home.nix.
+    antigravity-cli
     # bazelisk ships sha256sum/shasum helpers that shadow GNU coreutils in the
     # profile and break tools that parse `sha256sum` output (e.g. blink.cmp)
+    #
+    # `bazel` is a relative symlink to the same binary, not a wrapper script:
+    # bazelisk only ever reads os.Args[1:], so argv[0] does not change its
+    # behaviour and the two names are literally interchangeable. This also
+    # reaches tools that exec `bazel` directly, and replaces the per-project
+    # shim that ~/.config/nix/work/flake.nix used to put in its FHS env.
     (bazelisk.overrideAttrs (old: {
       postInstall = (old.postInstall or "") + ''
         rm -f $out/bin/sha256sum $out/bin/shasum
+        ln -s bazelisk $out/bin/bazel
       '';
     }))
     (writeShellScriptBin "og_bazel" ''exec ${lib.getExe bazelisk} "$@"'')

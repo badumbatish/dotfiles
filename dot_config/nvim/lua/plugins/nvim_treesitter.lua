@@ -13,7 +13,7 @@ return {
         callback = function(args)
           local bufnr = args.buf
           local ft = args.match
-          if ft == "oil" then return end
+          if ft == "oil" or ft == "neo-tree" then return end
 
           -- Big-file guard: parsing/highlighting huge buffers stalls the
           -- editor for seconds; fall back to no highlighting at all.

@@ -8,6 +8,8 @@ end
 return
 {
   'stevearc/oil.nvim',
+  -- disabled while trying neo-tree as the sole explorer; flip back to re-enable
+  enabled = false,
   ---@module 'oil'
   ---@type oil.SetupOpts
   opts = {},

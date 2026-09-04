@@ -177,7 +177,41 @@ in
   hardware.nvidia = {
     open = true;
     modesetting.enable = true;
+
+    # Was on the default `stable` branch (595.84), which wedged niri's render
+    # path roughly once per session: `NVRM: Xid 69 ... name=niri, Class Error,
+    # Class 0000ce97` -- a graphics-engine class error on the Blackwell 3D
+    # class. The compositor process survives it (it keeps answering its IPC
+    # socket) and the machine stays up, but nothing presents to the screen
+    # again, so it looks like a total freeze and only SSH gets you back in.
+    #
+    # R610 fixed a batch of exactly this shape -- VK_DEVICE_LOST/Xid crashes
+    # and lingering Vulkan semaphore bugs. The one known R610 regression is
+    # broken VRR, reported on this same card; we run the AW3225QF with VRR
+    # disabled, so it does not apply here.
+    #
+    # `branch` rather than `package`: the nixpkgs module recommends it, and it
+    # keeps the driver build matched to boot.kernelPackages automatically.
+    branch = "new_feature"; # 610.57.04
   };
+
+  # Take GTK4 off its Vulkan renderer.
+  #
+  # gtk4 is 4.22.x here, which defaults to the Vulkan backend, so every GTK4
+  # app renders through Vulkan -- and Nautilus logs a swapchain rebuild
+  # (`vkAcquireNextImageKHR ... VK_ERROR_OUT_OF_DATE_KHR`) before the Xid in
+  # every boot we have logs for. NVIDIA documented a 595-series bug where
+  # repeatedly resizing Vulkan windows produced an Xid plus VK_DEVICE_LOST,
+  # which is the same fingerprint.
+  #
+  # This is belt-and-braces alongside the driver bump above, not a confirmed
+  # cause -- the ordering held in all three boots but one gap was ~30min. It
+  # is also the cheap half of the pair: drop this line first if you want to
+  # find out whether 610 alone is enough.
+  #
+  # NOTE: 4.22 accepts "Cairo", "opengl" and "vulkan" -- the old "ngl" name is
+  # gone, and an unrecognised value silently falls back to the default.
+  environment.sessionVariables.GSK_RENDERER = "opengl";
 
   # Steam with 32-bit graphics/audio support pulled in automatically.
   programs.steam = {
@@ -199,6 +233,9 @@ in
   #  wget
     # niri auto-spawns this for X11 apps (Steam, etc.) and sets DISPLAY.
     xwayland-satellite
+    # Inspect/repair the UEFI NVRAM boot entries (stale entries from previous
+    # OS installs are not cleaned up by the systemd-boot installer).
+    efibootmgr
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

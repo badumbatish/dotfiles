@@ -1,5 +1,11 @@
 { pkgs, lib, ... }:
 let
+  # U+F2F5, the Nerd Font sign-out arrow. Deliberately not the IEC power glyph
+  # (U+F011), which reads as "shut the machine down" rather than "end session".
+  # Written as a JSON \u escape so the file stays pure ASCII -- a pasted
+  # private-use codepoint is too easy for an editor to silently drop.
+  logoutIcon = builtins.fromJSON ''"\uf2f5"'';
+
   audio-sink-picker = pkgs.writeShellApplication {
     name = "audio-sink-picker";
     runtimeInputs = [ pkgs.pulseaudio pkgs.jq pkgs.fuzzel ];
@@ -35,6 +41,10 @@ in
   programs.waybar = {
     enable = pkgs.stdenv.isLinux;
 
+    # Run under systemd (graphical-session.target) instead of niri
+    # spawn-at-startup, so switches and crashes restart the bar.
+    systemd.enable = pkgs.stdenv.isLinux;
+
     settings.mainBar = {
       layer = "top";
       position = "top";
@@ -43,7 +53,7 @@ in
 
       modules-left = [ "niri/workspaces" "niri/window" ];
       modules-center = [ "clock" ];
-      modules-right = [ "pulseaudio" "cpu" "memory" "network" "tray" ];
+      modules-right = [ "pulseaudio" "cpu" "memory" "network" "tray" "custom/logout" ];
 
       "niri/workspaces" = {
         format = "{index}";
@@ -90,6 +100,15 @@ in
         icon-size = 16;
         spacing = 8;
       };
+
+      # Same action as the Mod+Shift+E bind. niri draws its own
+      # "press Enter to confirm" overlay, so a stray click is recoverable.
+      "custom/logout" = {
+        format = logoutIcon;
+        tooltip = true;
+        tooltip-format = "Log out of niri";
+        on-click = "niri msg action quit";
+      };
     };
 
     style = ''
@@ -135,10 +154,22 @@ in
         color: #33ccff;
       }
 
-      #pulseaudio, #cpu, #memory, #network, #tray {
+      #pulseaudio, #cpu, #memory, #network, #tray, #custom-logout {
         padding: 0 10px;
         margin: 4px 0;
         color: #c0c0c0;
+      }
+
+      #custom-logout {
+        margin-right: 4px;
+        padding: 0 12px;
+        border-radius: 8px;
+        font-size: 15px;
+      }
+
+      #custom-logout:hover {
+        color: #1a1a1a;
+        background: #ff5555;
       }
 
       #pulseaudio.muted {
