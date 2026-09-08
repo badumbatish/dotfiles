@@ -43,14 +43,16 @@ end
 M.yank_msg = 'Produced for register: '
 
 
-M.yank_rel_file = function()
-    local path = vim.fn.expand('%:.')
+-- Copy `path` (defaults to the current buffer) to the clipboard, relative to cwd.
+M.yank_rel_file = function(path)
+    path = vim.fn.fnamemodify(path or vim.fn.expand('%:p'), ':.')
     vim.fn.setreg('+', path)
     print(M.yank_msg .. path)
 end
 
-M.yank_full_file = function()
-    local path = vim.fn.expand('%:p')
+-- Copy the absolute form of `path` (defaults to the current buffer) to the clipboard.
+M.yank_full_file = function(path)
+    path = vim.fn.fnamemodify(path or vim.fn.expand('%:p'), ':p')
     vim.fn.setreg('+', path)
     print(M.yank_msg .. path)
 end

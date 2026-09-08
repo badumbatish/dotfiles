@@ -28,6 +28,26 @@ local function arm_preview()
   try_arm_preview(10)
 end
 
+-- Window hop out of the tree. The preview is a temporary buffer swap that
+-- neo-tree reverts as soon as the tree loses focus, so hopping into the
+-- preview window would land on whatever buffer it held before (an empty one
+-- after `nvim <dir>`). When the hop targets the preview window, dispose the
+-- preview and open the previewed file there for real instead.
+local function hop(direction)
+  local preview = require("neo-tree.sources.common.preview")
+  local target = vim.fn.win_getid(vim.fn.winnr(direction))
+  if target == 0 or target == vim.api.nvim_get_current_win() then
+    return
+  end
+  if preview.is_active() and vim.w[target].neo_tree_preview == 1 then
+    local bufnr = vim.api.nvim_win_get_buf(target)
+    preview.hide()
+    vim.api.nvim_win_set_buf(target, bufnr)
+    vim.bo[bufnr].buflisted = true
+  end
+  vim.api.nvim_set_current_win(target)
+end
+
 return {
   "nvim-neo-tree/neo-tree.nvim",
   branch = "v3.x",
@@ -85,10 +105,25 @@ return {
       width = 34,
       mappings = {
         -- window hops, matching the oil buffer setup
-        ["<C-h>"] = { function() vim.cmd("wincmd h") end },
-        ["<C-j>"] = { function() vim.cmd("wincmd j") end },
-        ["<C-k>"] = { function() vim.cmd("wincmd k") end },
-        ["<C-l>"] = { function() vim.cmd("wincmd l") end },
+        ["<C-h>"] = { function() hop("h") end },
+        ["<C-j>"] = { function() hop("j") end },
+        ["<C-k>"] = { function() hop("k") end },
+        ["<C-l>"] = { function() hop("l") end },
+        -- same keys as the global buffer-path yanks, but for the node under the cursor
+        ["<leader>yf"] = {
+          function(state)
+            local node = state.tree:get_node()
+            if node then require("utils").yank_full_file(node:get_id()) end
+          end,
+          desc = "Copy full path of node",
+        },
+        ["<leader>yr"] = {
+          function(state)
+            local node = state.tree:get_node()
+            if node then require("utils").yank_rel_file(node:get_id()) end
+          end,
+          desc = "Copy relative path of node",
+        },
       },
     },
   },
