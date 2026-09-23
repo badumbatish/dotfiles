@@ -115,6 +115,14 @@
           exec 2>/dev/tty
         fi
 
+        # A devshell's shellHook runs in bash and is gone once `nix develop -c zsh`
+        # starts us, so shell functions it defines never reach this shell.
+        # Flakes that offer functions (e.g. ~/.config/nix/ccache's use-gcc)
+        # export the path of a POSIX-sh file as DEVSHELL_RC; source it here.
+        if [[ -n $IN_NIX_SHELL && -n $DEVSHELL_RC && -r $DEVSHELL_RC ]]; then
+          source "$DEVSHELL_RC"
+        fi
+
         # Auto-generate a "<name>-shell" alias for every flake in ~/.config/nix/,
         # keeping the hint printed by _flake_autoload below always true.
         for _flake in ~/.config/nix/*/flake.nix(N); do
