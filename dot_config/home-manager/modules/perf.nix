@@ -10,7 +10,7 @@
     cargo-flamegraph
 
     lsof
-  ] ++ lib.optionals pkgs.stdenv.isLinux [
+  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
     # Kernel profiling (Linux only)
     perf
     bpftrace

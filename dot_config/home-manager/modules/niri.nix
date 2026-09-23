@@ -1,15 +1,15 @@
 { pkgs, lib, ... }:
 {
-  programs.fuzzel.enable = pkgs.stdenv.isLinux;
-  services.mako.enable = pkgs.stdenv.isLinux;
+  programs.fuzzel.enable = pkgs.stdenv.hostPlatform.isLinux;
+  services.mako.enable = pkgs.stdenv.hostPlatform.isLinux;
 
   # niri does not mkdir -p its `screenshot-path`. If the directory is missing
   # the save fails with ENOENT *and* niri never answers the
   # org.gnome.Shell.Screenshot D-Bus call, which hangs every portal client
   # (flameshot, browsers) forever. Keep the directory alive declaratively.
-  home.file."Pictures/Screenshots/.keep" = lib.mkIf pkgs.stdenv.isLinux { text = ""; };
+  home.file."Pictures/Screenshots/.keep" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux { text = ""; };
 
-  xdg.configFile."niri/config.kdl" = lib.mkIf pkgs.stdenv.isLinux {
+  xdg.configFile."niri/config.kdl" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     text = ''
       input {
           mod-key "Alt"

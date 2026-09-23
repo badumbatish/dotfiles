@@ -103,7 +103,7 @@
     (writeShellScriptBin "og_bazel" ''exec ${lib.getExe bazelisk} "$@"'')
     zip
     unzip
-  ] ++ lib.optionals stdenv.isLinux [
+  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
     google-chrome
     grim
   ];

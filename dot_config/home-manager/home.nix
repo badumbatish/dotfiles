@@ -25,7 +25,7 @@
   # gone as of flameshot 14. Flameshot 14 rejects unrecognized keys outright
   # ("Unrecognized setting"), so leaving it in makes every `flameshot gui`
   # bail out at startup. `enableWlrSupport` already defaults to true on Linux.
-  services.flameshot.enable = pkgs.stdenv.isLinux;
+  services.flameshot.enable = pkgs.stdenv.hostPlatform.isLinux;
 
   programs.home-manager.enable = true;
 

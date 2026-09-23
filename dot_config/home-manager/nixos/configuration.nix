@@ -136,7 +136,7 @@ in
   programs.ccache.enable = true;
   nix.settings.extra-sandbox-paths = [ config.programs.ccache.cacheDir ];
 
-  # The NixOS module has no size option, so ccache would fall back to its
+  # The NixOS module has no size or sloppiness option, so ccache would fall back to its
   # 5G default and evict a single work build's objects. ccache reads
   # $CCACHE_DIR/ccache.conf as its primary config, and CCACHE_DIR is the
   # dir above, so dropping the file in there covers every build that uses
@@ -146,7 +146,7 @@ in
     mode = "0660";
     user = config.programs.ccache.owner;
     group = config.programs.ccache.group;
-    argument = "max_size = 20G";
+    argument = "max_size = 20G\nsloppiness = time_macros,include_file_mtime,include_file_ctime,pch_defines,locale";
   };
 
   # Run generic dynamically linked binaries (e.g. bazelisk-downloaded bazel).
