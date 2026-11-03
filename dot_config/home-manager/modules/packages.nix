@@ -80,6 +80,7 @@
     openvpn
     openmpi
     discord
+    zotero       # paper reader / reference manager
     claude-code
     # Google Antigravity's terminal agent. Ships the `agy` binary, not
     # `antigravity` -- that name belongs to the Electron IDE packages

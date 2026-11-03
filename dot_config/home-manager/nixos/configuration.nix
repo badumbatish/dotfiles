@@ -105,6 +105,16 @@ in
     # If you want to use JACK applications, uncomment this
     #jack.enable = true;
 
+    # Run the graph at a fixed 384 kHz for the Fosi Audio K7 DAC. Everything
+    # is resampled up to this rate. Devices that can't do 384 kHz (Elgato mic,
+    # UGREEN capture) are resampled by PipeWire, so they keep working.
+    extraConfig.pipewire."92-high-sample-rates" = {
+      "context.properties" = {
+        "default.clock.rate" = 384000;
+        "default.clock.allowed-rates" = [ 384000 ];
+      };
+    };
+
     # use the example session manager (no others are packaged yet so this is enabled by default,
     # no need to redefine it in your config for now)
     #media-session.enable = true;

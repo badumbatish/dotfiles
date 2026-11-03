@@ -33,6 +33,7 @@
 
     keybindings = {
       "cmd+m" = "combine : send_key ctrl+u : send_text all sesh\\r";
+      "cmd+l" = "combine : send_key ctrl+u : send_text all cdi\\r";
       "cmd+d" = "send_key ctrl+b send_key d";
       "cmd+n" = "send_key ctrl+b send_key n";
       "cmd+s" = "send_key ctrl+b send_key s";
