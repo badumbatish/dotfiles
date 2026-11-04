@@ -87,10 +87,6 @@
           Mod+Right { focus-column-right; }
           Mod+Up    { focus-window-up; }
           Mod+Down  { focus-window-down; }
-          Mod+H { focus-column-left; }
-          Mod+J { focus-column-right; }
-          Mod+K { focus-window-up; }
-          Mod+L { focus-window-down; }
 
           Mod+Shift+H { move-column-left; }
           Mod+Shift+J { move-window-down; }

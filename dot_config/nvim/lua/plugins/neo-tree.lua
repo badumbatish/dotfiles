@@ -19,6 +19,14 @@ local function try_arm_preview(retries)
       end
       return
     end
+    -- neo-tree previews into an existing non-tree window and warns when
+    -- there is none (tree alone in the tab after :q on the last file, or
+    -- every other window is a terminal/quickfix). Nothing to preview into,
+    -- so stay quiet and leave the preview off.
+    local _, only_tree = require("neo-tree.utils").get_appropriate_window(state)
+    if only_tree then
+      return
+    end
     state.config = { use_float = false }
     preview.toggle(state)
   end, 50)
@@ -26,6 +34,18 @@ end
 
 local function arm_preview()
   try_arm_preview(10)
+end
+
+-- Revert the preview the moment the tree loses focus. Neo-tree only disposes
+-- it on the next CursorMoved, which is too late when the tree window is
+-- closed: with the cursor on the root node the editor window holds a
+-- directory buffer, and entering that re-triggers the netrw hijack, which
+-- reopens the tree (so quitting took two presses).
+local function disarm_preview()
+  local preview = require("neo-tree.sources.common.preview")
+  if preview.is_active() then
+    preview.hide()
+  end
 end
 
 -- Window hop out of the tree. The preview is a temporary buffer swap that
@@ -42,8 +62,13 @@ local function hop(direction)
   if preview.is_active() and vim.w[target].neo_tree_preview == 1 then
     local bufnr = vim.api.nvim_win_get_buf(target)
     preview.hide()
-    vim.api.nvim_win_set_buf(target, bufnr)
-    vim.bo[bufnr].buflisted = true
+    -- only keep real files: a directory node previews as a directory buffer
+    -- (opening it would re-trigger the netrw hijack) and message rows like
+    -- "(n hidden items)" preview as a buffer for a path that does not exist
+    if vim.fn.filereadable(vim.api.nvim_buf_get_name(bufnr)) == 1 then
+      vim.api.nvim_win_set_buf(target, bufnr)
+      vim.bo[bufnr].buflisted = true
+    end
   end
   vim.api.nvim_set_current_win(target)
 end
@@ -67,6 +92,8 @@ return {
       { event = "neo_tree_buffer_enter", handler = arm_preview },
       -- first open (`nvim <dir>` hijack, <leader>w, -)
       { event = "neo_tree_window_after_open", handler = arm_preview },
+      -- leaving the tree (window hop, :q on the tree, picker taking focus)
+      { event = "neo_tree_buffer_leave", handler = disarm_preview },
     },
     filesystem = {
       follow_current_file = { enabled = true },

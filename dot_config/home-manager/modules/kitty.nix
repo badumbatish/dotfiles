@@ -40,6 +40,7 @@
       "cmd+p" = "send_key ctrl+b send_key p";
 
       "alt+m" = "combine : send_key ctrl+u : send_text all sesh\\r";
+      "alt+l" = "combine : send_key ctrl+u : send_text all cdi\\r";
       "alt+d" = "send_key ctrl+b send_key d";
       "alt+n" = "send_key ctrl+b send_key n";
       "alt+s" = "send_key ctrl+b send_key s";

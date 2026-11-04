@@ -2,9 +2,9 @@ return {
   {
     "badumbatish/brt.nvim",
     event = "VeryLazy",
-    -- -- Uncomment these two lines to contribute and develop
-    -- dir = "~/Developer/nvim_proj/brt.nvim",
-    -- dev = { true },
+    -- local checkout (lazy `dev.path`); comment these two out to use the GitHub release
+    dir = "~/Developer/nvim_proj/brt.nvim",
+    dev = true,
     dependencies = {
       "ibhagwan/fzf-lua", -- add fzf-lua as a dependency
       "kkharji/sqlite.lua"
