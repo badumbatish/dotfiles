@@ -1,11 +1,18 @@
 # JetBrains' official Kotlin language server (https://github.com/Kotlin/kotlin-lsp).
 #
 # Not in nixpkgs, so this repackages the standalone distribution from the
-# JetBrains CDN. Download links and checksums for each release are listed in
-# https://github.com/Kotlin/kotlin-lsp/blob/main/RELEASES.md; the GitHub
-# release page itself carries no assets. To bump: change `version`, then
-# refresh each hash from `<url>.sha256` (they are plain hex there —
-# `nix hash convert --hash-algo sha256 --to sri <hex>` gives the SRI form).
+# JetBrains CDN. The GitHub release page itself carries no assets.
+#
+# These are EAP builds and refuse to start 30 days after they were built
+# ("This build of kotlin-server has expired"), so this needs bumping about
+# monthly. RELEASES.md and the GitHub releases lag weeks behind the CDN; the
+# freshest build number is the one the VS Code extension downloads, visible
+# in its package.json / extension.js:
+#   https://open-vsx.org/api/JetBrains/kotlin-server/linux-x64/latest
+# (the "version" string of the form 271.2085.0 inside the .vsix).
+# To bump: change `version`, then refresh each hash from `<url>.sha256`
+# (plain hex there — `nix hash convert --hash-algo sha256 --to sri <hex>`
+# gives the SRI form).
 #
 # The archive bundles its own JetBrains Runtime plus a native launcher, both
 # linked against /lib64/ld-linux, so on Linux autoPatchelfHook rewrites them
@@ -29,25 +36,25 @@
   zlib,
 }:
 let
-  version = "263.4702.0";
+  version = "271.2085.0";
   base = "https://download.jetbrains.com/language-server/kotlin-server/${version}";
 
   sources = {
     x86_64-linux = {
       url = "${base}/kotlin-server-${version}.tar.gz";
-      hash = "sha256-HhHS5f77+eohWtjda+lfIiKJfNCG6Mt6ZhpSCEpZBAU=";
+      hash = "sha256-45jnmQJ/QXSeoz+qV0cDB9E9QPkQlhhYx+MK29d4rgg=";
     };
     aarch64-linux = {
       url = "${base}/kotlin-server-${version}-aarch64.tar.gz";
-      hash = "sha256-7HyyVKZmKgf/+fEOQ2Uiavq2xAAI+Kl0wQrF54XWUQ8=";
+      hash = "sha256-h3ruYSoX2rSBREZigqZBTsWKtCihC5fH4T7dm2s9yW4=";
     };
     x86_64-darwin = {
       url = "${base}/kotlin-server-${version}.sit";
-      hash = "sha256-YqtzWUexyFW1BfZPXbj71/8LUqNasYl5OMbb/HskyKM=";
+      hash = "sha256-aEV6sYJTMePqyFGRt8MnN8vYmThn9anFDf4BLFUJ6Pc=";
     };
     aarch64-darwin = {
       url = "${base}/kotlin-server-${version}-aarch64.sit";
-      hash = "sha256-ldo/xtO5CSx2FjRQRKBe24XlQI3GSNCB5OQzWVyJK+w=";
+      hash = "sha256-LSI4j1i+b036eo8YweIxhxFk3KzBbkB1WQKdcjKBa0o=";
     };
   };
 

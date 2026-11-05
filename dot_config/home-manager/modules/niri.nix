@@ -47,6 +47,18 @@
           }
       }
 
+      // Moving focus between columns/windows and switching workspaces is
+      // animated with critically damped springs (damping-ratio 1.0, so no
+      // overshoot). niri's defaults are stiffness 800 (view/window movement)
+      // and 1000 (workspace switch); a spring's settle time scales with
+      // 1/sqrt(stiffness), so 4x the stiffness is about twice as fast.
+      // `slowdown 0.5` inside this block would halve every animation instead.
+      animations {
+          horizontal-view-movement { spring damping-ratio=1.0 stiffness=3200 epsilon=0.0001; }
+          window-movement          { spring damping-ratio=1.0 stiffness=3200 epsilon=0.0001; }
+          workspace-switch         { spring damping-ratio=1.0 stiffness=4000 epsilon=0.0001; }
+      }
+
       window-rule {
           geometry-corner-radius 10
           clip-to-geometry true
