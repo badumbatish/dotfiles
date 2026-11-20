@@ -47,7 +47,24 @@ if test -z "$tmux_running"; then
 fi
 
 if ! tmux has-session -t="$selected_name" 2>/dev/null; then
-    tmux new-session -d -s "$selected_name" -c "$selected"
+    # Create the session at the size it will be shown at. A detached
+    # new-session otherwise gets default-size (80x24), so the panes split
+    # below start narrow and are widened on attach; zsh then redraws the
+    # (wrapped, now reflowed) two-line starship prompt too high and
+    # overwrites the last line of output, e.g. a devshell's banner.
+    if test -n "$TMUX"; then
+        # Current window's size: status line already excluded
+        size=$(tmux display -p '#{window_width} #{window_height}')
+    else
+        # Terminal size (rows cols); leave a row for the status line
+        size=$(stty size </dev/tty 2>/dev/null | awk '{ print $2, $1 - 1 }')
+    fi
+    set -- $size
+    if test -n "$1" && test -n "$2"; then
+        tmux new-session -d -s "$selected_name" -c "$selected" -x "$1" -y "$2"
+    else
+        tmux new-session -d -s "$selected_name" -c "$selected"
+    fi
 
     tmux rename-window "dev"
     ###############################################
@@ -93,7 +110,7 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
         # Create window with panes
         tmux new-window -t "$selected_name" -n "shell"
         tmux send-keys -t "$selected_name:shell" "$connect_cmd" C-j
-        tmux split-window -h -t "$selected_name:shell" -l 33%
+        tmux split-window -h -t "$selected_name:shell" -l 46%
         tmux send-keys -t "$selected_name:shell.1" "$connect_cmd" C-j
         tmux split-window -v -t "$selected_name:shell.1"
         tmux send-keys -t "$selected_name:shell.2" "$connect_cmd" C-j
@@ -118,7 +135,7 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
         tmux send-keys -t "$selected_name" "cd \"$selected\"" C-j
 
         tmux new-window -t "$selected_name" -c "$selected" -n "shell"
-        tmux split-window -h -c "$selected" -t "$selected_name:shell" -l 33%
+        tmux split-window -h -c "$selected" -t "$selected_name:shell" -l 46%
         tmux split-window -v -c "$selected" -t "$selected_name:shell.1"
 
         tmux send-keys -t "$selected_name:shell.1" "claude --dangerously-skip-permissions" C-j

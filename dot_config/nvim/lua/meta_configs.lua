@@ -32,6 +32,12 @@ elseif sys == "Linux" then
     M.clangir_repo = "/home/jjasmine/Developer/igalia/clangir/"
     M.prebuilt_llvm_bin = "/usr/bin"
 
+  elseif distro == "nixos" then
+    M.llvm_bin = "/home/jjasmine/Developer/igalia/llvm-project/build/bin/"
+    M.clangir_repo = "/home/jjasmine/Developer/igalia/clangir/"
+    -- No fixed prebuilt path on NixOS: clangd comes from PATH (devshell or profile).
+    M.prebuilt_llvm_bin = nil
+
   else
     error("Linux distro not recognized: " .. tostring(distro))
   end

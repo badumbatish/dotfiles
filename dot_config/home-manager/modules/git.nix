@@ -8,7 +8,6 @@
       side-by-side = true;
       line-numbers = true;
       hyperlinks = true;
-      colorMoved = "default";
       light = true;
     };
   };
@@ -81,6 +80,10 @@
       core = {
         hooksPath = "${config.home.homeDirectory}/.git-hooks";
         editor = "nvim";
+      };
+      diff = {
+        colorMoved = "default";
+        algorithm = "histogram";
       };
       merge.conflictstyle = "diff3";
       feature.manyFiles = true;

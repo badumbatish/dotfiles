@@ -7,12 +7,11 @@ local meta_configs = require 'meta_configs'
 ---
 --- `tblgen-lsp-server` can be installed at the llvm-project repository (https://github.com/llvm/llvm-project)
 
-local function get_command()
+local function get_command(root_dir)
   local cmd = { meta_configs.llvm_bin .. '/tblgen-lsp-server' }
-  local files = vim.fs.find('tablegen_compile_commands.yml', { path = vim.fn.expand('%:p:h') .. '/build/', upward = true })
-  if #files > 0 then
-    local file = files[1]
-    table.insert(cmd, '--tablegen-compilation-database=' .. vim.fs.dirname(file) .. '/tablegen_compile_commands.yml')
+  local db = root_dir and (root_dir .. '/build/tablegen_compile_commands.yml')
+  if db and vim.uv.fs_stat(db) then
+    table.insert(cmd, '--tablegen-compilation-database=' .. db)
   end
 
   return cmd
@@ -20,7 +19,10 @@ end
 
 ---@type vim.lsp.Config
 return {
-  cmd = get_command(),
+  -- A function so the database is looked up per project at server start, not once at nvim startup.
+  cmd = function(dispatchers, config)
+    return vim.lsp.rpc.start(get_command(config.root_dir), dispatchers, { cwd = config.cmd_cwd, env = config.cmd_env })
+  end,
   filetypes = { 'tablegen'},
   root_markers = { 'tablegen_compile_commands.yml', '.git' },
 }

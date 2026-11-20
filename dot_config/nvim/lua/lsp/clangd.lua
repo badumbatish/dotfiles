@@ -1,4 +1,6 @@
 local configs = require("meta_configs")
+-- Platforms without a prebuilt LLVM (e.g. NixOS) use clangd from PATH.
+local clangd_bin = configs.prebuilt_llvm_bin and (configs.prebuilt_llvm_bin .. "/clangd") or "clangd"
 ---@brief
 ---
 --- https://clangd.llvm.org/installation.html
@@ -93,7 +95,8 @@ local cuda_root = detect_cuda_paths()
 ---@type vim.lsp.Config
 return {
   cmd = (function()
-      local c = { configs.prebuilt_llvm_bin .. "/clangd", "-j=3" }
+      -- Nix's clang wrapper injects the stdlib include paths, so clangd has to ask it for them.
+      local c = { clangd_bin, "-j=3", "--query-driver=/nix/store/*/bin/clang*" }
       if cuda_root then
         table.insert(c, "--query-driver=" .. cuda_root .. "/bin/nvcc")
       end

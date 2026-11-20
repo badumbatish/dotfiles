@@ -31,6 +31,7 @@
     hyfetch
     macchina
     ncdu
+    tree
     pdftk
     unixtools.xxd
     ffmpeg
