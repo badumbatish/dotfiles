@@ -35,8 +35,10 @@ elseif sys == "Linux" then
   elseif distro == "nixos" then
     M.llvm_bin = "/home/jjasmine/Developer/igalia/llvm-project/build/bin/"
     M.clangir_repo = "/home/jjasmine/Developer/igalia/clangir/"
-    -- No fixed prebuilt path on NixOS: clangd comes from PATH (devshell or profile).
     M.prebuilt_llvm_bin = nil
+    -- Pinned by home-manager (modules/clangd.nix), which also bakes in the
+    -- --query-driver globs. Absolute so dev shells on PATH can't swap it out.
+    M.clangd_bin = vim.fn.expand("~/.local/bin/clangd")
 
   else
     error("Linux distro not recognized: " .. tostring(distro))
