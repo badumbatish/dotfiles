@@ -161,6 +161,13 @@
         }
         _flake_autoload
 
+        # direnv's hook goes AFTER _flake_autoload on purpose (its own
+        # enableZshIntegration is off in modules/direnv.nix). _flake_autoload
+        # blocks in `nix develop -c zsh`, so the inner devshell zsh is the
+        # first shell to install the hook, and its first precmd loads the
+        # .envrc on top of the devshell env. Flake first, then .envrc.
+        eval "$(${lib.getExe config.programs.direnv.package} hook zsh)"
+
         # Atuin's init exports ATUIN_TMUX_POPUP=false; flip it after init via one-shot precmd.
         if [[ -n $TMUX ]]; then
           _atuin_popup_enable() {
