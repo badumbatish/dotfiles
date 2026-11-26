@@ -42,14 +42,10 @@ fi
 # in names, and spaces are awkward to type in -t targets). Keep in sync with
 # the active-session check above.
 selected_name=$(basename "$selected" | tr '. ' __)
-tmux_running=$(pgrep tmux)
 
-
-# Start tmux if it is not running
-if test -z "$tmux_running"; then
-    tmux new-session -d
-fi
-
+# No separate "start tmux" step: has-session simply fails when no server is
+# running, and the new-session below starts the server itself (an unnamed
+# `tmux new-session -d` here used to leave a stray session "0" behind).
 if ! tmux has-session -t="$selected_name" 2>/dev/null; then
     # Create the session at the size it will be shown at. A detached
     # new-session otherwise gets default-size (80x24), so the panes split
