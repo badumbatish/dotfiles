@@ -21,7 +21,8 @@ else
         ) | {
             active=() inactive=()
             while IFS= read -r path; do
-                name=$(basename "$path" | tr . _)
+                # Same rule as selected_name below: "." and " " -> "_"
+                name=$(basename "$path" | tr '. ' __)
                 if tmux has-session -t="$name" 2>/dev/null; then
                     active+=($'\033[32m●\033[0m'" $path")
                 else
@@ -37,7 +38,10 @@ if test -z "$selected"; then
     exit 0
 fi
 
-selected_name=$(basename "$selected" | tr . _)
+# Session name: the folder name with "." and " " -> "_" (tmux refuses "."
+# in names, and spaces are awkward to type in -t targets). Keep in sync with
+# the active-session check above.
+selected_name=$(basename "$selected" | tr '. ' __)
 tmux_running=$(pgrep tmux)
 
 

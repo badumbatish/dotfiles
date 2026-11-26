@@ -72,7 +72,7 @@ return {
   },
   keys = {
     { "<leader>w", "<cmd>Neotree toggle reveal<cr>", desc = "File tree (toggle)" },
-    { "-", "<cmd>Neotree reveal<cr>", desc = "File tree (reveal current file)" },
+    { "-", "<cmd>Neotree toggle reveal<cr>", desc = "File tree (toggle, reveal current file)" },
   },
   opts = {
     event_handlers = {

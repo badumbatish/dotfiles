@@ -8,6 +8,7 @@
     mouse = true;
     escapeTime = 10;
     keyMode = "vi";
+    focusEvents = true;
 
     plugins = with pkgs.tmuxPlugins; [
       vim-tmux-navigator

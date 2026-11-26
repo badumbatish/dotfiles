@@ -12,6 +12,18 @@
     };
   };
 
+  programs.lazygit = {
+    enable = true;
+    settings = {
+      # When launched from nvim (lazygit.nvim), `e` closes the lazygit float
+      # and opens the file in the parent nvim at the selected line, so LSP
+      # (gd, K, ...) works on it. Outside nvim it falls back to plain nvim.
+      os.editPreset = "nvim-remote";
+      git.diffRenderers = [ { command = "delta --paging=never"; } ];
+      # Ctrl-hjkl panel navigation lives in ./lazygit-nav.nix
+    };
+  };
+
   programs.jujutsu = {
     enable = true;
     settings = {

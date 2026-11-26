@@ -9,5 +9,10 @@
     # entered before its .envrc is loaded (the .envrc can then rely on the
     # devshell's tools/env, e.g. iree's .envrc + ~/.config/nix/iree).
     enableZshIntegration = false;
+    # orca's agent worktrees: their .envrc is a symlink to the main checkout's
+    # (which is reviewed and allowed there), so load it without `direnv allow`.
+    # The whitelist matches the symlink's own path, and edits to the main
+    # .envrc are picked up without re-allowing.
+    config.whitelist.prefix = [ "~/.local/share/orca/wt" ];
   };
 }
