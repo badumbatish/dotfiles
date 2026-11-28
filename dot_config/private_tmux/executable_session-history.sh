@@ -15,8 +15,9 @@
 max=50
 
 id_of() {
+    # ENVIRON, not awk -v: -v would turn "\" sequences in names into escapes
     tmux list-sessions -F '#{session_id}|#{session_name}' |
-        awk -F'|' -v n="$1" '{ id = $1; sub(/^[^|]*\|/, ""); if ($0 == n) { print id; exit } }'
+        n="$1" awk -F'|' '{ id = $1; sub(/^[^|]*\|/, ""); if ($0 == ENVIRON["n"]) { print id; exit } }'
 }
 
 record_id() {
@@ -36,7 +37,7 @@ back() {
     client=$1
     [ -n "$client" ] || client=$(tmux display-message -p '#{client_name}')
     current=$(tmux list-clients -F '#{client_name}|#{session_id}' |
-        awk -F'|' -v c="$client" '$1 == c { print $2; exit }')
+        c="$client" awk -F'|' '$1 == ENVIRON["c"] { print $2; exit }')
     live=" $(tmux list-sessions -F '#{session_id}' | tr '\n' ' ')"
 
     target=

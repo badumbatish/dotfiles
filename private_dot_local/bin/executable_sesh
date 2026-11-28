@@ -8,6 +8,18 @@
 # another session left one behind), and the autocmd writes on every change
 pad_cmd="nvim -n '+set autowriteall' '+autocmd TextChanged,TextChangedI,FocusLost <buffer> silent! update' pad.txt"
 
+# Inside tmux: capture which client ran sesh and the session it's on *now*.
+# Asked later (after fzf, after new-session), tmux answers with whatever
+# client/session was most recently active, which can be the session just
+# created or an orca daemon client. The prefix-m popup passes the client
+# explicitly in SESH_CLIENT (a popup has no TMUX_PANE to resolve it from).
+client= from=
+if test -n "$TMUX"; then
+    client=${SESH_CLIENT:-$(tmux display-message -p '#{client_name}')}
+    from=$(tmux list-clients -F '#{client_name}|#{session_name}' |
+        c="$client" awk -F'|' '$1 == ENVIRON["c"] { sub(/^[^|]*\|/, ""); print; exit }')
+fi
+
 if [[ $# -eq 1 ]]; then
     selected=$1
 else
@@ -60,13 +72,13 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
         size=$(stty size </dev/tty 2>/dev/null | awk '{ print $2, $1 - 1 }')
     fi
     set -- $size
+    # -n dev names the first window here; a separate untargeted
+    # `rename-window dev` renamed the window you ran sesh from instead
     if test -n "$1" && test -n "$2"; then
-        tmux new-session -d -s "$selected_name" -c "$selected" -x "$1" -y "$2"
+        tmux new-session -d -s "$selected_name" -n dev -c "$selected" -x "$1" -y "$2"
     else
-        tmux new-session -d -s "$selected_name" -c "$selected"
+        tmux new-session -d -s "$selected_name" -n dev -c "$selected"
     fi
-
-    tmux rename-window "dev"
     ###############################################
     # SSH "DIRECTORY" MODE (3 pane remote layout)
     ###############################################
@@ -155,8 +167,8 @@ fi
 # which blocks until you detach.
 history="$HOME/.config/tmux/session-history.sh"
 if test -x "$history"; then
-    if test -n "$TMUX"; then
-        "$history" record "$(tmux display-message -p '#S')" "$selected_name"
+    if test -n "$from"; then
+        "$history" record "$from" "$selected_name"
     else
         "$history" record "$selected_name"
     fi
@@ -166,5 +178,5 @@ fi
 if test -z "$TMUX" || test -z "$(tmux list-clients)"; then
     tmux attach-session -t "$selected_name"
 else
-    tmux switch-client -t "$selected_name"
+    tmux switch-client ${client:+-c "$client"} -t "$selected_name"
 fi
