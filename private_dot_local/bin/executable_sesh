@@ -150,6 +150,18 @@ fi
 ### -------------------------------------
 ###  ATTACH / SWITCH
 ### -------------------------------------
+# Remember where you go, for alt+s (tmux prefix s). When run inside tmux,
+# record the session you're leaving first. Must happen before attach-session,
+# which blocks until you detach.
+history="$HOME/.config/tmux/session-history.sh"
+if test -x "$history"; then
+    if test -n "$TMUX"; then
+        "$history" record "$(tmux display-message -p '#S')" "$selected_name"
+    else
+        "$history" record "$selected_name"
+    fi
+fi
+
 # Check if we have active clients when inside tmux
 if test -z "$TMUX" || test -z "$(tmux list-clients)"; then
     tmux attach-session -t "$selected_name"

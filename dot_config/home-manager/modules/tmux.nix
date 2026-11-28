@@ -32,7 +32,9 @@
       bind-key k kill-session
       unbind m
       bind-key 'm' display-popup -E "sesh"
-      bind-key 's' run-shell "~/.config/tmux/switch-recent-session.sh"
+      # prefix s / kitty alt+s: back to the previous session. History is
+      # written by sesh and by this script only (see session-history.sh).
+      bind-key 's' run-shell "~/.config/tmux/session-history.sh back '#{client_name}'"
 
       # Status bar
       set -g status-left-length 40

@@ -24,7 +24,7 @@ list_files() {
     for path in ~/.local/bin/{cadd,cap,cpush,sesh,sesh_dirs,git_investigate,yabai_reload,run_wasm_test_suite.py,hms} \
                 ~/.local/share/chezmoi \
                 ~/.{zshrc,ccache/ccache.conf,tmux.conf,ssh/config,lldbinit,gitconfig,gitconfig-work} \
-                ~/.config/{tmux/switch-recent-session.sh,nvim,kitty/kitty.conf,hypr/hyprland.conf,skhd/skhdrc,yabai/yabairc,nix,home-manager}; do
+                ~/.config/{tmux/session-history.sh,nvim,kitty/kitty.conf,hypr/hyprland.conf,skhd/skhdrc,yabai/yabairc,nix,home-manager}; do
         if test -e "$path"; then
             echo "$path"
         fi

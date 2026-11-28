@@ -11,7 +11,7 @@ chezmoi add ~/.config/git/ignore
 chezmoi add ~/.claude/CLAUDE.md ~/.claude/statusline-command.sh ~/.claude/settings.json 
 
 # INFO: Tmux
-chezmoi add ~/.tmux.conf ~/.config/tmux/switch-recent-session.sh
+chezmoi add ~/.tmux.conf ~/.config/tmux/session-history.sh
 
 # INFO: Neovim config
 chezmoi add ~/.config/nvim
