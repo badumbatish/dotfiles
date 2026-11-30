@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # Shared dir/file candidate lists (also used by nvim's <leader>ph):
-# defines dev_dirs, list_dirs, list_files and list_cd_dirs
+# defines parent_dirs, list_parent_dirs, list_dirs, list_files and list_cd_dirs
 . "$HOME/.local/bin/sesh_dirs"
 
 # Scratch pad: -n disables the swapfile (no recover/delete/edit prompt when
@@ -85,12 +85,9 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
     if [[ $selected == ssh://* ]]; then
         host="${selected#ssh://}"
 
-        # Fallback find for machines without this script: no {a,b} braces,
-        # since the remote login shell may not expand them
-        find_paths="~/projects"
-        for d in $(echo "$dev_dirs,nvim_proj,tangled" | tr ',' ' '); do
-            find_paths="$find_paths ~/Developer/$d"
-        done
+        # Fallback find for machines without this script: the parent dirs
+        # with their spaces escaped, "~" left for the remote shell to expand
+        find_paths=$(printf '%s\n' "$parent_dirs" | sed 's/ /\\ /g' | tr '\n' ' ')
 
         # Same dotfiles on the remote -> ask its sesh_dirs for the identical
         # dir list (test guards against a remote without the script)

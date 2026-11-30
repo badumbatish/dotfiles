@@ -1,21 +1,42 @@
 #!/bin/sh
 
 # Directory/file candidates shared between sesh and nvim's <leader>ph.
-# Sourceable (defines dev_dirs/list_dirs/list_files/list_cd_dirs) and
-# executable:
-#   sesh_dirs               cd-able dirs (what a remote pane can cd into)
-#   sesh_dirs --list-files  frequently edited files and config dirs
+# Sourceable (defines parent_dirs/list_parent_dirs/list_dirs/list_files/
+# list_cd_dirs) and executable:
+#   sesh_dirs                 cd-able dirs (what a remote pane can cd into)
+#   sesh_dirs --list-files    frequently edited files and config dirs
+#   sesh_dirs --list-parents  the parent dirs that exist here (where orca's
+#                             New panel makes a new project dir)
 
-dev_dirs="igalia,github,codeberg,savannah"
+# Parent dirs: every dir directly inside one is a project/session dir.
+# One per line, home as a literal "~", so sesh can hand the same list to
+# a remote machine's shell.
+parent_dirs='~/Developer/igalia
+~/Developer/github
+~/Developer/codeberg
+~/Developer/savannah
+~/Developer/nvim_proj
+~/Developer/tangled
+~/projects
+~/Documents/Compiler and tech/Georgia Tech'
+
+# The parent dirs that exist on this machine, "~" expanded
+list_parent_dirs() {
+    printf '%s\n' "$parent_dirs" | while IFS= read -r dir; do
+        dir="$HOME${dir#\~}"
+        # if, not &&: a missing last dir must not fail the whole list
+        if test -d "$dir"; then
+            echo "$dir"
+        fi
+    done
+}
 
 # Project/session directories offered by this machine
 list_dirs() {
 
-    for dir in $(eval echo "~/Developer/{$dev_dirs,nvim_proj,tangled}") ~/projects ~/Documents/"Compiler and tech"/"Georgia Tech"/""; do
-        if test -d "$dir"; then
-            # Only find directories, no recursion into subdirectories
-            find "$dir" -maxdepth 1 -mindepth 1 -type d
-        fi
+    list_parent_dirs | while IFS= read -r dir; do
+        # Only find directories, no recursion into subdirectories
+        find "$dir" -maxdepth 1 -mindepth 1 -type d
     done
 }
 
@@ -35,7 +56,10 @@ list_files() {
 list_cd_dirs() {
     list_dirs
     list_files | while IFS= read -r path; do
-        test -d "$path" && echo "$path"
+        # if, not &&: a last entry that's a file must not fail the list
+        if test -d "$path"; then
+            echo "$path"
+        fi
     done
 }
 
@@ -45,6 +69,7 @@ case "$0" in
     *sesh_dirs)
         case "$1" in
             --list-files) list_files ;;
+            --list-parents) list_parent_dirs ;;
             *) list_cd_dirs ;;
         esac
         ;;
