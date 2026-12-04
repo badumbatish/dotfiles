@@ -186,6 +186,7 @@
       cat = "bat --style=plain";
       j = "just";
       nv = "nvim";
+      clauded = "claude --dangerously-skip-permissions";
     };
 
     sessionVariables = {

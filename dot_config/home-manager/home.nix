@@ -42,4 +42,12 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  # Zotero 10 bundles its own Firefox ESR 140 runtime, which went EOL on
+  # 2026-10-13 and is marked insecure in nixpkgs. Pinned to the exact version
+  # so this stops applying (and the build fails loudly) once Zotero moves to a
+  # newer ESR -- remove it then.
+  nixpkgs.config.permittedInsecurePackages = [
+    "firefox-esr-140-bin-unwrapped-140.17.0esr"
+  ];
+
 }

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# clangd for projects compiled with a prebuilt LLVM release toolchain
+# (~/Developer/LLVM-*-Linux-X64). Those toolchains expect an FHS gcc install
+# for libstdc++ headers, which on NixOS only exists inside the llvm-dev FHS env
+# (~/.config/nix/llvm-project). So run that toolchain's own clangd in there.
+#
+# CLANGD_TOOLCHAIN: toolchain root (default: LLVM_TOOLCHAIN, else 22.1.8).
+# The FHS profile prints a banner on stdout, which would corrupt LSP traffic,
+# so stdout is parked on fd 3 and handed back to clangd only.
+tc="${CLANGD_TOOLCHAIN:-${LLVM_TOOLCHAIN:-$HOME/Developer/LLVM-22.1.8-Linux-X64}}"
+export CLANGD_TOOLCHAIN="$tc"
+exec 3>&1
+exec nix run "path:$HOME/.config/nix/llvm-project" -- -c \
+  'exec "$CLANGD_TOOLCHAIN/bin/clangd" "$@" 1>&3 3>&-' clangd "$@" >/dev/null

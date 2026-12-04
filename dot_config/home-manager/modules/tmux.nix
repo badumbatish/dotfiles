@@ -2,6 +2,9 @@
 {
   programs.tmux = {
     enable = true;
+    # Absolute path: $SHELL is expanded from whatever env started the
+    # tmux server (e.g. a nix-shell, where it is bash).
+    shell = "${pkgs.zsh}/bin/zsh";
 
     terminal = "tmux-256color";
     historyLimit = 50000;
@@ -19,7 +22,6 @@
       set -g allow-passthrough on
       set -g renumber-windows on
       set -g pane-border-lines "double"
-      set-option -g default-shell $SHELL
       # True-color passthrough (kitty reports TERM=xterm-kitty)
       set -ag terminal-overrides ",xterm-kitty:RGB"
       set -ag terminal-overrides ",xterm-256color:RGB"

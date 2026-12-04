@@ -1,7 +1,5 @@
 {
   "blink.cmp": { "branch": "main", "commit": "78336bc89ee5365633bcf754d93df01678b5c08f" },
-  "brt.nvim": { "branch": "main", "commit": "f63f24a77dbcc1726083c581f99123da2ee42281" },
-  "cord.nvim": { "branch": "master", "commit": "85f295e43550bc968b66d95d8bfd6e12bb17df08" },
   "dropbar.nvim": { "branch": "master", "commit": "808ba31cde89aec8833e9789f5e04557cd31c9e1" },
   "easyedit.nvim": { "branch": "main", "commit": "6491487fb6ca8921ac695d4815bcbc084e9fea11" },
   "friendly-snippets": { "branch": "main", "commit": "6cd7280adead7f586db6fccbd15d2cac7e2188b9" },

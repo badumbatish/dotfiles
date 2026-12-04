@@ -79,6 +79,8 @@
       spawn-at-startup "google-chrome-stable"
       spawn-at-startup "kitty"
       spawn-at-startup "mako"
+      // Starts in the waybar tray; click the tray icon to open the window.
+      spawn-at-startup "discord" "--start-minimized"
 
       prefer-no-csd
 

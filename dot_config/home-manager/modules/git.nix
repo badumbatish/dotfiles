@@ -72,7 +72,8 @@
         co = "checkout";
         cb = "checkout -b";
         cm = "commit -m";
-        p = ''!f() { if [ $# -gt 0 ]; then git checkout "$@"; else b=$(git branch | fzf | sed 's/^..//') && [ -n "$b" ] && git checkout "$b"; fi; }; f'';
+        # Worktree-aware checkout: see modules/scripts/git-p.sh
+        p = "!git-p";
         ds = "diff --staged";
         dh = "diff HEAD~1 HEAD";
         rc = "rebase --continue";

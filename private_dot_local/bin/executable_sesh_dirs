@@ -1,8 +1,8 @@
 #!/bin/sh
 
 # Directory/file candidates shared between sesh and nvim's <leader>ph.
-# Sourceable (defines parent_dirs/list_parent_dirs/list_dirs/list_files/
-# list_cd_dirs) and executable:
+# Sourceable (defines parent_dirs/list_parent_dirs/list_dirs/
+# list_orca_worktrees/list_files/list_cd_dirs) and executable:
 #   sesh_dirs                 cd-able dirs (what a remote pane can cd into)
 #   sesh_dirs --list-files    frequently edited files and config dirs
 #   sesh_dirs --list-parents  the parent dirs that exist here (where orca's
@@ -38,6 +38,16 @@ list_dirs() {
         # Only find directories, no recursion into subdirectories
         find "$dir" -maxdepth 1 -mindepth 1 -type d
     done
+}
+
+# Orca's worktrees, ~/Developer/orca/<repo>/<name>: for sesh only, so not in
+# list_dirs, which orca's own spawn dialog lists (a worktree isn't a folder
+# to spawn a new panel from) and remote pickers ask for
+orca_worktrees_dir="$HOME/Developer/orca"
+list_orca_worktrees() {
+    if test -d "$orca_worktrees_dir"; then
+        find "$orca_worktrees_dir" -mindepth 2 -maxdepth 2 -type d
+    fi
 }
 
 # Frequently edited files and config dirs

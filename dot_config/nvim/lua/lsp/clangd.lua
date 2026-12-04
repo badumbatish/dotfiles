@@ -100,20 +100,63 @@ local cuda_root = detect_cuda_paths()
 ---@class ClangdInitializeResult: lsp.InitializeResult
 ---@field offsetEncoding? string
 
+local default_cmd = (function()
+  local c = { clangd_bin, "-j=3" }
+  if clangd_bin ~= configs.clangd_bin then
+    -- The pinned clangd already carries the query-driver globs; others need
+    -- this so nix's clang wrapper can report its stdlib include paths.
+    table.insert(c, "--query-driver=/nix/store/*/bin/clang*")
+  end
+  if cuda_root then
+    table.insert(c, "--query-driver=" .. cuda_root .. "/bin/nvcc")
+  end
+  return c
+end)()
+
+-- Projects compiled with a prebuilt LLVM release toolchain
+-- (~/Developer/LLVM-*-Linux-X64) only find libstdc++ inside the llvm-dev FHS
+-- env; clangd-fhs runs that toolchain's clangd in there. Decided per project
+-- from the compiler in its compile_commands.json, so any repo (llvm-project,
+-- iree, triton, ...) gets whichever clangd matches how it is actually built.
+local fhs_clangd = vim.fn.expand("~/.local/bin/clangd-fhs")
+
+---@return string? toolchain root if root's compile DB uses a prebuilt toolchain
+local function prebuilt_toolchain(root)
+  if not root then return nil end
+  -- Same lookup as clangd: nearest ancestor holding compile_commands.json,
+  -- directly or in build/. root_dir is often a subdir (e.g. llvm/ has its own
+  -- .clang-format), so walking up matters.
+  local dirs = { root }
+  for p in vim.fs.parents(root) do table.insert(dirs, p) end
+  for _, dir in ipairs(dirs) do
+    for _, rel in ipairs({ "/compile_commands.json", "/build/compile_commands.json" }) do
+      local f = io.open(dir .. rel, "r")
+      if f then
+        -- First entry is enough: one project, one compiler. Don't slurp 20MB.
+        local head = f:read(16384) or ""
+        f:close()
+        local tc = head:match('"(/[^"%s]-/LLVM%-[^/"%s]+%-Linux%-X64)/bin/clang')
+        if tc and vim.fn.executable(tc .. "/bin/clangd") == 1 then
+          return tc
+        end
+        return nil
+      end
+    end
+  end
+  return nil
+end
+
 ---@type vim.lsp.Config
 return {
-  cmd = (function()
-      local c = { clangd_bin, "-j=3" }
-      if clangd_bin ~= configs.clangd_bin then
-        -- The pinned clangd already carries the query-driver globs; others need
-        -- this so nix's clang wrapper can report its stdlib include paths.
-        table.insert(c, "--query-driver=/nix/store/*/bin/clang*")
-      end
-      if cuda_root then
-        table.insert(c, "--query-driver=" .. cuda_root .. "/bin/nvcc")
-      end
-      return c
-    end)(),
+  cmd = function(dispatchers, config)
+    local c, env = default_cmd, config.cmd_env
+    local tc = prebuilt_toolchain(config.root_dir)
+    if tc and vim.fn.executable(fhs_clangd) == 1 then
+      c = { fhs_clangd, "-j=3" }
+      env = vim.tbl_extend("force", env or {}, { CLANGD_TOOLCHAIN = tc })
+    end
+    return vim.lsp.rpc.start(c, dispatchers, { cwd = config.cmd_cwd, env = env })
+  end,
   filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
   root_markers = {
     '.clangd',

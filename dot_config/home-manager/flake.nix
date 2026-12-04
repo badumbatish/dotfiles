@@ -13,7 +13,9 @@
     # Separate, newer nixpkgs pin used only for fast-moving packages (currently
     # just claude-code), so they can be bumped with
     # `nix flake update nixpkgs-claude` without rebuilding the whole profile.
-    nixpkgs-claude.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Tracks nixpkgs master (not nixos-unstable) since claude-code is unfree, so
+    # Hydra never caches it anyway, and master gets version bumps days earlier.
+    nixpkgs-claude.url = "github:NixOS/nixpkgs/master";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";

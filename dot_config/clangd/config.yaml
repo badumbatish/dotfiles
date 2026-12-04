@@ -1,0 +1,6 @@
+# User-level clangd config (applies to every project; project .clangd wins).
+CompileFlags:
+  # CMake precompiled headers (-Xclang -include-pch <file>.pch) break clangd's
+  # preamble ("reference to 'llvm' is ambiguous" everywhere) and are useless to
+  # it anyway. The paired -include cmake_pch.hxx is a plain header and is kept.
+  Remove: [-include-pch]

@@ -22,7 +22,7 @@ chezmoi add ~/.config/skhd/skhdrc
 
 # INFO: Executable
 chezmoi add ~/.local/bin/cadd ~/.local/bin/sesh ~/.local/bin/cpush ~/.local/bin/gitspeedup ~/.local/bin/cap ~/.local/bin/chup ~/.local/bin/yabai_reload
-chezmoi add ~/.local/bin/run_wasm_test_suite.py
+chezmoi add ~/.local/bin/run_wasm_test_suite.py ~/.local/bin/clangd-fhs
 chezmoi add ~/.local/bin/gh_report
 
 
@@ -32,7 +32,10 @@ chezmoi add ~/.config/hyfetch.json
 chezmoi add ~/.ssh/sockets
 
 # INFO: ccache
-chezmoi add ~/.ccache/ccache.conf 
+chezmoi add ~/.ccache/ccache.conf
+
+# INFO: clangd user config
+chezmoi add ~/.config/clangd/config.yaml
 
 # INFO: nix
 chezmoi add ~/.config/home-manager/

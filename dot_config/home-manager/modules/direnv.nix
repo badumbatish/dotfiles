@@ -13,6 +13,11 @@
     # (which is reviewed and allowed there), so load it without `direnv allow`.
     # The whitelist matches the symlink's own path, and edits to the main
     # .envrc are picked up without re-allowing.
-    config.whitelist.prefix = [ "~/.local/share/orca/wt" ];
+    # ~/.local/share/orca/wt is where they were before, now a link to
+    # ~/Developer/orca, for shells that still stand in it.
+    config.whitelist.prefix = [
+      "~/Developer/orca"
+      "~/.local/share/orca/wt"
+    ];
   };
 }

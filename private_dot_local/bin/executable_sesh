@@ -1,8 +1,33 @@
 #!/bin/sh
 
 # Shared dir/file candidate lists (also used by nvim's <leader>ph):
-# defines parent_dirs, list_parent_dirs, list_dirs, list_files and list_cd_dirs
+# defines parent_dirs, list_parent_dirs, list_dirs, list_orca_worktrees,
+# list_files and list_cd_dirs
 . "$HOME/.local/bin/sesh_dirs"
+
+# Session name for a path: the folder name with "." and " " -> "_" (tmux
+# refuses "." in names, and spaces are awkward to type in -t targets). An
+# orca worktree is <name>@<repo>: worktree names repeat across repos
+# (~/Developer/orca/llvm-project/pr-1 and ~/Developer/orca/iree/pr-1), and
+# the "@" keeps it apart from orca's own sessions: orca-<repo>-<name> runs
+# the panel's agent, and orca reaps orca_sh-* (the orca repo's worktree
+# "sh-x" as orca_sh-x would be killed).
+session_name() {
+    case "$1" in
+        "$orca_worktrees_dir"/*/*)
+            rest=${1#"$orca_worktrees_dir"/}
+            printf '%s@%s\n' "$(basename "$1")" "${rest%%/*}" | tr '. ' __ ;;
+        *) basename "$1" | tr '. ' __ ;;
+    esac
+}
+
+# An orca worktree: its agent already runs in orca's panel
+is_orca_worktree() {
+    case "$1" in
+        "$orca_worktrees_dir"/*/*) return 0 ;;
+        *) return 1 ;;
+    esac
+}
 
 # Scratch pad: -n disables the swapfile (no recover/delete/edit prompt when
 # another session left one behind), and the autocmd writes on every change
@@ -29,12 +54,12 @@ else
             [[ -f ~/.ssh/config ]] && awk '$1 == "Host" { for (i=2; i<=NF; i++) print "ssh://" $i }' ~/.ssh/config
 
             list_dirs
+            list_orca_worktrees
             list_files
         ) | {
             active=() inactive=()
             while IFS= read -r path; do
-                # Same rule as selected_name below: "." and " " -> "_"
-                name=$(basename "$path" | tr '. ' __)
+                name=$(session_name "$path")
                 if tmux has-session -t="$name" 2>/dev/null; then
                     active+=($'\033[32m●\033[0m'" $path")
                 else
@@ -50,10 +75,7 @@ if test -z "$selected"; then
     exit 0
 fi
 
-# Session name: the folder name with "." and " " -> "_" (tmux refuses "."
-# in names, and spaces are awkward to type in -t targets). Keep in sync with
-# the active-session check above.
-selected_name=$(basename "$selected" | tr '. ' __)
+selected_name=$(session_name "$selected")
 
 # No separate "start tmux" step: has-session simply fails when no server is
 # running, and the new-session below starts the server itself (an unnamed
@@ -147,7 +169,11 @@ if ! tmux has-session -t="$selected_name" 2>/dev/null; then
         tmux split-window -h -c "$selected" -t "$selected_name:shell" -l 46%
         tmux split-window -v -c "$selected" -t "$selected_name:shell.1"
 
-        tmux send-keys -t "$selected_name:shell.1" "claude --dangerously-skip-permissions" C-j
+        # Not in an orca worktree: orca's panel runs its agent, and a second
+        # claude would edit the same worktree. shell.1 stays a shell.
+        if ! is_orca_worktree "$selected"; then
+            tmux send-keys -t "$selected_name:shell.1" "claude --dangerously-skip-permissions" C-j
+        fi
         tmux send-keys -t "$selected_name:shell.2" "$pad_cmd" C-j
         tmux send-keys -t "$selected_name:dev" "nvim ." C-j
 

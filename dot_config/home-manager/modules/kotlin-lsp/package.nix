@@ -32,7 +32,11 @@
   freetype,
   libxkbcommon,
   wayland,
-  xorg,
+  libx11,
+  libxext,
+  libxi,
+  libxrender,
+  libxtst,
   zlib,
 }:
 let
@@ -85,11 +89,11 @@ stdenv.mkDerivation {
     alsa-lib
     libxkbcommon
     wayland
-    xorg.libX11
-    xorg.libXext
-    xorg.libXi
-    xorg.libXrender
-    xorg.libXtst
+    libx11
+    libxext
+    libxi
+    libxrender
+    libxtst
   ];
 
   # 1.2 GB of jars plus a JBR whose binaries are already release builds:
