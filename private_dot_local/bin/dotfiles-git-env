@@ -1,7 +1,3 @@
-# Sourced by chup and cap. codeberg.org uses the YubiKey key id_ed25519_sk_rk
-# (made without verify-required: PIN only for `ssh-keygen -K`, not to sign).
-# Codeberg's sshd still requires a touch per login, so keep the authenticated
-# connection open: ~/.ssh/config already multiplexes (ControlMaster, 10m);
-# here it lasts 12h, so one touch covers every chup/cap for 12h.
-# `ssh -O exit git@codeberg.org` closes it early.
+# Sourced by chup and cap: keep the Codeberg connection open 12h, so one
+# YubiKey touch covers them all. `ssh -O exit git@codeberg.org` closes it.
 export GIT_SSH_COMMAND="ssh -o ControlPersist=12h"
