@@ -1,4 +1,5 @@
 #!/bin/sh
+. ~/.local/bin/dotfiles-git-env
 cadd && cpush
 
 # ~/.config/nix is a separate private repo, pulled in by chezmoi through
