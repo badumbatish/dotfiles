@@ -54,6 +54,12 @@ add_exact ~/.config/home-manager
 chezmoi add ~/.local/bin/hms
 # A .git inside these directories is kept out by .chezmoiignore.
 
+# INFO: this repo's README and TODO (deployed to ~/README.md, ~/TODO.md)
+chezmoi add ~/README.md ~/TODO.md
+
+# INFO: global git hooks (core.hooksPath)
+chezmoi add ~/.git-hooks/pre-commit
+
 # INFO: COMMIT ALL ADDs, except for scratch/
 
 git add .
