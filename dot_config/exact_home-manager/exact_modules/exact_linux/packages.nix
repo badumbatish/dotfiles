@@ -79,7 +79,7 @@
     # bazelisk only ever reads os.Args[1:], so argv[0] does not change its
     # behaviour and the two names are literally interchangeable. This also
     # reaches tools that exec `bazel` directly, and replaces the per-project
-    # shim that ~/.config/nix/work/flake.nix used to put in its FHS env.
+    # shim that dev-shell flakes in ~/.config/nix used to put in their FHS env.
     (bazelisk.overrideAttrs (old: {
       postInstall = (old.postInstall or "") + ''
         rm -f $out/bin/sha256sum $out/bin/shasum

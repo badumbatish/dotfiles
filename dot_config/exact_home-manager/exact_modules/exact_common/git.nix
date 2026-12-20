@@ -48,8 +48,8 @@
     };
   };
 
-  # Hooks dir used only by work gitdirs (via includeIf below); other
-  # repos keep ~/.git-hooks and never see the Gerrit hook.
+  # Hooks dir for Gerrit repos, which opt in through the private work config
+  # included below; other repos keep ~/.git-hooks and never see the hook.
   home.file.".git-hooks-gerrit/commit-msg" = {
     source = ./git-hooks/gerrit-commit-msg;
     executable = true;
@@ -125,11 +125,10 @@
         };
       }
       {
-        condition = "gitdir:**/work/**";
-        contents = {
-          core.hooksPath = "${config.home.homeDirectory}/.git-hooks-gerrit";
-          gerrit.createChangeId = "always";
-        };
+        # Work-only settings (internal hosts, which repos use Gerrit) live in
+        # the private repo cloned at ~/.config/nix (see chezmoi's
+        # .chezmoiexternal.toml). Git skips the include if the file is absent.
+        path = "${config.home.homeDirectory}/.config/nix/git/work.gitconfig";
       }
     ];
   };

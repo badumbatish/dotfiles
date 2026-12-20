@@ -4,5 +4,5 @@
 # and push flake changes from ~/.config/nix itself; `cap` does that too.
 [".config/nix"]
     type = "git-repo"
-    url = "ssh://git@codeberg.org/badumbatish/nix-flakes.git"
+    url = "ssh://git@codeberg.org/badumbatish/private-dots.git"
     refreshPeriod = "168h"

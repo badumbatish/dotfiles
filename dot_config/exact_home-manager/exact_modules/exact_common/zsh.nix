@@ -15,7 +15,7 @@
     # `npm run dev` in its dev shell) keeps that dev shell's environment as
     # its global one, and every pane opened afterwards inherits it:
     # IN_NIX_SHELL makes _flake_autoload skip the folder's own dev shell
-    # (work panes ended up in orca-dev-env, no FileCheck), and the old
+    # (panes ended up in another project's dev shell, no FileCheck), and the old
     # PATH, TMPDIR and build variables leak in too. Such a shell's
     # NIX_BUILD_TOP is the server's; a real `nix develop` always makes a
     # fresh one (and its zsh can have tmux as its parent too, since nix

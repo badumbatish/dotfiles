@@ -29,7 +29,7 @@ let
     "/nix/store/*/bin/cc"
     "/nix/store/*/bin/c++"
     "${config.home.profileDirectory}/bin/*"
-    # Inside buildFHSEnv shells (gcc, gccrs, llvm-project, work).
+    # Inside buildFHSEnv shells (gcc, gccrs, llvm-project, ...).
     "/usr/bin/*"
   ];
 

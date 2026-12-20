@@ -142,7 +142,7 @@ in
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  # ccache for the work_nix dev loop (nix build --arg ccache true).
+  # ccache for nix-built dev loops (nix build --arg ccache true).
   # Both halves are required: programs.ccache only creates the cache dir
   # (systemd.tmpfiles, 0770 root:nixbld) and the nix-ccache stats wrapper
   # — it does NOT touch the sandbox, so without extra-sandbox-paths the
@@ -151,7 +151,7 @@ in
   nix.settings.extra-sandbox-paths = [ config.programs.ccache.cacheDir ];
 
   # The NixOS module has no size or sloppiness option, so ccache would fall back to its
-  # 5G default and evict a single work build's objects. ccache reads
+  # 5G default and evict a single large build's objects. ccache reads
   # $CCACHE_DIR/ccache.conf as its primary config, and CCACHE_DIR is the
   # dir above, so dropping the file in there covers every build that uses
   # this cache. 10-ccache.conf sorts after the module's own 00-nixos.conf

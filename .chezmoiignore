@@ -2,3 +2,6 @@
 # never let an exact_ directory delete them on another machine.
 .config/home-manager/.git
 .config/nvim/.git
+
+# Scratch notes: local only, never published.
+.config/home-manager/pad.txt
