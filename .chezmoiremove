@@ -1,0 +1,2 @@
+# Configs that were dropped: `chezmoi apply`/`chup` deletes them on every machine.
+.config/hypr

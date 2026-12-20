@@ -37,7 +37,6 @@ chezmoi add ~/.local/bin/run_wasm_test_suite.py ~/.local/bin/clangd-fhs
 chezmoi add ~/.local/bin/gh_report
 
 
-chezmoi add ~/.config/hypr/hyprland.conf
 chezmoi add ~/.config/hyfetch.json
 # INFO: SSH sockets (empty dir)
 chezmoi add ~/.ssh/sockets
