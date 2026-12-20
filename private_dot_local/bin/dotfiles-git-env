@@ -1,3 +1,3 @@
-# Sourced by chup and cap: keep the Codeberg connection open 12h, so one
-# YubiKey touch covers them all. `ssh -O exit git@codeberg.org` closes it.
-export GIT_SSH_COMMAND="ssh -o ControlPersist=12h"
+# Sourced by chup and cap: keep the Codeberg connection open until it drops,
+# so one YubiKey touch covers them. `ssh -O exit git@codeberg.org` closes it.
+export GIT_SSH_COMMAND="ssh -o ControlPersist=yes"
