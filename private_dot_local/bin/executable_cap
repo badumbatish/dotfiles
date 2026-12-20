@@ -8,4 +8,4 @@ cadd && cpush
 cd ~/.config/nix || exit 1
 git add -A
 git diff --cached --quiet || git commit -q -m "Automatic update via ~/.local/bin/cap"
-git push -q
+cpush ~/.config/nix

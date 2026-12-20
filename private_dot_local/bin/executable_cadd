@@ -11,8 +11,13 @@ cd ~/.local/share/chezmoi/
 # delete those files too; chezmoi asks first if a file to delete has local
 # changes. Always pass --exact: a plain `chezmoi add` turns the dir back into
 # a normal one.
+# Re-adding a whole tree is slow, so skip it when `chezmoi status` shows no
+# difference (it lists edited, new and deleted files of an exact_ dir).
 add_exact() {
-  src=$(chezmoi source-path "$1" 2>/dev/null) && git rm -rf -q "$src"
+  if src=$(chezmoi source-path "$1" 2>/dev/null); then
+    [ -z "$(chezmoi status --refresh-externals=never "$1")" ] && return
+    git rm -rf -q "$src"
+  fi
   chezmoi add --exact "$1"
 }
 # Add gitconfig
