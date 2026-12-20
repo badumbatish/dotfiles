@@ -26,15 +26,15 @@ mkdir -p ~/.ssh && chmod 700 ~/.ssh && cd ~/.ssh && ssh-keygen -K   # writes id_
 ```
 
 
-Run
+Run:
+
 ```
 GIT_SSH_COMMAND='ssh -i ~/.ssh/id_ed25519_sk_rk' chezmoi init --apply \
   ssh://git@codeberg.org/badumbatish/dotfiles.git
 ```
 
-After that,
+After that, run:
 
-run 
 ```
 ~/.local/bin/hms
 ```
