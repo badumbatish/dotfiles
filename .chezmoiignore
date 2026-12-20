@@ -5,3 +5,6 @@
 
 # Scratch notes: local only, never published.
 .config/home-manager/pad.txt
+
+# Per-machine command history of an nvim plugin; holds work build commands.
+.config/nvim/brt_commands.db
