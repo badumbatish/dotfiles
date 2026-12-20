@@ -36,7 +36,6 @@ list_parent_dirs() {
 
 # Project/session directories offered by this machine
 list_dirs() {
-
     list_parent_dirs | while IFS= read -r dir; do
         # Only find directories, no recursion into subdirectories
         find "$dir" -maxdepth 1 -mindepth 1 -type d
