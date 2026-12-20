@@ -1,9 +1,20 @@
 #!/bin/sh
 pushd . > /dev/null
 cd ~/.local/share/chezmoi/
-git rm -rf dot_config/nvim
 # INFO: cadd STANDS FOR CHEZMOI ADDING ALL RELATED FILE
 #
+
+# Whole directories are mirrored, deletions included. `chezmoi add` only ever
+# copies files in, so a file deleted here would stay in the repo and come back
+# on the next `chup`. Dropping chezmoi's copy first makes the repo match the
+# disk. --exact (an exact_ source dir) then makes `chup` on the other machines
+# delete those files too; chezmoi asks first if a file to delete has local
+# changes. Always pass --exact: a plain `chezmoi add` turns the dir back into
+# a normal one.
+add_exact() {
+  src=$(chezmoi source-path "$1" 2>/dev/null) && git rm -rf -q "$src"
+  chezmoi add --exact "$1"
+}
 # Add gitconfig
 chezmoi add ~/.config/git/ignore
 
@@ -14,7 +25,7 @@ chezmoi add ~/.claude/CLAUDE.md ~/.claude/statusline-command.sh ~/.claude/settin
 chezmoi add ~/.tmux.conf ~/.config/tmux/session-history.sh
 
 # INFO: Neovim config
-chezmoi add ~/.config/nvim
+add_exact ~/.config/nvim
 
 # INFO: Yabai and skchd
 chezmoi add ~/.config/yabai/yabairc
@@ -38,11 +49,10 @@ chezmoi add ~/.ccache/ccache.conf
 chezmoi add ~/.config/clangd/config.yaml
 
 # INFO: nix
-chezmoi add ~/.config/home-manager/
-chezmoi add ~/.config/nix/
+add_exact ~/.config/home-manager
+# ~/.config/nix is its own private repo (.chezmoiexternal.toml); cap pushes it
 chezmoi add ~/.local/bin/hms
-# home-manager is its own git repo; don't track its .git internals in chezmoi
-git rm -rf -q --ignore-unmatch dot_config/home-manager/dot_git
+# A .git inside these directories is kept out by .chezmoiignore.
 
 # INFO: COMMIT ALL ADDs, except for scratch/
 

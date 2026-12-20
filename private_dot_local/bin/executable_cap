@@ -1,2 +1,10 @@
 #!/bin/sh
 cadd && cpush
+
+# ~/.config/nix is a separate private repo, pulled in by chezmoi through
+# .chezmoiexternal.toml. Commit and push it on its own, whether or not the
+# dotfiles had anything to commit.
+cd ~/.config/nix || exit 1
+git add -A
+git diff --cached --quiet || git commit -q -m "Automatic update via ~/.local/bin/cap"
+git push -q

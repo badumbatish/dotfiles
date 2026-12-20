@@ -1,0 +1,4 @@
+# Git checkouts inside mirrored (exact_) directories: never add them, and
+# never let an exact_ directory delete them on another machine.
+.config/home-manager/.git
+.config/nvim/.git

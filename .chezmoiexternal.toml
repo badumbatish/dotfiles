@@ -1,0 +1,8 @@
+# ~/.config/nix (dev-shell flakes) lives in its own private repo so it stays
+# out of these dotfiles. chezmoi clones it on first apply and pulls it once
+# the refresh period has passed (or always with `chezmoi update -R`). Commit
+# and push flake changes from ~/.config/nix itself; `cap` does that too.
+[".config/nix"]
+    type = "git-repo"
+    url = "ssh://git@codeberg.org/badumbatish/nix-flakes.git"
+    refreshPeriod = "168h"
