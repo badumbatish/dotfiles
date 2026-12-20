@@ -6,7 +6,7 @@ let
     text = builtins.readFile ./scripts/git-bisect-run.sh;
   };
 
-  # Backs the `git p` alias (modules/git.nix).
+  # Backs the `git p` alias (modules/common/git.nix).
   git-p = pkgs.writeShellApplication {
     name = "git-p";
     runtimeInputs = [ pkgs.git pkgs.fzf pkgs.gawk pkgs.gnused ];

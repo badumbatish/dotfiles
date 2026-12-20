@@ -72,7 +72,7 @@
         co = "checkout";
         cb = "checkout -b";
         cm = "commit -m";
-        # Worktree-aware checkout: see modules/scripts/git-p.sh
+        # Worktree-aware checkout: see modules/common/scripts/git-p.sh
         p = "!git-p";
         ds = "diff --staged";
         dh = "diff HEAD~1 HEAD";
@@ -111,6 +111,18 @@
       {
         condition = "gitdir:**/igalia/**";
         contents.user.email = "jjasmine@igalia.com";
+      }
+      {
+        # git send-email through Igalia's mail server, only for repos whose
+        # git dir is under ~/Developer/igalia. Settings are from
+        # https://igalia.com/.well-known/autoconfig/mail/config-v1.1.xml
+        condition = "gitdir:~/Developer/igalia/";
+        contents.sendemail = {
+          smtpServer = "mail.igalia.com";
+          smtpServerPort = 465;
+          smtpEncryption = "ssl";
+          smtpUser = "jjasmine";
+        };
       }
       {
         condition = "gitdir:**/work/**";

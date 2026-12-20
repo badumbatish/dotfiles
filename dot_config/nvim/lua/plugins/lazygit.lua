@@ -7,7 +7,7 @@
 --                    lazygit keeps running, <leader>lg brings it back as-is
 --   <C-h/j/k/l>      (inside lazygit) passed to lazygit: panel navigation,
 --                    <C-h> = lazygit's "back" (see lazygit keybinding config
---                    in ~/.config/home-manager/modules/git.nix)
+--                    in ~/.config/home-manager/modules/common/git.nix)
 
 local FILETYPE = "lazygit"
 

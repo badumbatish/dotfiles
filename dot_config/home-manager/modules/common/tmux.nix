@@ -22,6 +22,10 @@
       set -g allow-passthrough on
       set -g renumber-windows on
       set -g pane-border-lines "double"
+      # tmux 3.8 gives popups (atuin, sesh) a grey theme by default; keep the
+      # terminal's own colours, as 3.7 did.
+      set -g popup-style default
+      set -g popup-border-style default
       # True-color passthrough (kitty reports TERM=xterm-kitty)
       set -ag terminal-overrides ",xterm-kitty:RGB"
       set -ag terminal-overrides ",xterm-256color:RGB"
@@ -41,6 +45,9 @@
       bind-key 's' run-shell "~/.config/tmux/session-history.sh back '#{client_name}'"
 
       # Status bar
+      # tmux 3.8 defaults to themegreen, a dark seagreen on light terminals; keep
+      # the terminal's own green, as 3.7 did.
+      set -g status-style bg=green,fg=black
       set -g status-left-length 40
       set -g status-left '#[bold] [#S] #[default]  '
     '';

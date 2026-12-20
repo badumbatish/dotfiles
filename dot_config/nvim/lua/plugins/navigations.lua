@@ -9,7 +9,8 @@ local function make_find_opts(excl)
 end
 
 local function make_rg_opts(excl)
-  local parts = { "--color=never --hidden --files" }
+  -- --no-ignore-exclude: still honour .gitignore, but list files hidden only by .git/info/exclude
+  local parts = { "--color=never --hidden --files --no-ignore-exclude" }
   for _, p in ipairs(excl) do
     table.insert(parts, string.format('-g "!%s/**"', p))
   end
@@ -40,7 +41,13 @@ return {
         {
           "<leader>f",
           function()
-            require("fzf-lua-frecency").frecency({ cwd_only = true, display_score = false, _headers = { "cwd" } })
+            require("fzf-lua-frecency").frecency({
+              cwd_only = true,
+              display_score = false,
+              _headers = { "cwd" },
+              -- fd has no way to skip only .git/info/exclude, so list files with rg instead
+              raw_cmd = "rg " .. make_rg_opts(excludes),
+            })
           end,
           desc = "Smart find files (frecency)"
         },
@@ -486,7 +493,7 @@ return {
             -- cmd            = "rg --vimgrep",
             grep_opts      = "--binary-files=without-match --line-number --recursive --color=auto --perl-regexp -e",
             rg_opts        =
-            "--column --line-number --no-heading --color=always --smart-case --max-columns=4096 -g '!External/**' -e",
+            "--column --line-number --no-heading --color=always --smart-case --max-columns=4096 --no-ignore-exclude -g '!External/**' -e",
             hidden         = false, -- disable hidden files by default
             follow         = false, -- do not follow symlinks by default
             no_ignore      = false, -- respect ".gitignore"  by default

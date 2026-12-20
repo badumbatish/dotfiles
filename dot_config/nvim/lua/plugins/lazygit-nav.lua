@@ -1,5 +1,5 @@
 -- Ctrl-h support for lazygit's spatial panel navigation.
--- Pairs with ~/.config/home-manager/modules/lazygit-nav.nix; delete both
+-- Pairs with ~/.config/home-manager/modules/common/lazygit-nav.nix; delete both
 -- files to revert.
 --
 -- A terminal sends Ctrl-h as 0x08, which lazygit can't tell apart from

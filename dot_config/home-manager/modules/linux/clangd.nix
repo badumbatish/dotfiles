@@ -9,7 +9,7 @@
 #   - nvim runs this path directly (~/.config/nvim/lua/meta_configs.lua),
 #     so the shell it was launched from does not matter;
 #   - zsh prepends ~/.local/bin to PATH in every shell, including the inner
-#     zsh of `nix develop` and FHS envs (modules/zsh.nix), so terminal
+#     zsh of `nix develop` and FHS envs (modules/common/zsh.nix), so terminal
 #     `clangd --check` runs the same binary as the editor.
 # Dev shells therefore must not try to provide clangd themselves.
 #

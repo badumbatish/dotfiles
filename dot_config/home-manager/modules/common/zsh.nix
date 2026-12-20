@@ -11,6 +11,48 @@
     plugins = [
     ];
 
+    # A tmux server started from inside `nix develop` (e.g. orca's
+    # `npm run dev` in its dev shell) keeps that dev shell's environment as
+    # its global one, and every pane opened afterwards inherits it:
+    # IN_NIX_SHELL makes _flake_autoload skip the folder's own dev shell
+    # (work panes ended up in orca-dev-env, no FileCheck), and the old
+    # PATH, TMPDIR and build variables leak in too. Such a shell's
+    # NIX_BUILD_TOP is the server's; a real `nix develop` always makes a
+    # fresh one (and its zsh can have tmux as its parent too, since nix
+    # execs, so the parent process tells nothing). Restart as a clean
+    # login shell, keeping what orca's login-shell.ts keeps plus the
+    # session's own variables (tmux new-session -e). In .zshenv so it runs
+    # before .zprofile/.zshrc do any work.
+    envExtra = ''
+      if [[ -o interactive && -n $IN_NIX_SHELL && -n $TMUX && -n $NIX_BUILD_TOP ]] \
+         && [[ "$(tmux show-environment -g NIX_BUILD_TOP 2>/dev/null)" == "NIX_BUILD_TOP=$NIX_BUILD_TOP" ]]; then
+        () {
+          local -a keep args
+          local n line login_shell
+          keep=(HOME USER LOGNAME LANG LANGUAGE LC_ALL LC_COLLATE LC_CTYPE
+                LC_MESSAGES LC_MONETARY LC_NUMERIC LC_TIME TZ
+                TERM TERM_PROGRAM TERM_PROGRAM_VERSION COLORTERM TMUX TMUX_PANE
+                DISPLAY WAYLAND_DISPLAY XAUTHORITY DBUS_SESSION_BUS_ADDRESS
+                XDG_RUNTIME_DIR XDG_SESSION_ID XDG_SESSION_TYPE
+                XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME XDG_STATE_HOME
+                SSH_AUTH_SOCK SSH_AGENT_PID SSH_CONNECTION SSH_CLIENT SSH_TTY)
+          # The session's own variables ("-NAME" lines are removals).
+          for line in ''${(f)"$(tmux show-environment 2>/dev/null)"}; do
+            [[ $line == -* || $line != *=* ]] || keep+=("''${line%%=*}")
+          done
+          for n in ''${(u)keep}; do
+            (( ''${(P)+n} )) && args+=("$n=''${(P)n}")
+          done
+          # The user database's shell, never $SHELL (a dev shell's bash).
+          login_shell=''${$(getent passwd "$USER" 2>/dev/null)##*:}
+          [[ -x $login_shell ]] || login_shell=/run/current-system/sw/bin/zsh
+          print -P "%F{39}[nix]%f %F{yellow}tmux server env is from a nix shell (''${name:-?}); starting a clean login shell. tmux kill-server fixes it for good.%f" >&2
+          exec /usr/bin/env -i "''${args[@]}" SHELL="$login_shell" \
+            PATH=/usr/local/bin:/usr/bin:/bin "$login_shell" -l
+        }
+      fi
+    '';
+
     initContent = lib.mkBefore ''
       zstyle ':fzf-tab:*' fzf-flags --header='ctrl-space: multi-select | enter: accept'
 
@@ -162,10 +204,20 @@
         _flake_autoload
 
         # direnv's hook goes AFTER _flake_autoload on purpose (its own
-        # enableZshIntegration is off in modules/direnv.nix). _flake_autoload
+        # enableZshIntegration is off in modules/common/direnv.nix). _flake_autoload
         # blocks in `nix develop -c zsh`, so the inner devshell zsh is the
         # first shell to install the hook, and its first precmd loads the
         # .envrc on top of the devshell env. Flake first, then .envrc.
+        # A devshell zsh started from a shell that already had this directory's
+        # .envrc loaded (e.g. typing `zsh` in a checkout) inherits DIRENV_*, so
+        # direnv would consider the .envrc loaded and never rerun it in the
+        # devshell, skipping whatever it only does there (guarded on the
+        # devshell's /usr/bin/just: llvm-test-suite's `just list`, triton's
+        # `just setup`). Dropping DIRENV_FILE alone makes direnv reload it:
+        # DIRENV_DIFF stays, so the outer load is reverted first.
+        if [[ -n $IN_NIX_SHELL && -n $DIRENV_FILE ]]; then
+          unset DIRENV_FILE
+        fi
         eval "$(${lib.getExe config.programs.direnv.package} hook zsh)"
 
         # Atuin's init exports ATUIN_TMUX_POPUP=false; flip it after init via one-shot precmd.

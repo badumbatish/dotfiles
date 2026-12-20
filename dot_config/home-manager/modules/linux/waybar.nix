@@ -36,14 +36,14 @@ let
   };
 in
 {
-  home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ audio-sink-picker ];
+  home.packages = [ audio-sink-picker ];
 
   programs.waybar = {
-    enable = pkgs.stdenv.hostPlatform.isLinux;
+    enable = true;
 
     # Run under systemd (graphical-session.target) instead of niri
     # spawn-at-startup, so switches and crashes restart the bar.
-    systemd.enable = pkgs.stdenv.hostPlatform.isLinux;
+    systemd.enable = true;
 
     settings.mainBar = {
       layer = "top";

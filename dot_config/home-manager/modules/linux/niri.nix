@@ -1,15 +1,24 @@
-{ pkgs, lib, ... }:
+{ ... }:
 {
-  programs.fuzzel.enable = pkgs.stdenv.hostPlatform.isLinux;
-  services.mako.enable = pkgs.stdenv.hostPlatform.isLinux;
+  programs.fuzzel.enable = true;
+  services.mako.enable = true;
+
+  # No `useGrimAdapter`: that key came from a nixpkgs-only grim patch that is
+  # gone as of flameshot 14. Flameshot 14 rejects unrecognized keys outright
+  # ("Unrecognized setting"), so leaving it in makes every `flameshot gui`
+  # bail out at startup. `enableWlrSupport` already defaults to true on Linux.
+  services.flameshot.enable = true;
+
+  # Electron/Chromium apps (Discord, ...) run as native Wayland clients.
+  home.sessionVariables.NIXOS_OZONE_WL = "1";
 
   # niri does not mkdir -p its `screenshot-path`. If the directory is missing
   # the save fails with ENOENT *and* niri never answers the
   # org.gnome.Shell.Screenshot D-Bus call, which hangs every portal client
   # (flameshot, browsers) forever. Keep the directory alive declaratively.
-  home.file."Pictures/Screenshots/.keep" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux { text = ""; };
+  home.file."Pictures/Screenshots/.keep".text = "";
 
-  xdg.configFile."niri/config.kdl" = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+  xdg.configFile."niri/config.kdl" = {
     text = ''
       input {
           mod-key "Alt"

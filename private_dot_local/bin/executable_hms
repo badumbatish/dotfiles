@@ -7,7 +7,48 @@ case "$(uname -s)" in
   *) echo "unsupported OS: $(uname -s)" >&2; exit 1 ;;
 esac
 
-cd "$HOME/.config/home-manager"
+hm_dir="$HOME/.config/home-manager"
+cd "$hm_dir"
+
+# Lock every dev-shell flake in ~/.config/nix/*/ to the same nixpkgs revision
+# as this home-manager/NixOS config, so all shells and the system share one
+# nixpkgs (and its store paths). Only inputs tracking the same branch as
+# home-manager's nixpkgs (nixos-unstable) are moved; a flake that deliberately
+# pins another branch (e.g. ccache's nixos-24.11) keeps it. flake.nix files are
+# not edited: the lock keeps `nixos-unstable` as the original ref.
+sync_dev_flakes() {
+  hm_lock="$hm_dir/flake.lock"
+  rev=$(jq -r '.nodes.nixpkgs.locked.rev' "$hm_lock")
+  hm_orig=$(jq -c '.nodes.nixpkgs.original' "$hm_lock")
+  echo "==> syncing ~/.config/nix/*/ flakes to nixpkgs ${rev:0:10}"
+
+  for flake in "$HOME"/.config/nix/*/flake.nix; do
+    [ -e "$flake" ] || continue
+    dir=${flake%/flake.nix}
+    name=${dir##*/}
+    [ -f "$dir/flake.lock" ] || nix flake lock "$dir"
+
+    # Top-level inputs (not `follows`) whose original ref is home-manager's
+    # and whose locked rev differs from it.
+    inputs=$(jq -r --argjson orig "$hm_orig" --arg rev "$rev" '
+      .nodes as $n
+      | $n[.root].inputs | to_entries[]
+      | select(.value | type == "string")
+      | select($n[.value].original == $orig and $n[.value].locked.rev != $rev)
+      | .key' "$dir/flake.lock")
+
+    if [ -z "$inputs" ]; then
+      echo "    $name: up to date"
+      continue
+    fi
+    set --
+    for input in $inputs; do
+      set -- "$@" --override-input "$input" "github:NixOS/nixpkgs/$rev"
+    done
+    echo "    $name: $(echo $inputs)"
+    nix flake lock "$dir" "$@" 2>&1 | grep -v '^warning: updating lock file' || true
+  done
+}
 
 # /etc/NIXOS marks a NixOS system; generic Linux skips the system rebuild.
 if [ -e /etc/NIXOS ]; then
@@ -16,9 +57,11 @@ if [ -e /etc/NIXOS ]; then
 fi
 
 if command -v home-manager >/dev/null 2>&1; then
-  exec home-manager switch --flake ".#${target}" "$@"
+  home-manager switch --flake ".#${target}" "$@"
 else
-  exec nix \
+  nix \
     --extra-experimental-features 'nix-command flakes' \
     run home-manager/master -- switch --flake ".#${target}" "$@"
 fi
+
+sync_dev_flakes

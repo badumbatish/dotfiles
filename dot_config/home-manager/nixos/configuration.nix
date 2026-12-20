@@ -131,6 +131,10 @@ in
     description = "Jasmine Tang";
     shell = pkgs.zsh;
     extraGroups = [ "networkmanager" "wheel" ];
+    # Keep the systemd --user manager (and the gnome-keyring it starts) alive
+    # without an active login, so an unlocked keyring stays unlocked across
+    # SSH disconnects until reboot.
+    linger = true;
     packages = with pkgs; [
     #  thunderbird
     ];
@@ -161,6 +165,8 @@ in
 
   # Run generic dynamically linked binaries (e.g. bazelisk-downloaded bazel).
   programs.nix-ld.enable = true;
+  # libcrypt.so.1 for SPEC CPU2017's prebuilt tools (specperl, specpp, runcpu).
+  programs.nix-ld.libraries = [ pkgs.libxcrypt-legacy ];
 
   # Niri scrollable-tiling Wayland compositor (session appears in GDM).
   programs.niri.enable = true;

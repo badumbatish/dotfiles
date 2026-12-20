@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   home.packages = with pkgs; [
     # Sampling profilers
@@ -10,8 +10,8 @@
     cargo-flamegraph
 
     lsof
-  ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-    # Kernel profiling (Linux only)
+
+    # Kernel profiling
     perf
     bpftrace
 

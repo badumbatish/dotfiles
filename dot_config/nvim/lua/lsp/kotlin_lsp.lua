@@ -6,7 +6,7 @@
 --- and its Kotlin plugin. Requires JDK 17+ on the PATH.
 
 -- Not in nixpkgs; packaged in home-manager at
--- ~/.config/home-manager/modules/kotlin-lsp/package.nix, which provides
+-- ~/.config/home-manager/modules/linux/kotlin-lsp/package.nix, which provides
 -- `kotlin-lsp` (and `intellij-server`, the upstream launcher name).
 --
 -- Without --system-path the server creates a fresh /tmp/idea-system<rand>

@@ -36,7 +36,7 @@ elseif sys == "Linux" then
     M.llvm_bin = "/home/jjasmine/Developer/igalia/llvm-project/build/bin/"
     M.clangir_repo = "/home/jjasmine/Developer/igalia/clangir/"
     M.prebuilt_llvm_bin = nil
-    -- Pinned by home-manager (modules/clangd.nix), which also bakes in the
+    -- Pinned by home-manager (modules/linux/clangd.nix), which also bakes in the
     -- --query-driver globs. Absolute so dev shells on PATH can't swap it out.
     M.clangd_bin = vim.fn.expand("~/.local/bin/clangd")
 

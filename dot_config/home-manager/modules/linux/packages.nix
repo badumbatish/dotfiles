@@ -1,16 +1,9 @@
+# Dev toolchains, language servers and apps for the Linux machine only. The
+# everyday CLI set shared with the MacBook is in ../common/packages.nix.
 { pkgs, lib, ... }:
 {
   home.packages = with pkgs; [
-    ripgrep
-    fd
-    fzf
-    sd          # better sed
-    delta
-    jq
-    htop
     speedtest-cli
-    chezmoi
-    neovim
     python314
     python314.pkgs.pexpect
     python314.pkgs.pyyaml
@@ -23,22 +16,18 @@
     clang
     lldb
     android-tools
-    gh
+    glab        # GitLab CLI: orca reads MRs through it
     hyperfine
     vscode-json-languageserver
     nom
     fastfetch
     hyfetch
     macchina
-    ncdu
-    tree
     pdftk
-    unixtools.xxd
     ffmpeg
     protobuf
     grpc
     mold
-    git
     gnumake
     cmake
     cmake-language-server
@@ -64,12 +53,9 @@
     clippy
     rustfmt
     rust-analyzer
-    nerd-fonts.cousine
     flock
     just
     nodejs
-    openssh
-    mosh
     perl
     ghc
     cabal-install
@@ -80,9 +66,7 @@
     openssl.dev
     openvpn
     openmpi
-    discord
     zotero       # paper reader / reference manager
-    claude-code
     # Google Antigravity's terminal agent. Ships the `agy` binary, not
     # `antigravity` -- that name belongs to the Electron IDE packages
     # (antigravity / antigravity-ide / *-fhs), which this is independent of.
@@ -103,12 +87,15 @@
       '';
     }))
     (writeShellScriptBin "og_bazel" ''exec ${lib.getExe bazelisk} "$@"'')
-    zip
-    unzip
-  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
     google-chrome
     grim
   ];
 
-  fonts.fontconfig.enable = true;
+  # Zotero 10 bundles its own Firefox ESR 140 runtime, which went EOL on
+  # 2026-10-13 and is marked insecure in nixpkgs. Pinned to the exact version
+  # so this stops applying (and the build fails loudly) once Zotero moves to a
+  # newer ESR -- remove it then.
+  nixpkgs.config.permittedInsecurePackages = [
+    "firefox-esr-140-bin-unwrapped-140.17.0esr"
+  ];
 }
