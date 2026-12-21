@@ -1,18 +1,21 @@
-# Discord with the Vencord client mod, managed by nixcord
-# (github:4evy/nixcord, module imported in flake.nix).
+# Discord with the Equicord client mod (a Vencord fork with extra plugins),
+# managed by nixcord (github:4evy/nixcord, module imported in flake.nix).
+# Equicord rather than Vencord for Questify, which Vencord lacks. To go back,
+# set clientMod = "vencord", drop questify and re-enable sortFriendRequests.
 #
-# Vencord plugins are declared below. On every `home-manager switch`, nixcord
-# rewrites ~/.config/Vencord/settings/settings.json from this file, so a toggle
-# flipped in Discord's Vencord settings only lasts until the next switch: to
-# keep it, add it here. Plugin and option names:
-# https://4evy.github.io/nixcord/?category=vencord#sec-options
+# Plugins are declared below. On every `home-manager switch`, nixcord rewrites
+# the client mod's settings.json (on macOS:
+# ~/Library/Application Support/Equicord/settings/settings.json) from this
+# file, so a toggle flipped in Discord's settings only lasts until the next
+# switch: to keep it, add it here. Plugin and option names:
+# https://4evy.github.io/nixcord/?category=equicord#sec-options
 { ... }:
 {
   programs.nixcord = {
     enable = true;
     discord.electron = {
       enable = true;
-      clientMod = "vencord";
+      clientMod = "equicord";
     };
     config.plugins = {
       alwaysAnimate.enable = true;
@@ -29,10 +32,17 @@
       newGuildSettings.enable = true;
       noOnboardingDelay.enable = true;
       onePingPerDm.enable = true;
-      sortFriendRequests.enable = true;
+      # sortFriendRequests.enable = true; # Vencord-only, not in Equicord
       translate.enable = true;
       typingTweaks.enable = true;
       whoReacted.enable = true;
+
+      # Equicord-only. Hides Quests everywhere; its auto-complete options stay
+      # at their default (off).
+      questify = {
+        enable = true;
+        disableQuestsEverything = true;
+      };
     };
   };
 }
