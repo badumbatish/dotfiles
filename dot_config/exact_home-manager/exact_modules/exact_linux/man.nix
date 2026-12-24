@@ -5,10 +5,11 @@
   # overview pages) are missing unless the Linux man-pages project itself is
   # installed. Nothing on the NixOS side enables `documentation.dev`, so pull
   # them in here.
+  # Not linux-manual (kernel API docs, section 9): its ~80k pages were ~84% of
+  # everything indexed, so mandb took minutes on every switch.
   home.packages = with pkgs; [
     man-pages        # Linux man-pages project: sections 2, 3, 4, 5, 7
     man-pages-posix  # POSIX spec: sections 1p, 3p
-    linux-manual     # kernel API docs, section 9
   ];
 
   programs.man = {
