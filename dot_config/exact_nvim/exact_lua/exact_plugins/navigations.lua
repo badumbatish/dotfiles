@@ -497,6 +497,8 @@ return {
             hidden         = false, -- disable hidden files by default
             follow         = false, -- do not follow symlinks by default
             no_ignore      = false, -- respect ".gitignore"  by default
+            -- trailing space so toggling "--no-ignore" does not eat "--no-ignore-exclude"
+            toggle_ignore_flag = "--no-ignore ",
             -- Uncomment to use the rg config file `$RIPGREP_CONFIG_PATH`
             -- RIPGREP_CONFIG_PATH = vim.env.RIPGREP_CONFIG_PATH
             --

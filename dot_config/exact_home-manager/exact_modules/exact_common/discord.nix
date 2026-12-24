@@ -32,9 +32,11 @@
       newGuildSettings.enable = true;
       noOnboardingDelay.enable = true;
       onePingPerDm.enable = true;
+      shikiCodeblocks.enable = true;
       # sortFriendRequests.enable = true; # Vencord-only, not in Equicord
       translate.enable = true;
       typingTweaks.enable = true;
+      userVoiceShow.enable = true;
       whoReacted.enable = true;
 
       # Equicord-only. Hides Quests everywhere; its auto-complete options stay
