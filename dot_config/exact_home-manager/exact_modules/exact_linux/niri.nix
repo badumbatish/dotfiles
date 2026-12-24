@@ -47,10 +47,12 @@ in
               proportion 0.66667
               proportion 1.0
           }
+          // A thin muted ring: marks the focused window without drawing an
+          // accent-coloured frame around it. Unfocused windows get none.
           focus-ring {
-              width 2
-              active-gradient from="${c.base09}" to="${c.base0A}" angle=45
-              inactive-color "${c.base03}"
+              width 1
+              active-color "${c.base03}"
+              inactive-color "transparent"
           }
           // Light theme: a soft, low-alpha shadow instead of a near-black one.
           shadow {
