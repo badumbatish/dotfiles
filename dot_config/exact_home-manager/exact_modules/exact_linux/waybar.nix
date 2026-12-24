@@ -1,5 +1,8 @@
-{ pkgs, lib, ... }:
+{ config, pkgs, lib, ... }:
 let
+  # Ayu Light, from modules/linux/stylix.nix.
+  c = config.lib.stylix.colors.withHashtag;
+
   # U+F2F5, the Nerd Font sign-out arrow. Deliberately not the IEC power glyph
   # (U+F011), which reads as "shut the machine down" rather than "end session".
   # Written as a JSON \u escape so the file stays pure ASCII -- a pasted
@@ -119,45 +122,45 @@ in
       }
 
       window#waybar {
-        background: rgba(26, 26, 26, 0.85);
-        color: #e0e0e0;
-        border-bottom: 2px solid rgba(51, 204, 255, 0.4);
+        background: alpha(${c.base00}, 0.92);
+        color: ${c.base05};
+        border-bottom: 2px solid alpha(${c.base09}, 0.5);
       }
 
       #workspaces button {
         padding: 0 8px;
         margin: 4px 2px;
         border-radius: 8px;
-        color: #808080;
+        color: ${c.base04};
         background: transparent;
         border: none;
       }
 
       #workspaces button.active {
-        color: #1a1a1a;
-        background: linear-gradient(45deg, #33ccff, #00ff99);
+        color: ${c.base07};
+        background: linear-gradient(45deg, ${c.base09}, ${c.base0A});
         font-weight: bold;
       }
 
       #workspaces button:hover {
-        color: #e0e0e0;
-        background: rgba(255, 255, 255, 0.1);
+        color: ${c.base06};
+        background: ${c.base01};
       }
 
       #window {
         margin-left: 8px;
-        color: #b0b0b0;
+        color: ${c.base05};
       }
 
       #clock {
         font-weight: bold;
-        color: #33ccff;
+        color: ${c.base09};
       }
 
       #pulseaudio, #cpu, #memory, #network, #tray, #custom-logout {
         padding: 0 10px;
         margin: 4px 0;
-        color: #c0c0c0;
+        color: ${c.base05};
       }
 
       #custom-logout {
@@ -168,16 +171,16 @@ in
       }
 
       #custom-logout:hover {
-        color: #1a1a1a;
-        background: #ff5555;
+        color: ${c.base00};
+        background: ${c.base08};
       }
 
       #pulseaudio.muted {
-        color: #ff5555;
+        color: ${c.base08};
       }
 
       #network.disconnected {
-        color: #ff5555;
+        color: ${c.base08};
       }
     '';
   };

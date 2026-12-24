@@ -33,10 +33,16 @@
       inputs.nixpkgs-ci.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+    # One base16 palette, wallpaper and font set for the Linux desktop
+    # (modules/linux/stylix.nix). Linux-only: imported for jjasmine-linux.
+    stylix = {
+      url = "github:nix-community/stylix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    { nixpkgs, nixpkgs-claude, home-manager, nur, nixcord, ... }:
+    { nixpkgs, nixpkgs-claude, home-manager, nur, nixcord, stylix, ... }:
     let
       # `platformModules` are added on top of the modules every machine gets.
       mkHome =
@@ -71,7 +77,10 @@
         # The MacBook gets only the everyday essentials (modules/common): dev
         # work happens on Linux, so toolchains and the desktop stay out of it.
         "jjasmine-darwin" = mkHome "aarch64-darwin" "/Users/jjasmine" [ ];
-        "jjasmine-linux" = mkHome "x86_64-linux" "/home/jjasmine" [ ./modules/linux ];
+        "jjasmine-linux" = mkHome "x86_64-linux" "/home/jjasmine" [
+          ./modules/linux
+          stylix.homeModules.stylix
+        ];
       };
 
       nixosConfigurations."nixos" = nixpkgs.lib.nixosSystem {

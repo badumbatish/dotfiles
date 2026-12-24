@@ -1,4 +1,8 @@
-{ ... }:
+{ config, ... }:
+let
+  # Ayu Light, from modules/linux/stylix.nix.
+  c = config.lib.stylix.colors.withHashtag;
+in
 {
   programs.fuzzel.enable = true;
   services.mako.enable = true;
@@ -45,14 +49,15 @@
           }
           focus-ring {
               width 2
-              active-gradient from="#33ccff" to="#00ff99" angle=45
-              inactive-color "#595959"
+              active-gradient from="${c.base09}" to="${c.base0A}" angle=45
+              inactive-color "${c.base03}"
           }
+          // Light theme: a soft, low-alpha shadow instead of a near-black one.
           shadow {
               on
-              softness 10
-              spread 3
-              color "#1a1a1aee"
+              softness 20
+              spread 2
+              color "#00000030"
           }
       }
 
